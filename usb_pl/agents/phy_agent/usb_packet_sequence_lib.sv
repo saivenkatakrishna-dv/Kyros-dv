@@ -109,6 +109,11 @@ virtual class usb_tgt_listener;
   // rst_n is a net in phy_if, so a sequence cannot drive it; the test does it.
   virtual function void host_rst(bit level);
   endfunction
+  // The DATA packet that follows is sent corrupted on purpose (bad CRC16 / PID check / cut short /
+  // PHY error flag). The DUT still pulses its PID-decoded output for it, so the endpoint model needs
+  // to be told that the packet must not be accepted.
+  virtual function void host_corrupt_data();
+  endfunction
 endclass
 
 class usb_packet_sequence extends uvm_sequence #(phy_tx);
@@ -137,9 +142,40 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
   localparam bit [7:0] PID_STALL  = 8'h1E;
   localparam bit [7:0] PID_NYET   = 8'h96;
 
-  // Number of byte-clock idle cycles inserted after each packet.
-  // This is a PHY-BFM timing setting, not a USB bus-time calculation.
+  // ------------------------------------------------------------------------------------------
+  // Bus timing (USB 2.0 7.1.18, 8.7.2).  Everything below is computed from the bit times and the
+  // clock frequency by timing_init(), so it follows the speed mode and the clock automatically.
+  //
+  //   host -> host gap  (token -> DATA, SOF -> token ...)   LS/FS 2 .. 7.5 bit times, HS 88 .. 192
+  //   host answering a device packet (ACK, next token)       LS/FS 2 .. 7.5 bit times, HS  8 .. 192
+  //   one byte on the wire = 8 bit times                      LS 320 clk, FS 40 clk, HS 1 clk @60 MHz
+  //   host timeout, device must have timed out by            LS/FS 18 bit times, HS 816 bit times
+  //
+  // Switches (plusargs, see the verification guide, section 7):
+  //   +HOST_GAP_MODE=typ|min|max|raw   which legal gap to use (raw = inter_packet_idle as written)
+  //   +HOST_GAP=<clk>                  fixed idle clocks after every host packet (implies raw)
+  //   +HOST_RSP_GAP=<clk>              fixed idle clocks before a host packet that follows a DUT packet
+  //   +PHY_BYTE_PACING=0               one byte per clock at every speed (old behaviour)
+  // ------------------------------------------------------------------------------------------
+  typedef enum {GAP_TYP, GAP_MIN, GAP_MAX, GAP_RAW} gap_mode_e;
+  gap_mode_e   gap_mode          = GAP_TYP;   // a sequence may set GAP_RAW to send a deliberately illegal gap
+
+  // Idle clocks inserted after each host packet (after the rx_active tail).  Computed unless gap_mode = GAP_RAW.
   int unsigned inter_packet_idle = 2;
+  // Idle clocks before a host packet that follows a DUT packet (host ACK, next token after NAK ...).
+  int unsigned host_resp_idle    = 0;
+  // Clocks per byte on the RX interface (rx_byte_valid spacing inside a packet).
+  int unsigned rx_byte_period    = 1;
+  // Derived limits in clocks, available to the sequences.
+  real         clk_mhz           = 60.0;
+  int unsigned clks_per_bit_x8   = 1;      // clocks for one byte (8 bit times), at least 1
+  int unsigned host_timeout_clks = 0;      // upper host timeout (18 bit times LS/FS, 816 HS): DUT must have given up
+  int unsigned to_ok_clks        = 0;      // lower host timeout (16 bit times LS/FS, 736 HS): a packet sent this soon must be accepted
+  int unsigned edge_margin       = 6;      // clocks kept away from the timeout limits by the edge tests (+EDGE_MARGIN=n)
+  int unsigned frame_clks        = 0;      // one frame (LS/FS 1 ms) or microframe (HS 125 us)
+  int unsigned ipd_min_clks, ipd_max_clks; // host -> host
+  int unsigned hr_min_clks,  hr_max_clks;  // host answering a device packet
+  protected bit after_dut;                 // last thing on the bus was a DUT packet
 
   // Number of extra clocks rx_active stays high after the rx_eop cycle (new RTL: 1).
   int unsigned rx_active_tail_cycles = 1;
@@ -150,6 +186,103 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
   function new(string name = "usb_packet_sequence");
     super.new(name);
   endfunction
+
+  // ---------------------------------------------------------------- bus timing
+  function int unsigned ceil_clk(real bit_times, real clk_per_bit);
+    return int'($ceil(bit_times * clk_per_bit - 0.05));
+  endfunction
+  function int unsigned floor_clk(real bit_times, real clk_per_bit);
+    return int'($floor(bit_times * clk_per_bit + 0.05));
+  endfunction
+
+  virtual function void timing_init();
+    real         bit_ns, cpb;                       // bit period [ns], clocks per bit time
+    real         ipd_lo, ipd_hi, ipd_ty, hr_lo, hr_hi, hr_ty, to_hi;
+    int unsigned tgt, lat;
+    string       s;
+    int unsigned v;
+    int unsigned pacing;
+    gap_mode_e   mode;
+
+    clk_mhz = p_sequencer.vif.clk_mhz;
+    if (clk_mhz <= 0.0) clk_mhz = 60.0;
+    case (p_sequencer.vif.speed)
+      2'b00:   begin bit_ns = 1000.0/1.5;   ipd_lo = 2;  ipd_hi = 7.5; ipd_ty = 4;   hr_lo = 2; hr_hi = 7.5; hr_ty = 4;  to_hi = 18;  end
+      2'b01:   begin bit_ns = 1000.0/12.0;  ipd_lo = 2;  ipd_hi = 7.5; ipd_ty = 4;   hr_lo = 2; hr_hi = 7.5; hr_ty = 4;  to_hi = 18;  end
+      default: begin bit_ns = 1000.0/480.0; ipd_lo = 88; ipd_hi = 192; ipd_ty = 100; hr_lo = 8; hr_hi = 192; hr_ty = 32; to_hi = 816; end
+    endcase
+    cpb = bit_ns * clk_mhz / 1000.0;
+
+    ipd_min_clks = ceil_clk(ipd_lo, cpb);  ipd_max_clks = floor_clk(ipd_hi, cpb);
+    hr_min_clks  = ceil_clk(hr_lo,  cpb);  hr_max_clks  = floor_clk(hr_hi,  cpb);
+    host_timeout_clks = ceil_clk(to_hi, cpb);
+    to_ok_clks        = floor_clk((p_sequencer.vif.speed == 2'b10) ? 736.0 : 16.0, cpb);
+    void'($value$plusargs("EDGE_MARGIN=%d", edge_margin));
+    clks_per_bit_x8   = int'($floor(8.0 * cpb + 0.5)); if (clks_per_bit_x8 < 1) clks_per_bit_x8 = 1;
+    frame_clks        = int'($floor((p_sequencer.vif.speed == 2'b10 ? 125.0 : 1000.0) * clk_mhz + 0.5));
+
+    // byte pacing on the RX interface
+    pacing = 1;
+    void'($value$plusargs("PHY_BYTE_PACING=%d", pacing));
+    rx_byte_period = pacing ? clks_per_bit_x8 : 1;
+
+    // host -> host gap: clocks from the rx_eop cycle to the next rx_sop cycle = 1 (tail) + idle + 1
+    mode = gap_mode;
+    if ($value$plusargs("HOST_GAP_MODE=%s", s)) begin
+      case (s)
+        "typ": mode = GAP_TYP;
+        "min": mode = GAP_MIN;
+        "max": mode = GAP_MAX;
+        "raw": mode = GAP_RAW;
+        default: `uvm_warning("TIMING", $sformatf("unknown +HOST_GAP_MODE=%s (typ|min|max|raw)", s))
+      endcase
+    end
+    if ($value$plusargs("HOST_GAP=%d", v)) begin inter_packet_idle = v; mode = GAP_RAW; end
+    gap_mode = mode;
+    if (mode != GAP_RAW) begin
+      case (mode)
+        GAP_MIN: tgt = ipd_min_clks;
+        GAP_MAX: tgt = ipd_max_clks - 1;
+        default: tgt = ceil_clk(ipd_ty, cpb);
+      endcase
+      if (tgt < ipd_min_clks) tgt = ipd_min_clks;
+      inter_packet_idle = (tgt > rx_active_tail_cycles + 1) ? tgt - rx_active_tail_cycles - 1 : 0;
+    end
+
+    // host answering a DUT packet: the sequence sees the DUT packet about 3 clocks after its end
+    lat = 3;
+    case (mode)
+      GAP_MIN: tgt = hr_min_clks + 2;
+      GAP_MAX: tgt = hr_max_clks - 4;
+      default: tgt = ceil_clk(hr_ty, cpb);
+    endcase
+    if (tgt < hr_min_clks + 2) tgt = hr_min_clks + 2;
+    host_resp_idle = (tgt > lat) ? tgt - lat : 0;
+    if ($value$plusargs("HOST_RSP_GAP=%d", v)) host_resp_idle = v;
+  endfunction
+
+  virtual task pre_start();
+    super.pre_start();
+    if (p_sequencer.vif.clk_mhz <= 0.0) wait (p_sequencer.vif.clk_mhz > 0.0);
+    timing_init();
+  endtask
+
+  // Idle until 'total' clocks have passed since 'start_ns' (simulation time in ns), e.g. the rest of a (micro)frame.
+  protected task idle_until(input real start_ns, input int unsigned total);
+    real clk_ns; int unsigned done, n;
+    clk_ns = 1000.0 / clk_mhz;
+    done   = int'(($realtime / 1ns - start_ns) / clk_ns);
+    n      = (total > done) ? total - done : 0;
+    send_idle(n);
+  endtask
+
+  // Idle that is owed before a host packet when the previous packet came from the DUT.
+  protected task host_resp_wait();
+    if (after_dut) begin
+      after_dut = 0;
+      send_idle(host_resp_idle);
+    end
+  endtask
 
   // rx_active tail (protocol_layer_top spec): rx_active stays high for
   // rx_active_tail_cycles clock(s) AFTER the cycle that carries rx_eop.
@@ -196,6 +329,27 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
 
     finish_item(req);
     if (eop) send_rx_tail();
+    else     send_byte_wait();
+  endtask
+
+  // One byte takes 8 bit times on the wire: rx_active stays high, rx_byte_valid is low for the rest
+  // of the byte period (LS 320 clocks, FS 40 clocks, HS 1 clock at 60 MHz).
+  protected task send_byte_wait();
+    phy_tx req;
+    repeat (rx_byte_period - 1) begin
+      req = phy_tx::type_id::create("wait_req");
+      start_item(req);
+      req.rx_active      = 1'b1;
+      req.rx_sop         = 1'b0;
+      req.rx_eop         = 1'b0;
+      req.rx_byte        = 8'h00;
+      req.rx_byte_valid  = 1'b0;
+      req.rx_stuff_error = 1'b0;
+      req.rx_sync_error  = 1'b0;
+      req.rx_align_error = 1'b0;
+      req.rx_line_error  = 1'b0;
+      finish_item(req);
+    end
   endtask
 
   // Drive idle between packets.
@@ -278,6 +432,8 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
     bit [7:0]  token_byte0;
     bit [7:0]  token_byte1;
 
+    host_resp_wait();
+
     token_data = {ep_num, dev_addr};
     crc5       = calc_crc5(token_data);
 
@@ -307,6 +463,7 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
   );
     bit [15:0] crc16;
 
+    host_resp_wait();
     crc16 = calc_crc16(payload);
 
     send_byte(pid, 1'b1, 1'b0);
@@ -332,6 +489,7 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
   // ACK / NAK / STALL / NYET handshake packet.
   // A handshake packet contains only its PID.
   protected task send_handshake_packet(input bit [7:0] pid);
+    host_resp_wait();
     send_byte(pid, 1'b1, 1'b1);
     send_idle(inter_packet_idle);
   endtask
@@ -342,6 +500,7 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
     bit [7:0] sof_byte0;
     bit [7:0] sof_byte1;
 
+    host_resp_wait();
     crc5      = calc_crc5(frame_number);
     sof_byte0 = frame_number[7:0];
     sof_byte1 = {crc5, frame_number[10:8]};
@@ -370,6 +529,7 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
       else @(posedge p_sequencer.vif.clk);
     end
     timeout_expired = !got_response;
+    if (got_response) after_dut = 1;
 
     if (!got_response || timeout_expired)
       `uvm_error("USB_RSP",
@@ -436,6 +596,7 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
 
     finish_item(req);
     if (eop) send_rx_tail();
+    else     send_byte_wait();
   endtask
 
   // Send a prepared packet byte by byte.
@@ -454,6 +615,7 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
     int unsigned n;
     bit aborting;
 
+    host_resp_wait();
     n        = pkt.size();
     aborting = (abort_after != 0) && (abort_after < n);
     if (aborting) n = abort_after;
@@ -513,6 +675,9 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
     bit [15:0] crc16;
     int unsigned n;
 
+    if (tgt != null && (crc_xor != 0 || pid_xor != 0 || abort_after != 0 || (err_at >= 0 && err_flags != 0)))
+      tgt.host_corrupt_data();
+
     crc16 = calc_crc16(payload);
     n     = payload.size();
     pkt   = new[n + 3];
@@ -535,6 +700,7 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
       if (p_sequencer.response_fifo.try_get(rsp)) got = 1;
       else @(posedge p_sequencer.vif.clk);
     end
+    if (got) after_dut = 1;
   endtask
 
   // Throw away any response packets that are still waiting in the fifo.
@@ -1085,3 +1251,4 @@ These sequences are packet generators. They do not yet make the host BFM
 a complete USB host model. The next required pieces are:
 
 */
+

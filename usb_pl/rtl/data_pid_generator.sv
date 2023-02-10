@@ -10,6 +10,7 @@ module      data_pid_generator   (
     input   logic           init_ctrl_toggle            ,
     input   logic           is_in_transaction           ,
     input   logic           in_ack_valid                ,
+    input   logic           init_toggle_bit             ,
 
     output  logic   [7:0]   data_pid            
 
@@ -17,9 +18,9 @@ module      data_pid_generator   (
 
 
 localparam  logic   [1:0]   CONTROL_TRANSFER        =   2'b00       ;
-localparam  logic   [1:0]   BULK_TRANSFER           =   2'b01       ;
-localparam  logic   [1:0]   INTERRUPT_TRANSFER      =   2'b10       ;
-localparam  logic   [1:0]   ISOCHRONOUS_TRANSFER    =   2'b11       ;
+localparam  logic   [1:0]   BULK_TRANSFER           =   2'b10       ;
+localparam  logic   [1:0]   INTERRUPT_TRANSFER      =   2'b11       ;
+localparam  logic   [1:0]   ISOCHRONOUS_TRANSFER    =   2'b01       ;
 
 
 logic           is_bulk_transfer        ;
@@ -46,6 +47,7 @@ data_toggle_synchronizer    bulk_toggle_synchronizer        (
             .rst_n              (rst_n)                     ,
             .valid              (is_bulk_transfer)          ,
             .ack_valid          (in_ack_valid)              ,
+            .init_toggle_bit    (init_toggle_bit)           ,
             .data_pid           (bulk_data_pid) 
 
                                 )                           ;
@@ -58,9 +60,11 @@ data_toggle_synchronizer    interrupt_toggle_synchronizer   (
             .rst_n              (rst_n)                     ,
             .valid              (is_interrupt_transfer)     ,
             .ack_valid          (in_ack_valid)              ,
+            .init_toggle_bit    (init_toggle_bit)           ,
             .data_pid           (interrupt_data_pid) 
 
                                 )                           ;
+
 
  
 ctrl_data_toggle_synchronizer   ctrl_toggle_synchronizer    (
@@ -73,6 +77,7 @@ ctrl_data_toggle_synchronizer   ctrl_toggle_synchronizer    (
             .data_pid           (control_data_pid) 
 
                                 )                           ;
+
 
  
 iso_data_toggle_synchronizer    iso_togle_synchronzer       (

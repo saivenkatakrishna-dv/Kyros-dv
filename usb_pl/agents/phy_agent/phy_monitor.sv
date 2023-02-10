@@ -49,7 +49,6 @@ class phy_monitor extends uvm_monitor;
         tx.rx_sync_error=0;
         tx.rx_align_error=0;
         tx.rx_line_error=0;
-        tx.force_bitstuff_err=vif.mon_cb.force_bitstuff_err;
         ap.write(tx);
 
         // Packet collector assumes SOP/EOP accompany valid byte.
@@ -65,6 +64,7 @@ class phy_monitor extends uvm_monitor;
           `uvm_warning("PHY_MON","DUT TX byte without SOP; response packet not collected")
 
         if (collecting && vif.mon_cb.tx_byte_eop) begin
+          rsp.end_ns = $realtime / 1ns;
           `uvm_info("PHY_MON",rsp.convert2string(),UVM_MEDIUM)
           rsp_ap.write(rsp);
           rsp=null;

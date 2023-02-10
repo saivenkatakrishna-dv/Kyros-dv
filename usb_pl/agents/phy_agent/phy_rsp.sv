@@ -2,6 +2,7 @@ class phy_rsp extends uvm_sequence_item;
   `uvm_object_utils(phy_rsp)
 
   byte unsigned bytes[$];
+  real          end_ns;      // simulation time (ns) of the clock edge that carried tx_byte_eop
 
   function new(string name="phy_rsp");
     super.new(name);

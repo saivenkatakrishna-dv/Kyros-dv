@@ -40,24 +40,27 @@ class usb_ep_bridge extends usb_tgt_listener;
     m.set_halt(ep, is_in, halt);
   endfunction
 
+  virtual function void host_corrupt_data();
+    m.corrupt_next_data = 1;
+  endfunction
+
   virtual function void host_drain_out(bit [3:0] ep);
-    ep_pkt p;
-    while (m.pop_out_pkt(ep, p)) begin end
+    m.drain_out_ep(ep);
   endfunction
 
   // rst_n is a net, so it is forced by hierarchical path. Default usb_pl_top.rst_n,
   // override with +RST_PATH=<path to the net that feeds the DUT reset>.
   virtual function void host_rst(bit level);
-    string path = "usb_pl_top.rst_n";
-    void'($value$plusargs("RST_PATH=%s", path));
-    if (!level) begin
-      if (!uvm_hdl_force(path, 0))
-        `uvm_error("RESET", $sformatf("uvm_hdl_force failed on '%s' (set +RST_PATH)", path))
-    end
-    else begin
-      if (!uvm_hdl_release(path))
-        `uvm_error("RESET", $sformatf("uvm_hdl_release failed on '%s'", path))
-    end
+  string path = "usb_pl_top.rst_n";
+  void'($value$plusargs("RST_PATH=%s", path));
+  if (!level) begin
+    if (!uvm_hdl_deposit(path, 0))
+      `uvm_error("RESET", $sformatf("uvm_hdl_deposit failed on '%s' (set +RST_PATH)", path))
+  end
+  else begin
+    if (!uvm_hdl_deposit(path, 1))
+      `uvm_error("RESET", $sformatf("uvm_hdl_deposit failed on '%s'", path))
+  end
   endfunction
 endclass
 
@@ -67,6 +70,7 @@ endclass
 class usb_out_collector extends uvm_subscriber #(ep_pkt);
   `uvm_component_utils(usb_out_collector)
   ep_pkt pkts[$];                       // private copies of every accepted OUT packet
+  event  added;                         // triggered for every collected packet
   function new(string name = "usb_out_collector", uvm_component parent = null);
     super.new(name, parent);
   endfunction
@@ -75,6 +79,7 @@ class usb_out_collector extends uvm_subscriber #(ep_pkt);
     c.ep = t.ep; c.pid = t.pid; c.is_in = t.is_in; c.is_setup = t.is_setup;
     foreach (t.data[i]) c.data.push_back(t.data[i]);
     pkts.push_back(c);
+    ->added;
     `uvm_info("OUT_COL", $sformatf("ep%0d OUT packet collected, %0d bytes", t.ep, t.data.size()), UVM_LOW)
   endfunction
 endclass
@@ -89,7 +94,7 @@ class usb_pl_seq_test extends usb_pl_base_test;
   bit [6:0]     dev_addr       = 7'd1;     // same address as the verified control tests
   bit           check_delivery = 0;
   int unsigned  delivery_ep    = 0;
-  bit           delivery_en    = 0;        // +CHECK_OUT_DELIVERY=1 once the RTL drives payload_out_valid
+  int unsigned  delivery_wait_ns = 200000;  // longest wait for the last OUT payload after the sequence ends
   int unsigned  hs_intr_mps    = 1024;     // +HS_INT_MPS=<n> overrides
 
   function new(string name = "usb_pl_seq_test", uvm_component parent = null);
@@ -122,6 +127,37 @@ class usb_pl_seq_test extends usb_pl_base_test;
     return env.phy.sqr.vif.speed;
   endfunction
 
+  // Clocks one byte takes on the wire (8 bit times; 1 when +PHY_BYTE_PACING=0).
+  function int unsigned byte_period();
+    real bit_ns; int unsigned n; int unsigned en;
+    case (speed())
+      2'b00:   bit_ns = 1000.0 / 1.5;
+      2'b10:   bit_ns = 1000.0 / 480.0;
+      default: bit_ns = 1000.0 / 12.0;
+    endcase
+    n = int'($floor(8.0 * bit_ns * env.phy.sqr.vif.clk_mhz / 1000.0 + 0.5));
+    en = 1;
+    void'($value$plusargs("PHY_BYTE_PACING=%d", en));
+    if (en == 0 || n < 1) n = 1;
+    return n;
+  endfunction
+
+  // Slow endpoint: the first IN byte comes half a byte time after payload_request and every following byte half a
+  // byte time after the previous one was taken, so the data arrives later than usual but still in time for the wire.
+  // (At high speed a byte time is one clock, so there is no room: the delays are 0.)
+  // +EP_REQ_DELAY=n and +EP_BYTE_GAP=n override them (clocks).
+  protected function void set_slow_endpoint();
+    int unsigned bp, d, g;
+    bp = byte_period();
+    d  = bp / 2;
+    g  = bp / 2;
+    void'($value$plusargs("EP_REQ_DELAY=%d", d));
+    void'($value$plusargs("EP_BYTE_GAP=%d", g));
+    ep_m.in_req_delay_min = d;  ep_m.in_req_delay_max = d;
+    ep_m.in_byte_gap_min  = g;  ep_m.in_byte_gap_max  = g;
+    `uvm_info("SLOW_EP", $sformatf("endpoint model: first byte %0d clk after payload_request, %0d clk between bytes (byte time %0d clk)", d, g, bp), UVM_LOW)
+  endfunction
+
   protected task wait_speed_known();
     int unsigned n = 0;
     while (!(speed() === 2'b00 || speed() === 2'b01 || speed() === 2'b10)) begin
@@ -140,14 +176,36 @@ class usb_pl_seq_test extends usb_pl_base_test;
 
   // Compare the OUT packets the model accepted (ap_out) with the ones the sequence expects.
   // Control endpoint: zero-length packets are ignored, the status-stage ZLP is not tracked.
-  protected function void check_out_delivery(usb_pl_seq_base s);
-    ep_pkt got[$];
-    byte unsigned e[$][];
+  // The DUT streams the payload of the last packet on payload_out after it has sent the ACK, so it can still be
+  // streaming when the sequence ends (at HS 64 bytes take 64 clocks). The check therefore waits until all
+  // expected packets have arrived, or for at most delivery_wait_ns.
+  protected function void collected_pkts(output ep_pkt got[$]);
+    got.delete();
     foreach (out_col.pkts[i])
       if (out_col.pkts[i].ep == delivery_ep && (delivery_ep != 0 || out_col.pkts[i].data.size() != 0))
         got.push_back(out_col.pkts[i]);
+  endfunction
+
+  protected task check_out_delivery(usb_pl_seq_base s);
+    ep_pkt got[$];
+    byte unsigned e[$][];
     foreach (s.exp_out[i])
       if (delivery_ep != 0 || s.exp_out[i].size() != 0) e.push_back(s.exp_out[i]);
+    collected_pkts(got);
+    if (got.size() < e.size()) begin
+      fork
+        begin
+          forever begin
+            @(out_col.added);
+            collected_pkts(got);
+            if (got.size() >= e.size()) break;
+          end
+        end
+        #(delivery_wait_ns * 1ns);
+      join_any
+      disable fork;
+    end
+    collected_pkts(got);
     if (got.size() != e.size())
       `uvm_error("DELIVERY", $sformatf("ep%0d: model accepted %0d OUT packets, sequence expects %0d (collector saw %0d packets on all endpoints)",
                                        delivery_ep, got.size(), e.size(), out_col.pkts.size()))
@@ -158,14 +216,13 @@ class usb_pl_seq_test extends usb_pl_base_test;
         `uvm_error("DELIVERY", $sformatf("ep%0d packet %0d differs (model %0d bytes, expected %0d bytes)",
                                          delivery_ep, i, got[i].data.size(), e[i].size()))
     end
-  endfunction
+  endtask
 
   virtual task run_phase(uvm_phase phase);
     usb_pl_seq_base s;
     phase.raise_objection(this);
     phase.phase_done.set_drain_time(this, 100);
     void'($value$plusargs("HS_INT_MPS=%d", hs_intr_mps));
-    void'($value$plusargs("CHECK_OUT_DELIVERY=%d", delivery_en));
 
     pick_address();
     ep_m = env.ep.ep_m;                      // same handle the verified tests use
@@ -182,9 +239,7 @@ class usb_pl_seq_test extends usb_pl_base_test;
     configure_seq(s);
     s.start(env.phy.sqr);
 
-    if (check_delivery && delivery_en) check_out_delivery(s);
-    else if (check_delivery)
-      `uvm_info("DELIVERY", "OUT data comparison skipped (known RTL issue: payload_out_valid); enable with +CHECK_OUT_DELIVERY=1", UVM_LOW)
+    if (check_delivery) check_out_delivery(s);
     phase.drop_objection(this);
   endtask
 endclass
@@ -227,6 +282,10 @@ endclass
 // ============================================================================
 // CONTROL TESTS (the five verified ones are in usb_pl_base_test.sv)
 // ============================================================================
+
+// Default smoke test (the run scripts use it when TEST is not given): one control read.
+`USB_SEQ_TEST_BEGIN(usb_pl_test, ctrl_in_basic_sequence, usb_ctrl_seq_test)
+endclass
 
 `USB_SEQ_TEST_BEGIN(ctrl_in_short_pkt_test, ctrl_in_short_pkt_sequence, usb_ctrl_seq_test)
 endclass
@@ -527,6 +586,52 @@ endclass
 `USB_SEQ_TEST_BEGIN(intr_back_to_back_test, intr_back_to_back_sequence, usb_intr_seq_test)
   virtual function void configure_seq(usb_pl_seq_base s);
     check_delivery = 1;
+  endfunction
+endclass
+
+// ============================================================================
+// TIMING EDGE CASES
+// ============================================================================
+
+// DATA / ACK just inside and just past the device timeout (16 .. 18 bit times LS/FS, 736 .. 816 HS)
+`USB_SEQ_TEST_BEGIN(ctrl_host_timeout_edge_test, ctrl_host_timeout_edge_sequence, usb_ctrl_seq_test)
+endclass
+
+`USB_SEQ_TEST_BEGIN(intr_host_timeout_edge_test, intr_host_timeout_edge_sequence, usb_intr_seq_test)
+endclass
+
+// smallest / largest legal host gap
+`USB_SEQ_TEST_BEGIN(ctrl_min_gap_test, ctrl_min_gap_sequence, usb_ctrl_seq_test)
+endclass
+
+`USB_SEQ_TEST_BEGIN(ctrl_max_gap_test, ctrl_max_gap_sequence, usb_ctrl_seq_test)
+endclass
+
+`USB_SEQ_TEST_BEGIN(intr_max_gap_test, intr_max_gap_sequence, usb_intr_seq_test)
+  virtual function void configure_seq(usb_pl_seq_base s);
+    check_delivery = 1;
+  endfunction
+endclass
+
+// slow endpoint: IN data arrives late relative to payload_request and between bytes
+`USB_SEQ_TEST_BEGIN(intr_slow_endpoint_test, intr_in_toggle_sequence, usb_intr_seq_test)
+  virtual function void configure_ep_model();
+    super.configure_ep_model();
+    set_slow_endpoint();
+  endfunction
+endclass
+
+// PHY back-pressure: tx_byte_ready stalls after every byte
+`USB_SEQ_TEST_BEGIN(ctrl_phy_backpressure_test, ctrl_phy_backpressure_sequence, usb_ctrl_seq_test)
+endclass
+
+`USB_SEQ_TEST_BEGIN(intr_phy_backpressure_test, intr_phy_backpressure_sequence, usb_intr_seq_test)
+endclass
+
+// HS: NYET / PING responses in the high-speed window with the smallest, typical and largest host gap
+`USB_SEQ_TEST_BEGIN(ctrl_hs_nyet_ping_timing_test, ctrl_hs_nyet_ping_timing_sequence, usb_ctrl_seq_test)
+  virtual function void configure_ep_model();
+    if (speed() == 2'b10) ep_m.configure_ep(0, 1'b0, EP_CTRL, 64, 128);   // two-packet buffer -> NYET
   endfunction
 endclass
 

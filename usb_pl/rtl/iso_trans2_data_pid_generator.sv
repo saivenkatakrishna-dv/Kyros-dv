@@ -14,7 +14,7 @@ localparam     [7:0]    DATA0   =   8'hc3       ;
 localparam     [7:0]    DATA1   =   8'h4B       ;
 
 
-typedef enum   {
+typedef enum logic {
     
     S_DATA0     ,
     S_DATA1
@@ -62,11 +62,6 @@ begin
 
         end
 
-        default : begin
-
-            next_state  =   S_DATA1     ;
-
-        end
 
     endcase
 

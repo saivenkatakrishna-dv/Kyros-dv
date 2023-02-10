@@ -16,15 +16,29 @@ usb_pl/
     ep_agent/   (PASSIVE)
         ep_tx / _sequence / _sqr / _driver / _monitor
         ep_agent_config / _agent / _agent_pkg
-  env/        usb_pl_env_config.sv, usb_pl_env.sv, usb_pl_env_pkg.sv, usb_pl_scoreboard.sv
+  env/        usb_pl_env_config.sv, usb_pl_env.sv, usb_pl_env_pkg.sv, usb_pl_scoreboard.sv (UVM wrapper),
+              usb_pl_sb_core.sv (device-side reference checker, pure SV)
+  docs/       USB2_Control_Interrupt_Test_Plan_4.xlsx (test plan + regression sheets), usb_pl_verification_guide.docx (the one guide)
+  tools/sb_selftest/   stand-alone proof of the checker (reference device + injected bugs, Verilator)
   sequences/    usb_pl_vseq.sv  (if enabled)
   tests/        usb_pl_base_test.sv, usb_pl_test.sv, usb_pl_test_pkg.sv
   top/          usb_pl_top.sv
   filelist/     usb_pl.f
-  scripts/      run_xrun.sh, run_questa.sh, run_vcs.sh
+  scripts/      run_regression.py, run_xrun.sh, run_questa.sh, run_vcs.sh
+  config/       regression_tests.csv (tests and configurations for run_regression.py)
+  legacy/       old files that no package includes
 ```
 
 ## Run
+
+```bash
+cd sim
+python3 ../scripts/run_regression.py --tags smoke --speed fs --jobs 4
+python3 ../scripts/run_regression.py --all --jobs 8 --cov
+```
+See docs/usb_pl_verification_guide.docx, section 6.
+
+Single test with the scripts:
 
 ```bash
 scripts/run_xrun.sh      # Xcelium
@@ -50,3 +64,18 @@ Environment variables: `TEST` (default `usb_pl_test`), `UVM_VERBOSITY`,
 The protocol is a placeholder valid/ready handshake. Replace it in:
 interface signals, transaction fields, driver, monitor, sequences,
 scoreboard checking, coverage, and connect the DUT in the top module.
+
+## Device-side scoreboard
+
+`usb_pl_scoreboard` samples both interfaces every clock (no analysis-port plumbing needed) and checks the
+DUT against USB 2.0 chapter 8 for LS / FS / HS and control, bulk, interrupt and isochronous transfers.
+Errors are `UVM_ERROR [SB_xxx]`; the rule table at the end of the run shows how often each rule was
+checked (0 checks = the tests never exercised it).  See section 9 of docs/usb_pl_verification_guide.docx.
+
+Clock: the testbench runs at 60 MHz (UTMI 8-bit). `CLK_MHZ` in `top/usb_pl_top.sv` (override with
+`-defparam usb_pl_top.CLK_MHZ=<f>`) drives the clock, the six `*_TURNAROUND_*` DUT parameters, the PHY byte pacing, the
+sequence timing and the scoreboard windows (LS 80..260, FS 10..32, HS 1..24 clocks). Speed: `+SPEED=ls|fs|hs`.
+See section 7 of docs/usb_pl_verification_guide.docx.
+
+Useful plusargs: `+SB_CLK_MHZ=f`, `+SB_VERBOSE=1`, `+SB_TA_FS_MAX=n` (and LS/HS, MIN/MAX),
+`+SB_STRICT_SETUP=0`, `+SB_AUTO_ZLP=0`, `+SB_ADDR_VALID_MODE=1`, `+SB_MPS_IN_<ep>=n`, `+SB_OFF=1`.

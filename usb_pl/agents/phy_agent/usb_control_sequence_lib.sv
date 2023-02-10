@@ -995,7 +995,8 @@ class ctrl_host_timeout_sequence extends usb_control_base_sequence;
   virtual task body();
     phy_rsp r1, r2; usb_rsp_kind_e k1, k2;
     byte unsigned a[], b[], p[];
-    if (late_cycles == 0) late_cycles = (spd() == 2'b00) ? 1200 : 400;
+    // the DUT has certainly timed out 18 bit times (LS/FS) / 816 bit times (HS) after the packet it was waiting for
+    if (late_cycles == 0) late_cycles = host_timeout_clks + host_timeout_clks / 4 + 4;
 
     // Part 1: the host ACK of an IN data packet arrives too late
     set_get_descriptor(8'h02, ep0_mps);            // exactly one full packet
@@ -1049,12 +1050,12 @@ class ctrl_sof_interleave_sequence extends usb_control_base_sequence;
     send_setup_stage();
     forever begin
       send_sof_packet(frame); frame++;
-      expect_silence("SOF", 40);
+      expect_silence("SOF");
       receive_control_in_packet(pid, 1'b1, rsp, got, nak);
       if (!got) return;
       get_payload(rsp, pl); plen = pl.size(); total += plen;
       send_sof_packet(frame); frame++;
-      expect_silence("SOF", 40);
+      expect_silence("SOF");
       if (plen < ep0_mps || total >= setup_wlength()) break;
       pid = (pid == PID_DATA1) ? PID_DATA0 : PID_DATA1;
     end
@@ -1272,6 +1273,7 @@ class ctrl_out_oversize_sequence extends usb_control_base_sequence;
     set_vendor_control_out(ep0_mps + 1);
     send_setup_stage();
     send_token_packet(PID_OUT, dev_addr, 4'd0);
+    if (tgt != null) tgt.host_corrupt_data();      // the DUT drops it: the endpoint model must not count it as a packet
     send_data_packet(PID_DATA1, big);
     response_timeout_cycles = response_timeout;
     wait_optional_response(rsp, got);
@@ -1287,5 +1289,148 @@ class ctrl_out_oversize_sequence extends usb_control_base_sequence;
     exp_out.delete();
     send_setup_stage();
     run_control_out_transfer();
+  endtask
+endclass
+
+// ============================================================================
+// Timing edge cases (USB 2.0 7.1.18, 8.7.2)
+// ============================================================================
+
+// ---- host timeout edge: DATA / ACK just inside and just past the device timeout ---------------
+// The device waits 16 .. 18 bit times (LS/FS) or 736 .. 816 bit times (HS) for the packet it expects.
+//   inside the lower limit : the packet must be accepted
+//   past the upper limit   : the packet must be ignored (the device has given up)
+// The edge_margin clocks (+EDGE_MARGIN=n, default 6) keep the test away from the grey zone between the limits.
+class ctrl_host_timeout_edge_sequence extends usb_control_base_sequence;
+  `uvm_object_utils(ctrl_host_timeout_edge_sequence)
+  function new(string name = "ctrl_host_timeout_edge_sequence"); super.new(name); endfunction
+
+  protected task edge_out_transfer(input bit in_time, input byte unsigned base);
+    byte unsigned p[];
+    set_vendor_control_out(8);
+    fill_out_data(8, base);
+    p = new[8]; foreach (p[i]) p[i] = out_data[i];
+    send_setup_stage();
+    edge_out_data(4'd0, PID_DATA1, p, in_time);
+    if (in_time) begin
+      expect_handshake(PID_ACK, "OUT DATA just inside the device timeout");
+      exp_out.push_back(p);
+    end
+    else begin
+      expect_silence("OUT DATA after the upper device timeout");
+      send_control_out_packet(PID_DATA1, p);                  // proper retry
+    end
+    receive_status_in();
+  endtask
+
+  virtual task body();
+    phy_rsp r1, r2, r3; usb_rsp_kind_e k1, k2, k3;
+    byte unsigned a[], b[];
+
+    // ---- IN data stage, host ACK just inside the timeout: accepted, the next IN returns the next packet
+    set_get_descriptor(8'h02, 2 * ep0_mps);
+    send_setup_stage();
+    edge_in_ack(4'd0, 1'b1, r1, k1);
+    if (k1 != RSP_DATA) begin `uvm_error("CTRL_EDGE", "no DATA packet for the first IN"); return; end
+    host_in(4'd0, 1'b1, 1'b1, r2, k2);
+    if (k2 != RSP_DATA) begin `uvm_error("CTRL_EDGE", "no DATA packet for the second IN"); return; end
+    get_payload(r1, a); get_payload(r2, b);
+    if (r2.get_pid() == r1.get_pid() || bytes_equal(a, b))
+      `uvm_error("CTRL_EDGE", "the host ACK sent just inside the device timeout was ignored: the next IN returned the same packet")
+    send_status_out();
+
+    // ---- IN data stage, host ACK after the upper limit: ignored, the packet is sent again
+    set_get_descriptor(8'h02, 2 * ep0_mps);
+    send_setup_stage();
+    edge_in_ack(4'd0, 1'b0, r1, k1);
+    if (k1 != RSP_DATA) begin `uvm_error("CTRL_EDGE", "no DATA packet for the first IN"); return; end
+    host_in(4'd0, 1'b1, 1'b1, r2, k2);
+    if (k2 != RSP_DATA) begin `uvm_error("CTRL_EDGE", "no DATA packet for the repeated IN"); return; end
+    get_payload(r1, a); get_payload(r2, b);
+    if (r2.get_pid() != r1.get_pid() || !bytes_equal(a, b))
+      `uvm_error("CTRL_EDGE", "the host ACK sent after the upper device timeout was accepted: the repeated IN did not return the same packet")
+    host_in(4'd0, 1'b1, 1'b1, r3, k3);                         // the second packet of the data stage
+    if (k3 != RSP_DATA || r3.get_pid() == r2.get_pid())
+      `uvm_error("CTRL_EDGE", "no new DATA packet after the retransmission was ACKed")
+    send_status_out();
+
+    // ---- OUT data stage: DATA just inside / after the timeout that follows the OUT token
+    edge_out_transfer(1'b1, 8'h50);
+    edge_out_transfer(1'b0, 8'h60);
+  endtask
+endclass
+
+// ---- smallest and largest legal host gap ---------------------------------------------------------
+// One IN transfer and one OUT transfer with every host gap at the spec minimum (LS/FS 2 bit times, HS 88 for host after
+// host, HS 8 after a DUT packet) or just under the spec maximum (LS/FS 7.5 bit times, HS 192).  The DUT must complete both.
+class ctrl_gap_sequence extends usb_control_base_sequence;
+  `uvm_object_utils(ctrl_gap_sequence)
+  function new(string name = "ctrl_gap_sequence"); super.new(name); endfunction
+  virtual task body();
+    set_get_descriptor(8'h02, 2 * ep0_mps);
+    send_setup_stage();
+    run_control_in_transfer();
+    set_vendor_control_out(8);
+    fill_out_data(8, 8'h30);
+    send_setup_stage();
+    run_control_out_transfer();
+  endtask
+endclass
+
+class ctrl_min_gap_sequence extends ctrl_gap_sequence;
+  `uvm_object_utils(ctrl_min_gap_sequence)
+  function new(string name = "ctrl_min_gap_sequence"); super.new(name); gap_mode = GAP_MIN; endfunction
+endclass
+
+class ctrl_max_gap_sequence extends ctrl_gap_sequence;
+  `uvm_object_utils(ctrl_max_gap_sequence)
+  function new(string name = "ctrl_max_gap_sequence"); super.new(name); gap_mode = GAP_MAX; endfunction
+endclass
+
+// ---- PHY back-pressure on the DUT TX path --------------------------------------------------------
+// tx_byte_ready is held low for extra clocks after every accepted byte (random per byte), like a PHY that needs
+// more time for stuffed bits.  The DUT must hold tx_byte / tx_byte_valid stable and deliver complete, correct packets.
+//   phase 1: up to 2 bit times of extra stall per byte (bit stuffing)
+//   phase 2: up to one whole byte time of extra stall per byte
+class ctrl_phy_backpressure_sequence extends usb_control_base_sequence;
+  `uvm_object_utils(ctrl_phy_backpressure_sequence)
+  function new(string name = "ctrl_phy_backpressure_sequence"); super.new(name); endfunction
+  virtual task body();
+    int unsigned ph[2];
+    ph[0] = (clks_per_bit_x8 / 4 < 2) ? 2 : clks_per_bit_x8 / 4;     // 2 bit times
+    ph[1] = (clks_per_bit_x8     < 4) ? 4 : clks_per_bit_x8;         // 1 byte time
+    foreach (ph[i]) begin
+      stall_set(ph[i]);
+      set_get_descriptor(8'h02, 2 * ep0_mps);
+      send_setup_stage();
+      run_control_in_transfer();
+      stall_restore();
+    end
+  endtask
+endclass
+
+// ---- HS: NYET and PING responses inside the high-speed window, with every host gap --------------
+// Runs the PING / NYET flow three times (typical, smallest and largest host gap) with the response-time
+// watcher on, so each ACK / NYET / NAK has to start 1 .. 24 clocks (8 .. 192 bit times) after the host packet.
+class ctrl_hs_nyet_ping_timing_sequence extends ctrl_out_hs_ping_nyet_sequence;
+  `uvm_object_utils(ctrl_hs_nyet_ping_timing_sequence)
+  function new(string name = "ctrl_hs_nyet_ping_timing_sequence"); super.new(name); endfunction
+  virtual task body();
+    if (spd() != 2'b10) begin
+      `uvm_info("CTRL_PING", "PING / NYET exist only at high speed; test skipped", UVM_LOW)
+      return;
+    end
+    fork : ta_hs
+      turnaround_watcher();
+    join_none
+    ta_check_en = 1;
+    for (int i = 0; i < 3; i++) begin
+      gap_mode = (i == 0) ? GAP_TYP : (i == 1) ? GAP_MIN : GAP_MAX;
+      timing_init();
+      super.body();
+      if (tgt != null) tgt.host_drain_out(4'd0);               // the application empties the buffer for the next pass
+    end
+    ta_check_en = 0;
+    disable ta_hs;
   endtask
 endclass

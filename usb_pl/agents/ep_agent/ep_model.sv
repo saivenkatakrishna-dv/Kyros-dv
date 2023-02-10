@@ -24,6 +24,16 @@
 //  The top has no ep_accept port: the accept / drop decision of "block 10" is
 //  taken inside this model in the cycle of rx_pkt_valid (halt, toggle, room).
 // ============================================================================
+// One OUT DATA packet on its way from the DUT to the endpoint: its PID has been released, its payload may
+// still be streaming on payload_out while the host already sends the next token or packet.
+class ep_rx_ctx;
+  ep_pkt       pkt;
+  bit          accept, toggle_ok, decided;
+  bit          setup_data, corrupt, addr_ok, valid, cur_setup;
+  bit          drain;           // the application consumes this packet as soon as it is complete
+  int unsigned wait_cnt;
+endclass
+
 class ep_model extends uvm_component;
   `uvm_component_utils(ep_model)
 
@@ -92,13 +102,12 @@ class ep_model extends uvm_component;
   protected bit [6:0]    pending_address;
   protected bit [7:0]    configuration_value;
 
-  typedef enum {RX_IDLE, RX_WAIT_PAY, RX_COLLECT} rx_st_e;
-  protected rx_st_e      rx_st;
+  protected ep_rx_ctx    rx_wait;       // packet released by the DUT, first payload byte not seen yet
+  protected ep_rx_ctx    rx_cur;        // packet whose payload is streaming now (may overlap the next token / packet)
+  protected bit          rx_byte_taken; // a payload byte was collected in this clock
   protected bit          rx_valid_q;
-  protected int unsigned rx_wait_cnt;
   protected bit [3:0]    rx_pid_q;
-  protected ep_pkt       rx_pkt;
-  protected bit          rx_accept, rx_setup_data, rx_toggle_ok;
+  bit                    corrupt_next_data;   // set by the host BFM: the next DATA packet is corrupted on purpose
   protected ep_pkt       set_pkt;
 
   // SETUP sampling protection. A byte may be accepted only once per clock
@@ -190,6 +199,7 @@ class ep_model extends uvm_component;
   function void set_target_full(int unsigned ep, usb_pid_e pid, bit [6:0] addr);
     set_target(ep, pid);
     tgt_addr = addr; tgt_addr_valid = 1;
+    corrupt_next_data = 0;                      // a new token: the previous corrupted packet is over
     if (ep == nak_ep && addr == func_addr) begin
       if (pid == PID_IN)  in_tok_cnt++;
       if (pid == PID_OUT) out_tok_cnt++;
@@ -304,6 +314,15 @@ class ep_model extends uvm_component;
     return 1;
   endfunction
 
+  // The application empties the OUT buffer of one endpoint: packets already received are consumed now,
+  // a packet that is still streaming is consumed as soon as it is complete.
+  function void drain_out_ep(int unsigned ep);
+    ep_pkt p;
+    while (pop_out_pkt(ep, p)) begin end
+    if (rx_cur  != null && rx_cur.pkt.ep  == ep) rx_cur.drain  = 1;
+    if (rx_wait != null && rx_wait.pkt.ep == ep) rx_wait.drain = 1;
+  endfunction
+
   function int unsigned out_pkts_pending(int unsigned ep);
     if (ep > 15) `uvm_fatal("EP_MODEL", "out_pkts_pending endpoint out of range")
     return out_ep[ep].q.size();
@@ -407,11 +426,11 @@ class ep_model extends uvm_component;
 
   // Accept decision for the data packet released by rx_pkt_valid:
   //   not halted && PID matches toggle && room.  Toggle mismatch -> discard but DUT still ACKs (8.6.4).
-  protected function bit calc_accept(bit [3:0] pid);
-    ep_ctx c = out_ep[cur_ep];
-    if (!cur_valid || !cur_addr_ok) return 0;
+  protected function bit calc_accept_for(int unsigned ep, bit [3:0] pid, bit setup, bit addr_ok, bit valid);
+    ep_ctx c = out_ep[ep];
+    if (!valid || !addr_ok) return 0;
     if (!c.init) return 0;
-    if (cur_setup) return (c.typ == EP_CTRL);       // SETUP is only for a control endpoint
+    if (setup) return (c.typ == EP_CTRL);       // SETUP is only for a control endpoint
     if (c.halted) return 0;
     if (!toggle_matches(c, pid)) return 0;
     if (force_accept >= 0) return force_accept[0]; // override buffer policy only
@@ -430,7 +449,7 @@ class ep_model extends uvm_component;
     else if (vif.speed inside {2'b01,2'b10}) begin out_ep[0].mps = 64; in_ep[0].mps = 64; end
     in_tok_cnt = 0; out_tok_cnt = 0; preload_q.delete(); preload_valid = 0;
     cur_valid = 0; cur_setup = 0; cur_pid = 0; cur_ep = 0; cur_addr_ok = 1; nospace_roll = 0;
-    in_wait_ack = 0; in_serving = 0; in_resent = 0; rx_st = RX_IDLE; rx_pkt = null; set_pkt = null;
+    in_wait_ack = 0; in_serving = 0; in_resent = 0; rx_wait = null; rx_cur = null; set_pkt = null;
     ctrl_out_expected = 0; ctrl_out_received = 0; ctrl_out_data_pending = 0;
     pending_address_valid = 0; pending_address = 0; configuration_value = 0;
     last_setup_sample_time = 0;
@@ -514,16 +533,19 @@ class ep_model extends uvm_component;
       tclr_req = '0;
       if (!vif.rst_n) continue;
 
-      if (rx_st != RX_IDLE)
+      rx_byte_taken = 0;
+      if (rx_cur != null || rx_wait != null)
         rx_stream_step();
 
       // rx_pkt_valid can stay high for two clocks on packets without payload
       // (ACK, zero-length DATA). Handle each released packet once.
       if (vif.rx_pkt_valid && (!rx_valid_q || vif.rx_pid != rx_pid_q)) begin
-        if (rx_st == RX_WAIT_PAY) finish_rx();     // previous packet had no payload: close it first
+        // previous packet had no payload: close it first. While an earlier packet is still streaming, the
+        // payload of the waiting one cannot have started, so it stays waiting.
+        if (rx_wait != null && rx_cur == null) close_waiting();
         on_pid(vif.rx_pid);
         // payload can be valid in the very clock the packet is released
-        if (rx_st == RX_WAIT_PAY && vif.payload_out_valid) begin rx_st = RX_COLLECT; rx_collect_byte(); end
+        if (rx_wait != null && rx_cur == null && !rx_byte_taken && vif.payload_out_valid) start_stream();
       end
       rx_valid_q = vif.rx_pkt_valid;
       rx_pid_q   = vif.rx_pid;
@@ -551,13 +573,9 @@ class ep_model extends uvm_component;
     bit was_wait = in_wait_ack;
     if (pid != PID_IN) in_wait_ack = 0;           // anything but ACK/IN ends the ACK wait (8.6.4)
 
-    if (rx_st != RX_IDLE) begin
-      `uvm_warning("EP_MODEL", "new packet released while OUT payload still streaming - payload dropped")
-      rx_st = RX_IDLE; n_out_drop++;
-    end
-
     if (is_token(pid)) begin
-      cur_pid = pid; cur_ep = vif.endpoint_address; cur_valid = 1;
+      //cur_pid = pid; cur_ep = vif.endpoint_address; cur_valid = 1;
+      cur_pid = pid; cur_ep = use_query_probe ? vif.endpoint_address : tgt_ep; cur_valid = 1;
       cur_setup   = (pid == PID_SETUP);
       cur_addr_ok = !check_addr || !tgt_addr_valid || (tgt_addr == func_addr);
       if (pid == PID_SETUP) begin
@@ -594,13 +612,16 @@ class ep_model extends uvm_component;
     end
     else if (is_data(pid)) begin
       if (cur_valid && (cur_pid == PID_OUT || cur_pid == PID_SETUP)) begin
-        rx_pkt = ep_pkt::type_id::create("out_pkt");
-        rx_pkt.ep = cur_ep; rx_pkt.pid = pid; rx_pkt.is_in = 0; rx_pkt.is_setup = cur_setup; rx_pkt.t = $time;
-        rx_setup_data = cur_setup;
-        rx_toggle_ok  = toggle_matches(out_ep[cur_ep], pid);
-        rx_accept     = calc_accept(pid);
-        rx_st         = RX_WAIT_PAY;
-        rx_wait_cnt   = 0;
+        ep_rx_ctx x;
+        if (rx_wait != null) close_waiting();      // only while an earlier packet is still streaming
+        x = new();
+        x.pkt = ep_pkt::type_id::create("out_pkt");
+        x.pkt.ep = cur_ep; x.pkt.pid = pid; x.pkt.is_in = 0; x.pkt.is_setup = cur_setup; x.pkt.t = $time;
+        x.setup_data = cur_setup; x.cur_setup = cur_setup;
+        x.corrupt    = corrupt_next_data; corrupt_next_data = 0;
+        x.addr_ok    = cur_addr_ok; x.valid = cur_valid;
+        if (rx_cur == null) decide_rx(x);          // else when the streaming packet is finished (toggle / room change then)
+        rx_wait = x;
       end
       else begin
         `uvm_warning("EP_MODEL", $sformatf("data PID %04b without OUT/SETUP token", pid)) n_unexp++;
@@ -624,52 +645,91 @@ class ep_model extends uvm_component;
   endfunction
 
   protected function void rx_stream_step();
-    case (rx_st)
-      RX_WAIT_PAY: begin
-        // The first payload byte may come a few clocks after the packet is released.
-        // It is a zero-length packet only if none shows up before the next packet
-        // (see rx_path) or within rx_pay_wait_max clocks.
-        if (vif.payload_out_valid) begin rx_st = RX_COLLECT; rx_collect_byte(); end
-        else if (++rx_wait_cnt > rx_pay_wait_max) finish_rx();
-      end
-      RX_COLLECT:  if (vif.payload_out_valid) rx_collect_byte();
-      default: ;
-    endcase
+    if (rx_cur != null) begin
+      if (vif.payload_out_valid) rx_collect_byte();
+    end
+    else if (rx_wait != null) begin
+      // The first payload byte may come a few clocks after the packet is released.
+      // It is a zero-length packet only if none shows up before the next packet
+      // (see rx_path) or within rx_pay_wait_max clocks.
+      if (vif.payload_out_valid) start_stream();
+      else if (++rx_wait.wait_cnt > rx_pay_wait_max) close_waiting();
+    end
+  endfunction
+
+  protected function void start_stream();
+    if (!rx_wait.decided) decide_rx(rx_wait);
+    rx_cur = rx_wait; rx_wait = null;
+    rx_collect_byte();
+  endfunction
+
+  protected function void close_waiting();         // the waiting packet had no payload (zero-length, or corrupted)
+    ep_rx_ctx x = rx_wait;
+    rx_wait = null;
+    finish_rx(x);
+  endfunction
+
+  // Accept decision of a packet: halt, toggle, room. Taken in the cycle of the PID, or, when an earlier packet
+  // is still streaming, when that one is finished.
+  protected function void decide_rx(ep_rx_ctx x);
+    x.toggle_ok = toggle_matches(out_ep[x.pkt.ep], x.pkt.pid);
+    x.accept    = calc_accept_for(x.pkt.ep, x.pkt.pid, x.cur_setup, x.addr_ok, x.valid);
+    x.decided   = 1;
   endfunction
 
   protected function void rx_collect_byte();
     // payload_out_valid qualifies payload_out and payload_out_last.
     // The final byte is collected before the packet is closed.
     if (vif.payload_out_valid) begin
-      rx_pkt.data.push_back(vif.payload_out);
-      if (vif.payload_out_last)
-        finish_rx();
+      ep_rx_ctx x = rx_cur;
+      rx_byte_taken = 1;
+      x.pkt.data.push_back(vif.payload_out);
+      // The endpoint buffer fills byte by byte while the payload streams, so the space it reports
+      // (endpoint_space_available / endpoint_nyet) already drops during the packet.
+      if (x.accept && x.addr_ok && !x.setup_data && !x.corrupt) begin
+        out_ep[x.pkt.ep].used++; ->state_chg;
+      end
+      `uvm_info("RXC_DBG", $sformatf("t=%0t byte=%02h last=%0b n=%0d pid=%04b ep=%0d",
+                $time, vif.payload_out, vif.payload_out_last, x.pkt.data.size(), x.pkt.pid, x.pkt.ep), UVM_LOW)
+      if (vif.payload_out_last) begin
+        rx_cur = null;
+        finish_rx(x);
+        if (rx_wait != null && !rx_wait.decided) decide_rx(rx_wait);
+      end
     end
   endfunction
 
-  protected function void finish_rx();
+  protected function void finish_rx(ep_rx_ctx x);
+    ep_pkt rx_pkt = x.pkt;
     ep_ctx c = out_ep[rx_pkt.ep];
-    rx_st = RX_IDLE;
-    if (rx_setup_data) return;                    // SETUP bytes arrive on setup_*, not payload_out
-    if (!cur_addr_ok) begin n_out_drop++; ->state_chg; return; end
+    if (!x.decided) decide_rx(x);
+    if (x.setup_data) return;                    // SETUP bytes arrive on setup_*, not payload_out
+    if (x.corrupt) begin                         // corrupted on purpose: not accepted, toggle not touched
+      x.corrupt = 0;
+      if (rx_pkt.data.size() != 0)
+        `uvm_error("EP_MODEL", $sformatf("ep%0d: DUT delivered %0d payload bytes of a corrupted OUT packet",
+                                         rx_pkt.ep, rx_pkt.data.size()))
+      n_out_drop++; ->state_chg; return;
+    end
+    if (!x.addr_ok) begin n_out_drop++; ->state_chg; return; end
     if (!data_pid_legal(c, rx_pkt.pid)) begin
       `uvm_warning("EP_MODEL", $sformatf("illegal DATA PID %04b for ep%0d type=%s speed=%0b",
                                            rx_pkt.pid, rx_pkt.ep, c.typ.name(), vif.speed))
       n_out_drop++; ->state_chg; return;
     end
-    if (!rx_accept) begin
+    if (!x.accept) begin
       if (c.halted) ;                              // DUT answers STALL
-      else if (!rx_toggle_ok) n_out_dup++;         // duplicate: ACKed, discarded, toggle kept (8.6.4)
+      else if (!x.toggle_ok) n_out_dup++;         // duplicate: ACKed, discarded, toggle kept (8.6.4)
       else n_out_drop++;                           // NAK case
       ->state_chg; return;
     end
     if (rx_pkt.data.size() > c.mps) begin         // beyond wMaxPacketSize: must not be taken (5.8.3)
       `uvm_error("EP_MODEL", $sformatf("ep%0d OUT packet %0d bytes > mps %0d",
                                        rx_pkt.ep, rx_pkt.data.size(), c.mps))
+      c.used -= rx_pkt.data.size();
       n_out_drop++; ->state_chg; return;
     end
-    c.q.push_back(rx_pkt);
-    c.used += rx_pkt.data.size();
+    c.q.push_back(rx_pkt);                        // c.used was counted while the bytes streamed
     // BULK/INT/CTRL: advance DATA toggle only for accepted packet.
     // ISO: no handshake and no DATA toggle tracking (USB 2.0 isochronous rules).
     if (c.typ != EP_ISO && check_toggle) c.toggle = ~c.toggle;
@@ -683,7 +743,7 @@ class ep_model extends uvm_component;
       end
     end
     ap_out.write(rx_pkt);
-    if (auto_drain) begin ep_pkt d; void'(pop_out_pkt(rx_pkt.ep, d)); end
+    if (auto_drain || x.drain) begin ep_pkt d; void'(pop_out_pkt(rx_pkt.ep, d)); end
     ->state_chg;
   endfunction
 
@@ -1113,7 +1173,7 @@ class ep_model extends uvm_component;
   endtask
 
   // ==========================================================================
-  task run();
+  task run_main();
     do_reset();
     fork
       reset_watch();
@@ -1125,7 +1185,7 @@ class ep_model extends uvm_component;
 
   task run_phase(uvm_phase phase);
     super.run_phase(phase);
-    run();
+    run_main();
   endtask
 
   function void report_phase(uvm_phase phase);

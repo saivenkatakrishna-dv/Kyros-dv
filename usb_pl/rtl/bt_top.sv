@@ -2,39 +2,46 @@
 module bt_top #(
     parameter int COUNTER_WIDTH = 32,
 
-    parameter logic [1:0] SPEED_FULL = 2'b00,
-    parameter logic [1:0] SPEED_LOW  = 2'b01,
-    parameter logic [1:0] SPEED_HIGH = 2'b10,
+    parameter logic [1:0] SPEED_FS = 2'b00,
+    parameter logic [1:0] SPEED_LS = 2'b01,
+    parameter logic [1:0] SPEED_HS = 2'b10,
 
     parameter logic [1:0] TYPE_CONTROL     = 2'b00,
     parameter logic [1:0] TYPE_BULK        = 2'b01,
-    parameter logic [1:0] TYPE_INTERRUPT   = 2'b10,
+    parameter logic [1:0] TYPE_INTERRUPT  = 2'b10,
     parameter logic [1:0] TYPE_ISOCHRONOUS = 2'b11,
 
-    parameter logic [31:0] FS_TURNAROUND_MIN = 32'd0,
-    parameter logic [31:0] FS_TURNAROUND_MAX = 32'd0,
+    parameter logic [COUNTER_WIDTH-1:0] LS_MIN = 80,
+    parameter logic [COUNTER_WIDTH-1:0] LS_MAX = 260,
 
-    parameter logic [31:0] LS_TURNAROUND_MIN = 32'd0,
-    parameter logic [31:0] LS_TURNAROUND_MAX = 32'd0,
+    parameter logic [COUNTER_WIDTH-1:0] FS_MIN = 10,
+    parameter logic [COUNTER_WIDTH-1:0] FS_MAX = 32,
 
-    parameter logic [31:0] HS_TURNAROUND_MIN = 32'd0,
-    parameter logic [31:0] HS_TURNAROUND_MAX = 32'd0
-)(
-    input  logic clk,
-    input  logic rst_n,
+    parameter logic [COUNTER_WIDTH-1:0] HS_MIN = 1,
+    parameter logic [COUNTER_WIDTH-1:0] HS_MAX = 24,
 
-    input  logic [1:0] speed_cfg,
-    input  logic [1:0] transaction_type,
+    parameter logic [COUNTER_WIDTH-1:0] LS_TIMEOUT = 680,
+    parameter logic [COUNTER_WIDTH-1:0] FS_TIMEOUT = 85,
+    parameter logic [COUNTER_WIDTH-1:0] HS_TIMEOUT = 102
 
-    input  logic phy_eop_ref,
-    input  logic phy_packet_start,
+) (
+    input  logic        clk,
+    input  logic        rst_n,
 
-    input  logic packet_valid,
-    input  logic [3:0] packet_pid,
-    input  logic packet_error,
+    input  logic [1:0]  speed_cfg,
+    input  logic [1:0]  transfer_type,
 
-    output logic bt_timeout_status,
-    output logic bt_timing_valid
+    input  logic        packet_valid,
+    input  logic [3:0]  packet_pid,
+    input  logic        packet_error,
+
+    input  logic        phy_eop_ref,
+    input  logic        phy_packet_start,
+    input  logic        phy_sop_ref,
+    input  logic        dev_eop_ref,
+
+    output logic        bt_timeout_status,
+    output logic        bt_timing_valid
 );
 
     localparam logic [3:0] PID_OUT   = 4'b0001;
@@ -42,139 +49,111 @@ module bt_top #(
     localparam logic [3:0] PID_SETUP = 4'b1101;
 
     logic transaction_start;
-    logic transaction_qualified;
 
-    logic [COUNTER_WIDTH-1:0] selected_min;
-    logic [COUNTER_WIDTH-1:0] selected_max;
-
-    logic [COUNTER_WIDTH-1:0] active_min;
-    logic [COUNTER_WIDTH-1:0] active_max;
+    logic [COUNTER_WIDTH-1:0] response_min;
+    logic [COUNTER_WIDTH-1:0] response_max;
+    logic [COUNTER_WIDTH-1:0] response_timeout;
 
     logic [COUNTER_WIDTH-1:0] elapsed_count;
+    logic [COUNTER_WIDTH-1:0] timer_limit;
 
     logic timer_clear;
     logic timer_enable;
     logic threshold_reached;
 
-    logic timing_check_en;
-    logic time_ok;
-    logic time_error;
-
+    // Detect valid IN, OUT and SETUP tokens.
     always_comb begin
-        transaction_qualified = 1'b0;
+        transaction_start = 1'b0;
 
         if (packet_valid) begin
             case (packet_pid)
+                PID_IN,
+                PID_OUT,
+                PID_SETUP: transaction_start = 1'b1;
 
-                PID_IN: begin
-                    transaction_qualified = 1'b1;
-                end
-
-                PID_OUT: begin
-                    if (transaction_type != TYPE_ISOCHRONOUS)
-                        transaction_qualified = 1'b1;
-                end
-
-                PID_SETUP: begin
-                    transaction_qualified = 1'b1;
-                end
-
-                default: begin
-                    transaction_qualified = 1'b0;
-                end
-
+                default: transaction_start = 1'b0;
             endcase
         end
     end
 
-    assign transaction_start = transaction_qualified;
-
-    // Select timing limits based on USB speed.
+    // Select timing values according to USB speed.
     always_comb begin
-        selected_min = '0;
-        selected_max = '0;
+        response_min     = '0;
+        response_max     = '0;
+        response_timeout = '0;
 
         case (speed_cfg)
 
-            SPEED_FULL: begin
-                selected_min = COUNTER_WIDTH'(FS_TURNAROUND_MIN);
-                selected_max = COUNTER_WIDTH'(FS_TURNAROUND_MAX);
+            SPEED_LS: begin
+                response_min     = LS_MIN;
+                response_max     = LS_MAX;
+                response_timeout = LS_TIMEOUT;
             end
 
-            SPEED_LOW: begin
-                selected_min = COUNTER_WIDTH'(LS_TURNAROUND_MIN);
-                selected_max = COUNTER_WIDTH'(LS_TURNAROUND_MAX);
+            SPEED_FS: begin
+                response_min     = FS_MIN;
+                response_max     = FS_MAX;
+                response_timeout = FS_TIMEOUT;
             end
 
-            SPEED_HIGH: begin
-                selected_min = COUNTER_WIDTH'(HS_TURNAROUND_MIN);
-                selected_max = COUNTER_WIDTH'(HS_TURNAROUND_MAX);
+            SPEED_HS: begin
+                response_min     = HS_MIN;
+                response_max     = HS_MAX;
+                response_timeout = HS_TIMEOUT;
             end
 
             default: begin
-                selected_min = '0;
-                selected_max = '0;
+                response_min     = '0;
+                response_max     = '0;
+                response_timeout = '0;
             end
 
         endcase
     end
 
-    // Capture timing limits for the active transaction.
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            active_min <= '0;
-            active_max <= '0;
-        end
-        else if (transaction_start) begin
-            active_min <= selected_min;
-            active_max <= selected_max;
-        end
-    end
+    bt_fsm_controller #(
+        .COUNTER_WIDTH(COUNTER_WIDTH)
+    ) u_bt_fsm_controller (
+        .clk                 (clk),
+        .rst_n               (rst_n),
 
-    bt_fsm_controller u_bt_fsm_controller (
-        .clk                (clk),
-        .rst_n              (rst_n),
+        .transaction_start   (transaction_start),
+        .packet_pid          (packet_pid),
+        .transfer_type       (transfer_type),
+        .packet_valid        (packet_valid),
+        .packet_error        (packet_error),
 
-        .transaction_start  (transaction_start),
+        .phy_eop_ref         (phy_eop_ref),
+        .phy_packet_start    (phy_packet_start),
+        .phy_sop_ref         (phy_sop_ref),
+        .dev_eop_ref         (dev_eop_ref),
 
-        .phy_eop_ref        (phy_eop_ref),
-        .phy_packet_start   (phy_packet_start),
+        .response_min        (response_min),
+        .response_max        (response_max),
+        .response_timeout    (response_timeout),
 
-        .packet_valid       (packet_valid),
-        .packet_pid         (packet_pid),
-        .packet_error       (packet_error),
+        .elapsed_count       (elapsed_count),
+        .threshold_reached   (threshold_reached),
 
-        .threshold_reached  (threshold_reached),
+        .timer_clear         (timer_clear),
+        .timer_enable        (timer_enable),
+        .timer_limit         (timer_limit),
 
-        .time_ok            (time_ok),
-        .time_error         (time_error),
-
-        .timer_clear        (timer_clear),
-        .timer_enable       (timer_enable),
-        .timing_check_en    (timing_check_en),
-
-        .bt_timeout_status  (bt_timeout_status),
-        .bt_timing_valid    (bt_timing_valid)
+        .bt_timeout_status   (bt_timeout_status),
+        .bt_timing_valid     (bt_timing_valid)
     );
 
     bt_timer #(
-        .COUNTER_WIDTH (COUNTER_WIDTH)
+        .COUNTER_WIDTH(COUNTER_WIDTH)
     ) u_bt_timer (
-        .clk                    (clk),
-        .rst_n                  (rst_n),
+        .clk                 (clk),
+        .rst_n               (rst_n),
+        .timer_clear         (timer_clear),
+        .timer_enable        (timer_enable),
+        .timer_limit         (timer_limit),
 
-        .timer_clear            (timer_clear),
-        .timer_enable           (timer_enable),
-        .timing_check_en        (timing_check_en),
-
-        .turnaround_min_cycles  (active_min),
-        .turnaround_max_cycles  (active_max),
-
-        .elapsed_count          (elapsed_count),
-        .threshold_reached      (threshold_reached),
-
-        .time_ok                (time_ok),
-        .time_error             (time_error)
+        .elapsed_count       (elapsed_count),
+        .threshold_reached   (threshold_reached)
     );
 
 endmodule

@@ -71,7 +71,12 @@ class usb_pl_seq_base extends usb_packet_sequence;
   int unsigned hs_intr_mps       = 1024;   // interrupt MPS used at high speed
 
   int unsigned max_nak_retries   = 3;
-  int unsigned response_timeout  = 1000;   // clocks to wait for a DUT response
+  // Clocks to wait for a complete DUT response packet.  0 = automatic: the host timeout (18 bit times LS/FS,
+  // 816 HS) plus the time the longest packet takes on the wire at the byte rate of the speed mode.
+  int unsigned response_timeout  = 0;
+  // Clocks a sequence stays silent-checked after a packet the DUT must ignore.  0 = automatic
+  // (a little more than the host timeout).
+  int unsigned silence_clks      = 0;
 
   // Results and scoreboard data collected while running
   int unsigned nak_count;                  // NAK handshakes seen by the retry helpers
@@ -94,11 +99,28 @@ class usb_pl_seq_base extends usb_packet_sequence;
   virtual task pre_start();
     super.pre_start();
     if (mps_from_speed) ep0_mps = (spd() == 2'b00) ? 8 : 64;
-    case (spd())
-      2'b00:   begin ta_min_cyc = 80; ta_max_cyc = 260; end
-      2'b01:   begin ta_min_cyc = 10; ta_max_cyc = 32;  end
-      default: begin ta_min_cyc = 1;  ta_max_cyc = 24;  end
-    endcase
+    // Response window in clocks from the host rx_eop to the first DUT byte, from USB 2.0 7.1.18
+    // (LS/FS 2 .. 6.5 bit times, HS 8 .. 192) and the clock of the testbench (phy_if.clk_mhz, set by
+    // CLK_MHZ in usb_pl_top.sv).  60 MHz: LS 80..260, FS 10..32, HS 1..24.
+    // Keep in step with the *_TURNAROUND_* parameters of protocol_layer_top (the top derives them from the same clock).
+    begin
+      real cpb, minbt, maxbt;
+      case (spd())
+        2'b00:   begin cpb = (1000.0 / 1.5)   * clk_mhz / 1000.0; minbt = 2; maxbt = 6.5; end
+        2'b01:   begin cpb = (1000.0 / 12.0)  * clk_mhz / 1000.0; minbt = 2; maxbt = 6.5; end
+        default: begin cpb = (1000.0 / 480.0) * clk_mhz / 1000.0; minbt = 8; maxbt = 192; end
+      endcase
+      ta_min_cyc = ceil_clk(minbt, cpb);
+      ta_max_cyc = floor_clk(maxbt, cpb);
+    end
+    // timing_init() (usb_packet_sequence) has already run in super.pre_start(): fill the automatic values
+    begin
+      int unsigned maxbytes = (spd() == 2'b10) ? 1024 + 3 : 64 + 3;
+      // +TX_STALL_MAX=n makes every DUT byte take up to n clocks longer: the wait for a full packet grows with it
+      if (response_timeout == 0)
+        response_timeout = host_timeout_clks + maxbytes * (rx_byte_period + p_sequencer.vif.tx_stall_max) + 100;
+      if (silence_clks     == 0) silence_clks     = host_timeout_clks + host_timeout_clks / 4 + 8;
+    end
     prepare();
   endtask
 
@@ -133,7 +155,7 @@ class usb_pl_seq_base extends usb_packet_sequence;
   // No response at all is the expected outcome.
   protected task expect_silence(input string context_name, input int unsigned window = 0);
     phy_rsp rsp; bit got;
-    response_timeout_cycles = (window != 0) ? window : response_timeout;
+    response_timeout_cycles = (window != 0) ? window : silence_clks;
     wait_optional_response(rsp, got);
     if (got)
       `uvm_error("SILENCE", $sformatf("%s: DUT answered PID=%02h (%0d bytes) but must stay silent",
@@ -248,6 +270,57 @@ class usb_pl_seq_base extends usb_packet_sequence;
     get_payload(rsp, got_p);
     if (!bytes_equal(got_p, exp_payload))
       `uvm_error(tag, $sformatf("payload mismatch: got %0d bytes, expected %0d bytes", got_p.size(), exp_payload.size()))
+  endfunction
+
+  // ------------------------------------------- host timeout edge helpers
+  // The device waits 16 .. 18 bit times (LS/FS) or 736 .. 816 bit times (HS) for the packet it expects (8.7.2).
+  // A packet that arrives within the lower limit must be accepted; one that arrives after the upper limit must be ignored.
+  // The edge tests stay edge_margin clocks away from each limit (the clock count of the sequence is not exact).
+  protected function int unsigned edge_clks(input bit in_time);
+    if (in_time) return (to_ok_clks > edge_margin) ? to_ok_clks - edge_margin : 1;
+    return host_timeout_clks + edge_margin;
+  endfunction
+
+  // Idle so that the next host packet starts about 'gap' clocks after the end of the DUT packet 'rsp'.
+  protected task idle_after_dut(input phy_rsp rsp, input int unsigned gap);
+    real elapsed; int unsigned e, n;
+    elapsed = ($realtime / 1ns - rsp.end_ns) * clk_mhz / 1000.0;
+    e = int'(elapsed);
+    n = (gap > e + 1) ? gap - e - 1 : 0;
+    after_dut = 0;                              // this replaces the usual host_resp_idle
+    send_idle(n);
+  endtask
+
+  // IN transaction (data must come back), then the host ACK at the edge of the device timeout.
+  protected task edge_in_ack(input bit [3:0] ep, input bit in_time, output phy_rsp rsp, output usb_rsp_kind_e kind);
+    host_in(ep, 1'b0, 1'b1, rsp, kind);
+    if (kind != RSP_DATA) return;
+    idle_after_dut(rsp, edge_clks(in_time));
+    send_handshake_packet(PID_ACK);
+  endtask
+
+  // OUT token, then the DATA packet at the edge of the device timeout (token end to DATA start).
+  protected task edge_out_data(input bit [3:0] ep, input bit [7:0] pid, input byte unsigned payload[], input bit in_time);
+    int unsigned base, want;
+    send_token_packet(PID_OUT, dev_addr, ep);
+    base = rx_active_tail_cycles + inter_packet_idle + 1;      // gap already spent: tail + idle after the token + the sop clock
+    want = edge_clks(in_time);
+    send_idle((want > base) ? want - base : 0);
+    send_data_packet(pid, payload);
+  endtask
+
+  // PHY back-pressure for the DUT TX path: tx_byte_ready stays low for up to 'extra' additional clocks after every
+  // accepted byte (random, per byte).  0 = no extra stall.  The previous value is restored by stall_restore().
+  int unsigned stall_saved;
+  protected function void stall_set(input int unsigned extra);
+    stall_saved = p_sequencer.vif.tx_stall_max;
+    p_sequencer.vif.tx_stall_max = extra;
+    // a stalled packet takes longer on the wire: the response timeout grows with the packet length
+    response_timeout = host_timeout_clks + ((spd() == 2'b10) ? 1027 : 67) * (rx_byte_period + extra) + 100;
+  endfunction
+  protected function void stall_restore();
+    p_sequencer.vif.tx_stall_max = stall_saved;
+    response_timeout = host_timeout_clks + ((spd() == 2'b10) ? 1027 : 67) * (rx_byte_period + stall_saved) + 100;
   endfunction
 
   // ------------------------------------------------- response-time watcher

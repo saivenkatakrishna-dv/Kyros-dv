@@ -1,0 +1,376 @@
+TOOL:	xrun	20.09-s009: Started on Feb 10, 2023 at 05:55:05 IST
+TOOL:	xrun(64)	20.09-s009: Started on Feb 10, 2023 at 05:55:05 IST
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+Loading snapshot worklib.usb_pl_top:sv .................... Done
+SVSEED default: 1
+xmsim: *W,RNDXCELON: A newer version of the SystemVerilog constraint solver is being used which has better support for array-solving, new solve-order mechanism, and seed stability enhancements..
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (20.09-s009)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test ctrl_out_multi_mps_test...
+UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+------------------------------------------------------------------
+Name                       Type                        Size  Value
+------------------------------------------------------------------
+uvm_test_top               ctrl_out_multi_mps_test     -     @3512
+  env                      usb_pl_env                  -     @3594
+    ep                     ep_agent                    -     @3809
+      ep_m                 ep_model                    -     @4029
+        ap_in              uvm_analysis_port           -     @4229
+        ap_out             uvm_analysis_port           -     @4131
+        ap_setup           uvm_analysis_port           -     @4180
+      mon                  ep_monitor                  -     @4000
+        ap                 uvm_analysis_port           -     @4049
+    phy                    phy_agent                   -     @3718
+      ap                   uvm_analysis_port           -     @3767
+      drv                  phy_driver                  -     @5366
+        rsp_port           uvm_analysis_port           -     @5515
+        seq_item_port      uvm_seq_item_pull_port      -     @5466
+      mon                  phy_monitor                 -     @4373
+        ap                 uvm_analysis_port           -     @4422
+        rsp_ap             uvm_analysis_port           -     @4471
+      sqr                  phy_sqr                     -     @4502
+        response_fifo      uvm_tlm_analysis_fifo #(T)  -     @5141
+          analysis_export  uvm_analysis_imp            -     @5387
+          get_ap           uvm_analysis_port           -     @5337
+          get_peek_export  uvm_get_peek_imp            -     @5239
+          put_ap           uvm_analysis_port           -     @5288
+          put_export       uvm_put_imp                 -     @5190
+        rsp_export         uvm_analysis_export         -     @4561
+        seq_item_export    uvm_seq_item_pull_imp       -     @5109
+        arbitration_queue  array                       0     -    
+        lock_queue         array                       0     -    
+        num_last_reqs      integral                    32    'd1  
+        num_last_rsps      integral                    32    'd1  
+    scoreboard             usb_pl_scoreboard           -     @3859
+      ep_imp               uvm_analysis_imp_sb_ep      -     @3957
+      phy_imp              uvm_analysis_imp_sb_phy     -     @3908
+  out_col                  usb_out_collector           -     @3624
+    analysis_imp           uvm_analysis_imp            -     @3674
+------------------------------------------------------------------
+
+UVM_INFO ../env/usb_pl_scoreboard.sv(132) @ 0: uvm_test_top.env.scoreboard [usb_pl_scoreboard] device-side checker  enabled at 60.0 MHz: turnaround windows [clk] LS 80..260  FS 10..32  HS 1..24
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(27) @ 0: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor started
+UVM_INFO ../agents/phy_agent/phy_driver.sv(64) @ 0: uvm_test_top.env.phy.drv [phy_driver] PHY driver started
+558000 DATA verdict: pid=0011 info_ep=0 exp_tog=0 ep_type=00 iso_rx=0 setup=1 dup_drop=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(555) @ 574977: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=575000 DATA=40 VALID=1 LAST=0 COUNT=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(555) @ 591643: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=592000 DATA=55 VALID=1 LAST=0 COUNT=1
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(68) @ 591643: uvm_test_top.env.phy.mon [PHY_MON] DUT response (1 bytes): d2
+UVM_INFO ../agents/ep_agent/ep_model.sv(555) @ 608309: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=608000 DATA=00 VALID=1 LAST=0 COUNT=2
+UVM_INFO ../agents/ep_agent/ep_model.sv(555) @ 624975: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=625000 DATA=00 VALID=1 LAST=0 COUNT=3
+UVM_INFO ../agents/ep_agent/ep_model.sv(555) @ 641641: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=642000 DATA=00 VALID=1 LAST=0 COUNT=4
+UVM_INFO ../agents/ep_agent/ep_model.sv(555) @ 658307: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=658000 DATA=00 VALID=1 LAST=0 COUNT=5
+UVM_INFO ../agents/ep_agent/ep_model.sv(555) @ 674973: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=675000 DATA=c0 VALID=1 LAST=0 COUNT=6
+UVM_INFO ../agents/ep_agent/ep_model.sv(555) @ 691639: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=692000 DATA=00 VALID=1 LAST=1 COUNT=7
+UVM_INFO ../agents/ep_agent/ep_model.sv(769) @ 691639: uvm_test_top.env.ep.ep_m [EP_MODEL] Received complete 8-byte SETUP packet
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(539) @ 691639: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (1 bytes): d2
+2142000 DATA verdict: pid=1011 info_ep=0 exp_tog=1 ep_type=00 iso_rx=0 setup=0 dup_drop=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2174913: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2175000 byte=00 last=0 n=1 pid=1011 ep=0
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(68) @ 2174913: uvm_test_top.env.phy.mon [PHY_MON] DUT response (1 bytes): d2
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2191579: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2192000 byte=01 last=0 n=2 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2208245: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2208000 byte=02 last=0 n=3 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2224911: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2225000 byte=03 last=0 n=4 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2241577: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2242000 byte=04 last=0 n=5 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2258243: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2258000 byte=05 last=0 n=6 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2274909: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2275000 byte=06 last=0 n=7 pid=1011 ep=0
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(539) @ 2274909: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (1 bytes): d2
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2291575: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2292000 byte=07 last=0 n=8 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2308241: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2308000 byte=08 last=0 n=9 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2324907: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2325000 byte=09 last=0 n=10 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2341573: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2342000 byte=0a last=0 n=11 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2358239: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2358000 byte=0b last=0 n=12 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2374905: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2375000 byte=0c last=0 n=13 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2391571: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2392000 byte=0d last=0 n=14 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2408237: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2408000 byte=0e last=0 n=15 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2424903: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2425000 byte=0f last=0 n=16 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2441569: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2442000 byte=10 last=0 n=17 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2458235: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2458000 byte=11 last=0 n=18 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2474901: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2475000 byte=12 last=0 n=19 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2491567: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2492000 byte=13 last=0 n=20 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2508233: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2508000 byte=14 last=0 n=21 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2524899: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2525000 byte=15 last=0 n=22 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2541565: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2542000 byte=16 last=0 n=23 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2558231: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2558000 byte=17 last=0 n=24 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2574897: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2575000 byte=18 last=0 n=25 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2591563: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2592000 byte=19 last=0 n=26 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2608229: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2608000 byte=1a last=0 n=27 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2624895: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2625000 byte=1b last=0 n=28 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2641561: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2642000 byte=1c last=0 n=29 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2658227: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2658000 byte=1d last=0 n=30 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2674893: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2675000 byte=1e last=0 n=31 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2691559: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2692000 byte=1f last=0 n=32 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2708225: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2708000 byte=20 last=0 n=33 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2724891: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2725000 byte=21 last=0 n=34 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2741557: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2742000 byte=22 last=0 n=35 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2758223: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2758000 byte=23 last=0 n=36 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2774889: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2775000 byte=24 last=0 n=37 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2791555: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2792000 byte=25 last=0 n=38 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2808221: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2808000 byte=26 last=0 n=39 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2824887: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2825000 byte=27 last=0 n=40 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2841553: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2842000 byte=28 last=0 n=41 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2858219: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2858000 byte=29 last=0 n=42 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2874885: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2875000 byte=2a last=0 n=43 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2891551: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2892000 byte=2b last=0 n=44 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2908217: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2908000 byte=2c last=0 n=45 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2924883: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2925000 byte=2d last=0 n=46 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2941549: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2942000 byte=2e last=0 n=47 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2958215: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2958000 byte=2f last=0 n=48 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2974881: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2975000 byte=30 last=0 n=49 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 2991547: uvm_test_top.env.ep.ep_m [RXC_DBG] t=2992000 byte=31 last=0 n=50 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3008213: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3008000 byte=32 last=0 n=51 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3024879: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3025000 byte=33 last=0 n=52 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3041545: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3042000 byte=34 last=0 n=53 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3058211: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3058000 byte=35 last=0 n=54 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3074877: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3075000 byte=36 last=0 n=55 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3091543: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3092000 byte=37 last=0 n=56 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3108209: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3108000 byte=38 last=0 n=57 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3124875: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3125000 byte=39 last=0 n=58 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3141541: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3142000 byte=3a last=0 n=59 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3158207: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3158000 byte=3b last=0 n=60 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3174873: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3175000 byte=3c last=0 n=61 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3191539: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3192000 byte=3d last=0 n=62 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3208205: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3208000 byte=3e last=0 n=63 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3224871: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3225000 byte=3f last=1 n=64 pid=1011 ep=0
+UVM_INFO ../tests/usb_pl_seq_tests.sv(82) @ 3224871: uvm_test_top.out_col [OUT_COL] ep0 OUT packet collected, 64 bytes
+3725000 DATA verdict: pid=0011 info_ep=0 exp_tog=0 ep_type=00 iso_rx=0 setup=0 dup_drop=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3758183: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3758000 byte=40 last=0 n=1 pid=0011 ep=0
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(68) @ 3758183: uvm_test_top.env.phy.mon [PHY_MON] DUT response (1 bytes): d2
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3774849: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3775000 byte=41 last=0 n=2 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3791515: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3792000 byte=42 last=0 n=3 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3808181: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3808000 byte=43 last=0 n=4 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3824847: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3825000 byte=44 last=0 n=5 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3841513: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3842000 byte=45 last=0 n=6 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3858179: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3858000 byte=46 last=0 n=7 pid=0011 ep=0
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(539) @ 3858179: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (1 bytes): d2
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3874845: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3875000 byte=47 last=0 n=8 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3891511: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3892000 byte=48 last=0 n=9 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3908177: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3908000 byte=49 last=0 n=10 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3924843: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3925000 byte=4a last=0 n=11 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3941509: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3942000 byte=4b last=0 n=12 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3958175: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3958000 byte=4c last=0 n=13 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3974841: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3975000 byte=4d last=0 n=14 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 3991507: uvm_test_top.env.ep.ep_m [RXC_DBG] t=3992000 byte=4e last=0 n=15 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4008173: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4008000 byte=4f last=0 n=16 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4024839: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4025000 byte=50 last=0 n=17 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4041505: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4042000 byte=51 last=0 n=18 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4058171: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4058000 byte=52 last=0 n=19 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4074837: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4075000 byte=53 last=0 n=20 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4091503: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4092000 byte=54 last=0 n=21 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4108169: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4108000 byte=55 last=0 n=22 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4124835: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4125000 byte=56 last=0 n=23 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4141501: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4142000 byte=57 last=0 n=24 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4158167: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4158000 byte=58 last=0 n=25 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4174833: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4175000 byte=59 last=0 n=26 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4191499: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4191000 byte=5a last=0 n=27 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4208165: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4208000 byte=5b last=0 n=28 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4224831: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4225000 byte=5c last=0 n=29 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4241497: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4241000 byte=5d last=0 n=30 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4258163: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4258000 byte=5e last=0 n=31 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4274829: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4275000 byte=5f last=0 n=32 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4291495: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4291000 byte=60 last=0 n=33 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4308161: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4308000 byte=61 last=0 n=34 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4324827: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4325000 byte=62 last=0 n=35 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4341493: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4341000 byte=63 last=0 n=36 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4358159: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4358000 byte=64 last=0 n=37 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4374825: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4375000 byte=65 last=0 n=38 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4391491: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4391000 byte=66 last=0 n=39 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4408157: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4408000 byte=67 last=0 n=40 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4424823: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4425000 byte=68 last=0 n=41 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4441489: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4441000 byte=69 last=0 n=42 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4458155: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4458000 byte=6a last=0 n=43 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4474821: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4475000 byte=6b last=0 n=44 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4491487: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4491000 byte=6c last=0 n=45 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4508153: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4508000 byte=6d last=0 n=46 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4524819: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4525000 byte=6e last=0 n=47 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4541485: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4541000 byte=6f last=0 n=48 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4558151: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4558000 byte=70 last=0 n=49 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4574817: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4575000 byte=71 last=0 n=50 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4591483: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4591000 byte=72 last=0 n=51 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4608149: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4608000 byte=73 last=0 n=52 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4624815: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4625000 byte=74 last=0 n=53 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4641481: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4641000 byte=75 last=0 n=54 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4658147: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4658000 byte=76 last=0 n=55 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4674813: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4675000 byte=77 last=0 n=56 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4691479: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4691000 byte=78 last=0 n=57 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4708145: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4708000 byte=79 last=0 n=58 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4724811: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4725000 byte=7a last=0 n=59 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4741477: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4741000 byte=7b last=0 n=60 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4758143: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4758000 byte=7c last=0 n=61 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4774809: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4775000 byte=7d last=0 n=62 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4791475: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4791000 byte=7e last=0 n=63 pid=0011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 4808141: uvm_test_top.env.ep.ep_m [RXC_DBG] t=4808000 byte=7f last=1 n=64 pid=0011 ep=0
+UVM_INFO ../tests/usb_pl_seq_tests.sv(82) @ 4808141: uvm_test_top.out_col [OUT_COL] ep0 OUT packet collected, 64 bytes
+5308000 DATA verdict: pid=1011 info_ep=0 exp_tog=1 ep_type=00 iso_rx=0 setup=0 dup_drop=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5341453: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5341000 byte=80 last=0 n=1 pid=1011 ep=0
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(68) @ 5341453: uvm_test_top.env.phy.mon [PHY_MON] DUT response (1 bytes): d2
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5358119: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5358000 byte=81 last=0 n=2 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5374785: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5375000 byte=82 last=0 n=3 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5391451: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5391000 byte=83 last=0 n=4 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5408117: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5408000 byte=84 last=0 n=5 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5424783: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5425000 byte=85 last=0 n=6 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5441449: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5441000 byte=86 last=0 n=7 pid=1011 ep=0
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(539) @ 5441449: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (1 bytes): d2
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5458115: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5458000 byte=87 last=0 n=8 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5474781: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5475000 byte=88 last=0 n=9 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5491447: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5491000 byte=89 last=0 n=10 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5508113: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5508000 byte=8a last=0 n=11 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5524779: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5525000 byte=8b last=0 n=12 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5541445: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5541000 byte=8c last=0 n=13 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5558111: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5558000 byte=8d last=0 n=14 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5574777: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5575000 byte=8e last=0 n=15 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(593) @ 5574777: uvm_test_top.env.ep.ep_m [EP_MODEL] IN token during control OUT data stage: status ZLP queued
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5591443: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5591000 byte=8f last=0 n=16 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5608109: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5608000 byte=90 last=0 n=17 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5624775: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5625000 byte=91 last=0 n=18 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5641441: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5641000 byte=92 last=0 n=19 pid=1011 ep=0
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(68) @ 5641441: uvm_test_top.env.phy.mon [PHY_MON] DUT response (3 bytes): 4b 00 00
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5658107: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5658000 byte=93 last=0 n=20 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5674773: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5675000 byte=94 last=0 n=21 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5691439: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5691000 byte=95 last=0 n=22 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5708105: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5708000 byte=96 last=0 n=23 pid=1011 ep=0
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(539) @ 5708105: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (3 bytes): 4b 00 00
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5724771: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5725000 byte=97 last=0 n=24 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5741437: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5741000 byte=98 last=0 n=25 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5758103: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5758000 byte=99 last=0 n=26 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5774769: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5775000 byte=9a last=0 n=27 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5791435: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5791000 byte=9b last=0 n=28 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5808101: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5808000 byte=9c last=0 n=29 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5824767: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5825000 byte=9d last=0 n=30 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5841433: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5841000 byte=9e last=0 n=31 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5858099: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5858000 byte=9f last=0 n=32 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5874765: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5875000 byte=a0 last=0 n=33 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5891431: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5891000 byte=a1 last=0 n=34 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5908097: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5908000 byte=a2 last=0 n=35 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5924763: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5925000 byte=a3 last=0 n=36 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5941429: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5941000 byte=a4 last=0 n=37 pid=1011 ep=0
+UVM_INFO ../agents/phy_agent/usb_control_sequence_lib.sv(261) @ 5941429: uvm_test_top.env.phy.sqr@@seq [CTRL_STATUS] IN status DATA1 ZLP received and ACKed
+UVM_ERROR ../tests/usb_pl_seq_tests.sv(187) @ 5941429: uvm_test_top [DELIVERY] ep0: model accepted 2 OUT packets, sequence expects 3 (collector saw 2 packets on all endpoints)
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5958095: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5958000 byte=a5 last=0 n=38 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5974761: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5975000 byte=a6 last=0 n=39 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 5991427: uvm_test_top.env.ep.ep_m [RXC_DBG] t=5991000 byte=a7 last=0 n=40 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6008093: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6008000 byte=a8 last=0 n=41 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6024759: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6025000 byte=a9 last=0 n=42 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6041425: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6041000 byte=aa last=0 n=43 pid=1011 ep=0
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 6041429: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6058091: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6058000 byte=ab last=0 n=44 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6074757: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6075000 byte=ac last=0 n=45 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6091423: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6091000 byte=ad last=0 n=46 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6108089: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6108000 byte=ae last=0 n=47 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6124755: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6125000 byte=af last=0 n=48 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6141421: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6141000 byte=b0 last=0 n=49 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6158087: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6158000 byte=b1 last=0 n=50 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6174753: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6175000 byte=b2 last=0 n=51 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6191419: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6191000 byte=b3 last=0 n=52 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6208085: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6208000 byte=b4 last=0 n=53 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6224751: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6225000 byte=b5 last=0 n=54 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6241417: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6241000 byte=b6 last=0 n=55 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6258083: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6258000 byte=b7 last=0 n=56 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6274749: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6275000 byte=b8 last=0 n=57 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6291415: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6291000 byte=b9 last=0 n=58 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6308081: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6308000 byte=ba last=0 n=59 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6324747: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6325000 byte=bb last=0 n=60 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6341413: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6341000 byte=bc last=0 n=61 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6358079: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6358000 byte=bd last=0 n=62 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6374745: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6375000 byte=be last=0 n=63 pid=1011 ep=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(677) @ 6391411: uvm_test_top.env.ep.ep_m [RXC_DBG] t=6391000 byte=bf last=1 n=64 pid=1011 ep=0
+UVM_INFO ../tests/usb_pl_seq_tests.sv(82) @ 6391411: uvm_test_top.out_col [OUT_COL] ep0 OUT packet collected, 64 bytes
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 6491411: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../agents/ep_agent/ep_model.sv(1179) @ 6491411: uvm_test_top.env.ep.ep_m [EP_MODEL] USB2 EP model [CTRL/BULK/INT/ISO] | OUT ok=3 dup=0 drop=0 | SETUP=1 | IN acked=1 resend=0 | unexpected=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(154) @ 6491411: uvm_test_top.env.phy.drv [phy_driver] PHY driver execution completed
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(79) @ 6491411: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor execution completed
+UVM_INFO ../env/usb_pl_scoreboard.sv(221) @ 6491411: uvm_test_top.env.scoreboard [usb_pl_scoreboard] rule statistics
+  rule id                  checks   failures
+  ------------------------------------------
+  SB_ACKV                       1          0
+  SB_DATA_CRC16                 1          0
+  SB_DATA_DIR                   1          0
+  SB_DATA_LEN                   1          0
+  SB_DATA_PID                   2          0
+  SB_DATA_ZLP                   1          0
+  SB_HS_ONLY                    5          0
+  SB_OUT_DELIV                  3          0
+  SB_OUT_FRAME                386          0
+  SB_RESP_EARLY                 5          0
+  SB_RESP_KIND                  5          0
+  SB_RESP_LATE                  5          0
+  SB_RST_TX                     4          0
+  SB_SETUP_DELIV                1          0
+  SB_SETUP_FRAME              388          0
+  SB_STIM_BYTE                 10          0
+  SB_STIM_EOP                 158          0
+  SB_STIM_GAP                   9          0
+  SB_STIM_IDLE                158          0
+  SB_STIM_SOP                  10          0
+  SB_STIM_TAIL                 10          0
+  SB_TX_COLLISION             386          0
+  SB_TX_HS_FRAME                4          0
+  SB_TX_SHAPE                   5          0
+  SB_TX_SOP                     2          0
+  SB_X_EP                     384          0
+  SB_X_TX                     384          0
+  ------------------------------------------
+  total                      2329          0
+  host packets: ACK=1 DATA0=2 DATA1=2 IN=1 OUT=3 SETUP=1 
+  DUT packets : ACK=4 DATA1=1 
+  addressed transactions by speed  LS=0 FS=0 HS=5
+  addressed transactions by type   CTRL=5 BULK=0 INT=0 ISO=0
+
+UVM_INFO ../env/usb_pl_scoreboard.sv(223) @ 6491411: uvm_test_top.env.scoreboard [usb_pl_scoreboard] SCOREBOARD PASSED (0 warnings)
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  228
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[CTRL_STATUS]     1
+[DELIVERY]     1
+[EP_MODEL]     3
+[OUT_COL]     3
+[PHY_MON]     5
+[RNTST]     1
+[RXC_DBG]   192
+[SETUP_DEBUG]     8
+[TEST_DONE]     2
+[USB_RSP]     5
+[UVMTOP]     1
+[phy_driver]     2
+[phy_monitor]     2
+[usb_pl_scoreboard]     3
+Simulation complete via $finish(1) at time 6491411 PS + 44
+/tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+TOOL:	xrun(64)	20.09-s009: Exiting on Feb 10, 2023 at 05:55:06 IST  (total: 00:00:01)

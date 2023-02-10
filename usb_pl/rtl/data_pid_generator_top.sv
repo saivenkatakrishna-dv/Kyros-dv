@@ -10,6 +10,7 @@ module      data_pid_generator_top                      (
     input   logic           init_ctrl_toggle            ,
     input   logic           is_in_transaction           ,
     input   logic   [3:0]   endpoint_address            ,
+    input   logic   [15:0]  endpoint_toggle_clr         ,
 
     output  logic   [7:0]   data_pid            
 
@@ -127,277 +128,293 @@ assign  ep14_in_transaction =   ( endpoint_address  ==  EP14)   && is_in_transac
 assign  ep15_in_transaction =   ( endpoint_address  ==  EP15)   && is_in_transaction    ;
 
 
-data_pid_generator      ep0_data_pid_generator_instance         (
+data_pid_generator      ep0_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep0_in_transaction)    ,
-            .in_ack_valid               (is_ep0_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep0_in_transaction)        ,
+            .in_ack_valid               (is_ep0_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[0])    ,
             .data_pid                   (ep0_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep1_data_pid_generator_instance         (
+data_pid_generator      ep1_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep1_in_transaction)    ,
-            .in_ack_valid               (is_ep1_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep1_in_transaction)        ,
+            .in_ack_valid               (is_ep1_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[1])    ,
             .data_pid                   (ep1_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep2_data_pid_generator_instance         (
+data_pid_generator      ep2_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .is_in_transaction          (ep2_in_transaction)    ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .in_ack_valid               (is_ep2_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .is_in_transaction          (ep2_in_transaction)        ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .in_ack_valid               (is_ep2_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[2])    ,
             .data_pid                   (ep2_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep3_data_pid_generator_instance         (
+data_pid_generator      ep3_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep3_in_transaction)    ,
-            .in_ack_valid               (is_ep3_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep3_in_transaction)        ,
+            .in_ack_valid               (is_ep3_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[3])    ,
             .data_pid                   (ep3_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep4_data_pid_generator_instance         (
+data_pid_generator      ep4_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep4_in_transaction)    ,
-            .in_ack_valid               (is_ep4_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep4_in_transaction)        ,
+            .in_ack_valid               (is_ep4_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[4])    ,
             .data_pid                   (ep4_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep5_data_pid_generator_instance         (
+data_pid_generator      ep5_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep5_in_transaction)    ,
-            .in_ack_valid               (is_ep5_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep5_in_transaction)        ,
+            .in_ack_valid               (is_ep5_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[5])    ,
             .data_pid                   (ep5_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
                                         
 
 
-data_pid_generator      ep6_data_pid_generator_instance         (
+data_pid_generator      ep6_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep6_in_transaction)    ,
-            .in_ack_valid               (is_ep6_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep6_in_transaction)        ,
+            .in_ack_valid               (is_ep6_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[6])    ,
             .data_pid                   (ep6_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep7_data_pid_generator_instance         (
+data_pid_generator      ep7_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep7_in_transaction)    ,
-            .in_ack_valid               (is_ep7_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep7_in_transaction)        ,
+            .in_ack_valid               (is_ep7_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[7])    ,
             .data_pid                   (ep7_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep8_data_pid_generator_instance         (
+data_pid_generator      ep8_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep8_in_transaction)    ,
-            .in_ack_valid               (is_ep8_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep8_in_transaction)        ,
+            .in_ack_valid               (is_ep8_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[8])    ,
             .data_pid                   (ep8_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep9_data_pid_generator_instance         (
+data_pid_generator      ep9_data_pid_generator_instance             (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep9_in_transaction)    ,
-            .in_ack_valid               (is_ep9_valid)          ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep9_in_transaction)        ,
+            .in_ack_valid               (is_ep9_valid)              ,
+            .init_toggle_bit            (endpoint_toggle_clr[9])    ,
             .data_pid                   (ep9_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep10_data_pid_generator_instance        (
+data_pid_generator      ep10_data_pid_generator_instance            (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep10_in_transaction)   ,
-            .in_ack_valid               (is_ep10_valid)         ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep10_in_transaction)       ,
+            .in_ack_valid               (is_ep10_valid)             ,
+            .init_toggle_bit            (endpoint_toggle_clr[10])   ,
             .data_pid                   (ep10_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep11_data_pid_generator_instance        (
+data_pid_generator      ep11_data_pid_generator_instance            (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep11_in_transaction)   ,
-            .in_ack_valid               (is_ep11_valid)         ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep11_in_transaction)       ,
+            .in_ack_valid               (is_ep11_valid)             ,
+            .init_toggle_bit            (endpoint_toggle_clr[11])   ,
             .data_pid                   (ep11_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep12_data_pid_generator_instance        (
+data_pid_generator      ep12_data_pid_generator_instance            (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep12_in_transaction)   ,
-            .in_ack_valid               (is_ep12_valid)         ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep12_in_transaction)       ,
+            .in_ack_valid               (is_ep12_valid)             ,
+            .init_toggle_bit            (endpoint_toggle_clr[12])   ,
             .data_pid                   (ep12_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep13_data_pid_generator_instance        (
+data_pid_generator      ep13_data_pid_generator_instance            (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep13_in_transaction)   ,
-            .in_ack_valid               (is_ep13_valid)         ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep13_in_transaction)       ,
+            .in_ack_valid               (is_ep13_valid)             ,
+            .init_toggle_bit            (endpoint_toggle_clr[13])   ,
             .data_pid                   (ep13_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep14_data_pid_generator_instance        (
+data_pid_generator      ep14_data_pid_generator_instance            (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep14_in_transaction)   ,
-            .in_ack_valid               (is_ep14_valid)         ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep14_in_transaction)       ,
+            .in_ack_valid               (is_ep14_valid)             ,
+            .init_toggle_bit            (endpoint_toggle_clr[14])   ,
             .data_pid                   (ep14_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
-data_pid_generator      ep15_data_pid_generator_instance        (
+data_pid_generator      ep15_data_pid_generator_instance            (
 
 
-            .clk                        (clk)                   ,
-            .rst_n                      (rst_n)                 ,
-            .speed                      (speed)                 ,
-            .transfer_type              (transfer_type)         ,
-            .frame_transaction          (frame_transaction)     ,
-            .mf_start_indicator         (mf_start_indicator)    ,
-            .init_ctrl_toggle           (init_ctrl_toggle)      ,
-            .is_in_transaction          (ep15_in_transaction)   ,
-            .in_ack_valid               (is_ep15_valid)         ,
+            .clk                        (clk)                       ,
+            .rst_n                      (rst_n)                     ,
+            .speed                      (speed)                     ,
+            .transfer_type              (transfer_type)             ,
+            .frame_transaction          (frame_transaction)         ,
+            .mf_start_indicator         (mf_start_indicator)        ,
+            .init_ctrl_toggle           (init_ctrl_toggle)          ,
+            .is_in_transaction          (ep15_in_transaction)       ,
+            .in_ack_valid               (is_ep15_valid)             ,
+            .init_toggle_bit            (endpoint_toggle_clr[15])   ,
             .data_pid                   (ep15_data_pid)   
 
-                                        )                       ;
+                                        )                           ;
 
 
 

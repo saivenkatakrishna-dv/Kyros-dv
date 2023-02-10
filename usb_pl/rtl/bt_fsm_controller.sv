@@ -1,183 +1,267 @@
 
-module bt_fsm_controller (
-    input  logic       clk,
-    input  logic       rst_n,
+module bt_fsm_controller #(
+    parameter int COUNTER_WIDTH = 32
+) (
+    input  logic                    clk,
+    input  logic                    rst_n,
 
-    input  logic       transaction_start,
+    input  logic                    transaction_start,
+    input  logic [3:0]              packet_pid,
+    input  logic [1:0]              transfer_type,
+    input  logic                    packet_valid,
+    input  logic                    packet_error,
 
-    input  logic       phy_eop_ref,
-    input  logic       phy_packet_start,
+    input  logic                    phy_eop_ref,
+    input  logic                    phy_packet_start,
+    input  logic                    phy_sop_ref,
+    input  logic                    dev_eop_ref,
 
-    input  logic       packet_valid,
-    input  logic [3:0] packet_pid,
-    input  logic       packet_error,
+    input  logic [COUNTER_WIDTH-1:0] response_min,
+    input  logic [COUNTER_WIDTH-1:0] response_max,
+    input  logic [COUNTER_WIDTH-1:0] response_timeout,
 
-    input  logic       threshold_reached,
+    input  logic [COUNTER_WIDTH-1:0] elapsed_count,
+    input  logic                    threshold_reached,
 
-    input  logic       time_ok,
-    input  logic       time_error,
+    output logic                    timer_clear,
+    output logic                    timer_enable,
+    output logic [COUNTER_WIDTH-1:0] timer_limit,
 
-    output logic       timer_clear,
-    output logic       timer_enable,
-    output logic       timing_check_en,
-
-    output logic       bt_timeout_status,
-    output logic       bt_timing_valid
+    output logic                    bt_timeout_status,
+    output logic                    bt_timing_valid
 );
 
-    localparam logic [3:0] PID_OUT   = 4'b0001;
     localparam logic [3:0] PID_IN    = 4'b1001;
-    localparam logic [3:0] PID_SETUP = 4'b1101;
-
     localparam logic [3:0] PID_DATA0 = 4'b0011;
     localparam logic [3:0] PID_DATA1 = 4'b1011;
     localparam logic [3:0] PID_DATA2 = 4'b0111;
     localparam logic [3:0] PID_MDATA = 4'b1111;
 
-        typedef enum logic [1:0] {
+    localparam logic [1:0] TRANSFER_ISOCHRONOUS = 2'b11;
+
+    typedef enum logic [2:0] {
         IDLE,
-        WAIT_EOP_REF,
-        MEASURE_TURNAROUND,
-        CHECK_TURNAROUND
+        WAIT_HOST_DATA_EOP,
+        MEASURE_DEVICE_RESPONSE,
+        WAIT_DEVICE_DATA_EOP,
+        MEASURE_HOST_RESPONSE
     } state_t;
 
-    state_t state;
-    state_t next_state;
+    state_t state_reg;
+    state_t state_next;
 
     logic [3:0] active_packet_pid;
-    logic       data_expected;
-
     logic [3:0] current_packet_pid;
-    logic       relevant_eop;
-    logic       is_data_pid;
 
-    assign current_packet_pid = packet_valid ? packet_pid : active_packet_pid;
+    logic [COUNTER_WIDTH-1:0] active_response_min;
+    logic [COUNTER_WIDTH-1:0] active_response_max;
+    logic [COUNTER_WIDTH-1:0] active_response_timeout;
 
-    assign is_data_pid = (current_packet_pid == PID_DATA0) || (current_packet_pid == PID_DATA1) || (current_packet_pid == PID_DATA2) ||
-        (current_packet_pid == PID_MDATA);
+    logic active_is_in;
+    logic active_is_iso;
+    logic device_data_seen;
 
-    assign relevant_eop = phy_eop_ref && ((current_packet_pid == PID_IN) || (data_expected && is_data_pid)); 
+    logic is_data_pid;
+    logic first_eop_detected;
+    logic device_sop_detected;
+    logic device_data_eop_detected;
+    logic host_sop_detected;
 
-    // FSM state and packet tracking.
+    // Use the live PID when packet_valid is high.
+    // Otherwise use the last captured packet PID.
+    always_comb begin
+        current_packet_pid = packet_valid ? packet_pid : active_packet_pid;
+    end
+
+    // Identify USB DATA packet PIDs.
+    always_comb begin
+        is_data_pid = 1'b0;
+
+        case (current_packet_pid)
+            PID_DATA0,
+            PID_DATA1,
+            PID_DATA2,
+            PID_MDATA: is_data_pid = 1'b1;
+
+            default: is_data_pid = 1'b0;
+        endcase
+    end
+
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            state             <= IDLE;
-            active_packet_pid <= '0;
-            data_expected     <= 1'b0;
-        end
-        else if (packet_error && (state != IDLE)) begin
-            state             <= IDLE;
-            active_packet_pid <= '0;
-            data_expected     <= 1'b0;
+            active_packet_pid      <= '0;
+            active_response_min    <= '0;
+            active_response_max    <= '0;
+            active_response_timeout <= '0;
+
+            active_is_in           <= 1'b0;
+            active_is_iso          <= 1'b0;
+            device_data_seen       <= 1'b0;
         end
         else begin
-            state <= next_state;
 
-            if (state == IDLE && transaction_start) begin
+            if (packet_valid)
                 active_packet_pid <= packet_pid;
-                data_expected     <= 1'b0;
-            end
-            else if (state == WAIT_EOP_REF) begin
 
-                if (data_expected && packet_valid && is_data_pid)
-                    active_packet_pid <= packet_pid;
+            if (state_reg == IDLE && transaction_start) begin
+                active_response_min     <= response_min;
+                active_response_max     <= response_max;
+                active_response_timeout <= response_timeout;
 
-                if (phy_eop_ref && ((current_packet_pid == PID_OUT) || (current_packet_pid == PID_SETUP))) begin
-                    data_expected <= 1'b1;
-                end
-
-                if (relevant_eop)
-                    data_expected <= 1'b0;
+                active_is_in     <= (packet_pid == PID_IN);
+                active_is_iso    <= (transfer_type == TRANSFER_ISOCHRONOUS);
+                device_data_seen <= 1'b0;
             end
 
-            if (state == CHECK_TURNAROUND)
-                data_expected <= 1'b0;
+            // Record a DATA response during the IN response phase.
+            if (active_is_in && state_reg == MEASURE_DEVICE_RESPONSE && packet_valid && is_data_pid)
+                device_data_seen <= 1'b1;
 
-            if (state == IDLE && !transaction_start) begin
-                active_packet_pid <= '0;
-                data_expected     <= 1'b0;
-            end
+            // Also handle DATA PID and device SOP occurring together.
+            if (active_is_in && state_reg == MEASURE_DEVICE_RESPONSE && device_sop_detected && is_data_pid)
+                device_data_seen <= 1'b1;
+
+            if (state_reg == WAIT_DEVICE_DATA_EOP && packet_valid && is_data_pid)
+                device_data_seen <= 1'b1;
+
+            if (state_reg == IDLE && transaction_start)
+                device_data_seen <= 1'b0;
         end
     end
 
-    // Next-state logic.
     always_comb begin
-        next_state = state;
+        first_eop_detected = 1'b0;
 
-        if (packet_error && (state != IDLE)) begin
-            next_state = IDLE;
+        if (phy_eop_ref) begin
+            if (active_is_in && current_packet_pid == PID_IN)
+                first_eop_detected = 1'b1;
+
+            else if (!active_is_in && is_data_pid)
+                first_eop_detected = 1'b1;
         end
-        else begin
-            case (state)
+    end
 
-                IDLE: begin
-                    if (transaction_start)
-                        next_state = WAIT_EOP_REF;
+    assign device_sop_detected = phy_packet_start;
+
+    assign device_data_eop_detected = dev_eop_ref && (device_data_seen || (packet_valid && is_data_pid)) && is_data_pid;
+
+    assign host_sop_detected = phy_sop_ref;
+
+    // FSM next-state logic.
+    always_comb begin
+        state_next = state_reg;
+
+        case (state_reg)
+
+            IDLE: begin
+                if (transaction_start) begin
+
+                    // Isochronous OUT has no handshake response.
+                    if (!(packet_pid != PID_IN && transfer_type == TRANSFER_ISOCHRONOUS))
+                        state_next = WAIT_HOST_DATA_EOP;
+                end
+            end
+
+            WAIT_HOST_DATA_EOP: begin
+                if (packet_error)
+                    state_next = IDLE;
+
+                else if (first_eop_detected)
+                    state_next = MEASURE_DEVICE_RESPONSE;
+            end
+
+            MEASURE_DEVICE_RESPONSE: begin
+                if (packet_error)
+                    state_next = IDLE;
+
+                else if (device_sop_detected) begin
+                    if (active_is_in && !active_is_iso) 
+                        state_next = WAIT_DEVICE_DATA_EOP;
+                    else
+                        state_next = IDLE;
                 end
 
-                WAIT_EOP_REF: begin
-                    if (relevant_eop)
-                        next_state = MEASURE_TURNAROUND;
-                end
+                else if (threshold_reached)
+                    state_next = IDLE;
+            end
 
-                MEASURE_TURNAROUND: begin
-                    if (phy_packet_start)
-                        next_state = CHECK_TURNAROUND;
-                    else if (threshold_reached)
-                        next_state = IDLE;
-                end
+            WAIT_DEVICE_DATA_EOP: begin
+                if (packet_error)
+                    state_next = IDLE;
 
-                CHECK_TURNAROUND: begin
-                    next_state = IDLE;
-                end
+                else if (device_data_eop_detected)
+                    state_next = MEASURE_HOST_RESPONSE;
+            end
 
-                default: begin
-                    next_state = IDLE;
-                end
+            MEASURE_HOST_RESPONSE: begin
+                if (host_sop_detected || packet_error || threshold_reached)
+                    state_next = IDLE;
+            end
 
-            endcase
-        end
+            default: state_next = IDLE;
+
+        endcase
     end
 
     // Timer control.
     always_comb begin
-        timer_clear     = 1'b0;
-        timer_enable    = 1'b0;
-        timing_check_en = 1'b0;
+        timer_clear  = 1'b0;
+        timer_enable = 1'b0;
+        timer_limit  = '0;
 
-        if (packet_error && (state != IDLE)) begin
-            timer_clear = 1'b1;
-        end
-        else begin
-            case (state)
+        case (state_reg)
 
-                IDLE: begin
-                    if (transaction_start)
-                        timer_clear = 1'b1;
-                end
+            IDLE: begin
+                if (transaction_start)
+                    timer_clear = 1'b1;
+            end
 
-                WAIT_EOP_REF: begin
-                    if (relevant_eop)
-                        timer_clear = 1'b1;
-                end
+            WAIT_HOST_DATA_EOP: begin
+                if (first_eop_detected || packet_error)
+                    timer_clear = 1'b1;
+            end
 
-                MEASURE_TURNAROUND: begin
-                    if (!phy_packet_start && !threshold_reached)
-                        timer_enable = 1'b1;
-                end
+            MEASURE_DEVICE_RESPONSE: begin
+                timer_limit = active_response_timeout;
 
-                CHECK_TURNAROUND: begin
-                    timing_check_en = 1'b1;
-                end
+                if (device_sop_detected || packet_error)
+                    timer_clear = 1'b1;
+                else
+                    timer_enable = 1'b1;
+            end
 
-              //  default: begin
-              //  end
+            WAIT_DEVICE_DATA_EOP: begin
+                if (device_data_eop_detected || packet_error)
+                    timer_clear = 1'b1;
+            end
 
-            endcase
-        end
+            MEASURE_HOST_RESPONSE: begin
+                timer_limit = active_response_timeout;
+
+                if (host_sop_detected || packet_error)
+                    timer_clear = 1'b1;
+                else
+                    timer_enable = 1'b1;
+            end
+
+            default: begin
+                timer_clear  = 1'b0;
+                timer_enable = 1'b0;
+                timer_limit  = '0;
+            end
+
+        endcase
     end
 
-    // Result generation.
+    // State register.
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            state_reg <= IDLE;
+        else
+            state_reg <= state_next;
+    end
+
+    // Timing result generation.
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             bt_timeout_status <= 1'b0;
@@ -187,25 +271,33 @@ module bt_fsm_controller (
             bt_timeout_status <= 1'b0;
             bt_timing_valid   <= 1'b0;
 
-            if (!(packet_error && (state != IDLE))) begin
+            if (state_reg == MEASURE_DEVICE_RESPONSE && device_sop_detected) begin
 
-                if (state == CHECK_TURNAROUND) begin
-                    bt_timing_valid <= 1'b1;
+                bt_timing_valid <= 1'b1;
 
-                    if (time_error || !time_ok)
-                        bt_timeout_status <= 1'b1;
-                end
-                else if ((state == MEASURE_TURNAROUND) &&
-                         !phy_packet_start &&
-                         threshold_reached) begin
-
-                    bt_timing_valid   <= 1'b1;
+                if (elapsed_count < active_response_min || elapsed_count > active_response_max)
                     bt_timeout_status <= 1'b1;
-                end
+            end
 
+            if (state_reg == MEASURE_DEVICE_RESPONSE && threshold_reached && !device_sop_detected) begin
+
+                bt_timing_valid   <= 1'b1;
+                bt_timeout_status <= 1'b1;
+            end
+
+            if (state_reg == MEASURE_HOST_RESPONSE && host_sop_detected) begin
+
+                bt_timing_valid <= 1'b1;
+            end
+
+            if (state_reg == MEASURE_HOST_RESPONSE && threshold_reached && !host_sop_detected) begin
+
+                bt_timing_valid   <= 1'b1;
+                bt_timeout_status <= 1'b1;
             end
         end
     end
 
 endmodule
+
 

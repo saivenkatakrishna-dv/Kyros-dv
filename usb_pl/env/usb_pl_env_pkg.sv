@@ -7,6 +7,7 @@ package usb_pl_env_pkg;
     import ep_agent_pkg::*;
 
     `include "usb_pl_env_config.sv"
+    `include "usb_pl_sb_core.sv"
     `include "usb_pl_scoreboard.sv"
     `include "usb_pl_env.sv"
 

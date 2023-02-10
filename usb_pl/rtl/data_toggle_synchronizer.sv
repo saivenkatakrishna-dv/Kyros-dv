@@ -1,13 +1,14 @@
-module  data_toggle_synchronizer    (
+module      data_toggle_synchronizer            (
 
-    input   logic           clk         ,
-    input   logic           rst_n       ,
-    input   logic           valid       ,
-    input   logic           ack_valid   ,
+    input   logic           clk                 ,
+    input   logic           rst_n               ,
+    input   logic           valid               ,
+    input   logic           ack_valid           ,
+    input   logic           init_toggle_bit     ,
 
     output  logic   [7:0]   data_pid
 
-)       ;
+)                                               ;
 
 
 localparam     [7:0]     DATA0   =   8'hc3      ;
@@ -21,6 +22,9 @@ always_ff@(posedge clk or negedge rst_n)
 begin
 
     if(!rst_n)
+        data_toggle_bit <=  1'b0                ;
+
+    else if(init_toggle_bit)
         data_toggle_bit <=  1'b0                ;
 
     else if(valid && ack_valid)

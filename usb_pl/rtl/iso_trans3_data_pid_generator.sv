@@ -16,7 +16,7 @@ localparam     [7:0]     DATA2   =   8'h87      ;
 
 
 
-typedef enum   {
+typedef enum logic [1:0]  {
 
     S_DATA0     ,
     S_DATA1     ,

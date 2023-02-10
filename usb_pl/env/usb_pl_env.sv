@@ -22,6 +22,9 @@ class usb_pl_env extends uvm_env;
         phy = phy_agent::type_id::create("phy", this);
         uvm_config_db#(ep_agent_config)::set(this, "ep", "cfg", cfg.ep_cfg);
         ep = ep_agent::type_id::create("ep", this);
+        // the scoreboard samples both interfaces itself, every clock
+        uvm_config_db#(virtual phy_if)::set(this, "scoreboard", "phy_vif", cfg.phy_cfg.vif);
+        uvm_config_db#(virtual ep_if)::set(this, "scoreboard", "ep_vif", cfg.ep_cfg.vif);
         scoreboard = usb_pl_scoreboard::type_id::create("scoreboard", this);
     endfunction
 

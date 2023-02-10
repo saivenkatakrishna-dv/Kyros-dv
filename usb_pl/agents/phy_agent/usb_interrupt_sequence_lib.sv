@@ -263,6 +263,7 @@ class intr_out_oversize_sequence extends usb_intr_base_sequence;
     usb_make_pattern(big, intr_mps() + 1, 8'h00);
     usb_make_pattern(ok, (intr_mps() < 8) ? intr_mps() : 8, 8'hD1);
     send_token_packet(PID_OUT, dev_addr, ep_num);
+    if (tgt != null) tgt.host_corrupt_data();      // the DUT drops it: the endpoint model must not count it as a packet
     send_data_packet(PID_DATA0, big);
     response_timeout_cycles = response_timeout;
     wait_optional_response(rsp, got);
@@ -333,7 +334,7 @@ endclass
 class intr_poll_interval_sequence extends usb_intr_base_sequence;
   `uvm_object_utils(intr_poll_interval_sequence)
   int unsigned interval    = 2;       // frames (LS/FS) or microframes (HS) between polls
-  int unsigned frame_idle  = 120;     // clocks of idle bus per (micro)frame in simulation
+  int unsigned frame_idle  = 0;       // clocks per (micro)frame; 0 = real length (LS/FS 1 ms, HS 125 us). +FRAME_CLKS=n overrides
   int unsigned n_polls     = 4;
   function new(string name = "intr_poll_interval_sequence"); super.new(name); endfunction
   virtual task body();
@@ -345,7 +346,10 @@ class intr_poll_interval_sequence extends usb_intr_base_sequence;
       `uvm_info("INTR_POLL", "low speed has no SOF in this testbench; poll cadence only", UVM_LOW)
     end
     t = 0; polls = 0; frame = 11'd0;
+    if (frame_idle == 0) frame_idle = frame_clks;
+    void'($value$plusargs("FRAME_CLKS=%d", frame_idle));
     for (int unsigned f = 0; f < interval * n_polls + 1; f++) begin
+      real t_frame = $realtime / 1ns;
       if (spd() != 2'b00) begin send_sof_packet(frame); end
       frame++;
       if (f % interval == 0 && polls < n_polls) begin
@@ -354,7 +358,7 @@ class intr_poll_interval_sequence extends usb_intr_base_sequence;
         poll_expect_data(ep_num, pid_of_toggle(t), p, 1'b1, $sformatf("INTR_POLL poll %0d", polls));
         t = ~t; polls++;
       end
-      send_idle(frame_idle);
+      idle_until(t_frame, frame_idle);
     end
     poll_expect_nak(ep_num, "INTR_POLL no data left");
   endtask
@@ -379,6 +383,7 @@ class intr_hs_high_bandwidth_sequence extends usb_intr_base_sequence;
     n = (intr_mps() < 16) ? intr_mps() : 16;
     t = 0; cnt = 0; mf = 11'd0;
     for (int unsigned m = 0; m < microframes; m++) begin
+      real t_mf = $realtime / 1ns;
       send_sof_packet(mf); mf++;
       for (int unsigned k = 0; k < hb_trans; k++) begin
         usb_make_pattern(p, n, 8'h10 * cnt);
@@ -386,7 +391,7 @@ class intr_hs_high_bandwidth_sequence extends usb_intr_base_sequence;
         poll_expect_data(ep_num, pid_of_toggle(t), p, 1'b1, $sformatf("INTR_HB mf%0d trans%0d", m, k));
         t = ~t; cnt++;
       end
-      send_idle(60);
+      idle_until(t_mf, frame_clks);          // next SOF one microframe (125 us) after this one
     end
   endtask
 endclass
@@ -600,7 +605,7 @@ endclass
 // ---- back-to-back transactions ---------------------------------------------------------------------------------------
 class intr_back_to_back_sequence extends usb_intr_base_sequence;
   `uvm_object_utils(intr_back_to_back_sequence)
-  function new(string name = "intr_back_to_back_sequence"); super.new(name); inter_packet_idle = 1; endfunction
+  function new(string name = "intr_back_to_back_sequence"); super.new(name); gap_mode = GAP_MIN; endfunction
   virtual task body();
     byte unsigned in_p[6][];
     byte unsigned o0[], o1[];
@@ -628,5 +633,84 @@ class intr_back_to_back_sequence extends usb_intr_base_sequence;
     end
     out_expect_ack(ep_num, PID_DATA0, o0, "INTR_B2B OUT 0");
     out_expect_ack(ep_num, PID_DATA1, o1, "INTR_B2B OUT 1");
+  endtask
+endclass
+
+// ============================================================================
+// Timing edge cases (USB 2.0 7.1.18, 8.7.2)
+// ============================================================================
+
+// ---- host timeout edge: DATA / ACK just inside and just past the device timeout ---------------
+class intr_host_timeout_edge_sequence extends usb_intr_base_sequence;
+  `uvm_object_utils(intr_host_timeout_edge_sequence)
+  function new(string name = "intr_host_timeout_edge_sequence"); super.new(name); endfunction
+  virtual task body();
+    byte unsigned a[], b[], c[], o0[], o1[];
+    phy_rsp r1; usb_rsp_kind_e k1;
+    int unsigned n;
+    n = (intr_mps() < 8) ? intr_mps() : 8;
+    usb_make_pattern(a, n, 8'h11);  usb_make_pattern(b, n, 8'h22);  usb_make_pattern(c, n, 8'h33);
+    usb_make_pattern(o0, n, 8'h81); usb_make_pattern(o1, n, 8'h91);
+    queue_in(ep_num, a); queue_in(ep_num, b); queue_in(ep_num, c);
+
+    // IN: ACK just inside the timeout is accepted (toggle advances, next packet)
+    edge_in_ack(ep_num, 1'b1, r1, k1);
+    check_data_rsp("INTR_EDGE IN, ACK just inside the timeout", r1, k1, PID_DATA0, a);
+    // IN: ACK after the upper limit is ignored (the same packet comes again)
+    edge_in_ack(ep_num, 1'b0, r1, k1);
+    check_data_rsp("INTR_EDGE IN, second packet", r1, k1, PID_DATA1, b);
+    poll_expect_data(ep_num, PID_DATA1, b, 1'b1, "INTR_EDGE retransmission after the late ACK");
+    poll_expect_data(ep_num, PID_DATA0, c, 1'b1, "INTR_EDGE next packet after the retransmission");
+
+    // OUT: DATA just inside the timeout after the token is ACKed
+    edge_out_data(ep_num, PID_DATA0, o0, 1'b1);
+    expect_handshake(PID_ACK, "INTR_EDGE OUT DATA just inside the timeout");
+    exp_out.push_back(o0);
+    // OUT: DATA after the upper limit is ignored, the retry is ACKed
+    edge_out_data(ep_num, PID_DATA1, o1, 1'b0);
+    expect_silence("INTR_EDGE OUT DATA after the upper device timeout");
+    out_expect_ack(ep_num, PID_DATA1, o1, "INTR_EDGE OUT retry");
+  endtask
+endclass
+
+// ---- largest legal host gap (the smallest is intr_back_to_back_sequence) -------------------------
+class intr_max_gap_sequence extends intr_in_toggle_sequence;
+  `uvm_object_utils(intr_max_gap_sequence)
+  function new(string name = "intr_max_gap_sequence"); super.new(name); gap_mode = GAP_MAX; endfunction
+  virtual task body();
+    byte unsigned o0[], o1[];
+    int unsigned n;
+    super.body();                                      // IN polls with toggle, NAK, more data
+    n = (intr_mps() < 8) ? intr_mps() : 8;
+    usb_make_pattern(o0, n, 8'hC1); usb_make_pattern(o1, n, 8'hD1);
+    out_expect_ack(ep_num, PID_DATA0, o0, "INTR_MAXGAP OUT 0");
+    out_expect_ack(ep_num, PID_DATA1, o1, "INTR_MAXGAP OUT 1");
+  endtask
+endclass
+
+// ---- PHY back-pressure on the DUT TX path (see ctrl_phy_backpressure_sequence) ------------------
+class intr_phy_backpressure_sequence extends usb_intr_base_sequence;
+  `uvm_object_utils(intr_phy_backpressure_sequence)
+  function new(string name = "intr_phy_backpressure_sequence"); super.new(name); endfunction
+  virtual task body();
+    int unsigned ph[2];
+    byte unsigned p[];
+    bit t;
+    int unsigned n;
+    ph[0] = (clks_per_bit_x8 / 4 < 2) ? 2 : clks_per_bit_x8 / 4;     // 2 bit times
+    ph[1] = (clks_per_bit_x8     < 4) ? 4 : clks_per_bit_x8;         // 1 byte time
+    n = (intr_mps() < 32) ? intr_mps() : 32;
+    t = 0;
+    foreach (ph[i]) begin
+      stall_set(ph[i]);
+      for (int k = 0; k < 3; k++) begin
+        usb_make_pattern(p, n, 8'h10 * (3 * i + k + 1));
+        queue_in(ep_num, p);
+        poll_expect_data(ep_num, pid_of_toggle(t), p, 1'b1, $sformatf("INTR_STALL phase %0d poll %0d", i, k));
+        t = ~t;
+      end
+      poll_expect_nak(ep_num, $sformatf("INTR_STALL phase %0d NAK", i));
+      stall_restore();
+    end
   endtask
 endclass

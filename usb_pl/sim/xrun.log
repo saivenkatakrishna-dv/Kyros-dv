@@ -1,0 +1,257 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Feb 10, 2023 at 07:09:19 IST
+xrun
+	-access +rwc
+	-sv
+	-uvm
+	-f ../filelist/usb_pl.f
+		+incdir+../rtl
+		+incdir+../interfaces
+		+incdir+../agents/phy_agent
+		+incdir+../agents/ep_agent
+		+incdir+../env
+		+incdir+../tests
+		+incdir+../top
+		../rtl/buffer_fifo.sv
+		../rtl/crc_16_gen.sv
+		../rtl/data_toggle_synchronizer.sv
+		../rtl/ctrl_data_toggle_synchronizer.sv
+		../rtl/iso_data_toggle_synchronizer.sv
+		../rtl/data_pid_generator.sv
+		../rtl/iso_trans2_data_pid_generator.sv
+		../rtl/iso_trans3_data_pid_generator.sv
+		../rtl/data_pid_generator_top.sv
+		../rtl/transmiting_controller.sv
+		../rtl/rx_fsm.sv
+		../rtl/rx_top.sv
+		../rtl/bt_timer.sv
+		../rtl/bt_fsm_controller.sv
+		../rtl/bt_top.sv
+		../rtl/tx_top_protocol.sv
+		../rtl/protocol_layer_top.sv
+		../interfaces/phy_if.sv
+		../interfaces/ep_if.sv
+		../agents/phy_agent/phy_agent_pkg.sv
+		../agents/ep_agent/ep_agent_pkg.sv
+		../env/usb_pl_env_pkg.sv
+		../tests/usb_pl_test_pkg.sv
+		../top/usb_pl_top.sv
+	-timescale 1ns/1ps
+	+UVM_TESTNAME=intr_in_zlp_test
+	+SPEED=hs
+	+UVM_VERBOSITY=UVM_DEBUG
+
+   User defined plus("+") options:
+	+SPEED=hs
+	+UVM_VERBOSITY=UVM_DEBUG
+
+Loading snapshot worklib.usb_pl_top:sv .................... Done
+SVSEED default: 1
+xmsim: *W,RNDXCELON: A newer version of the SystemVerilog constraint solver is being used which has better support for array-solving, new solve-order mechanism, and seed stability enhancements..
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (20.09-s009)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test intr_in_zlp_test...
+UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+------------------------------------------------------------------
+Name                       Type                        Size  Value
+------------------------------------------------------------------
+uvm_test_top               intr_in_zlp_test            -     @3513
+  env                      usb_pl_env                  -     @3595
+    ep                     ep_agent                    -     @3811
+      ep_m                 ep_model                    -     @4031
+        ap_in              uvm_analysis_port           -     @4231
+        ap_out             uvm_analysis_port           -     @4133
+        ap_setup           uvm_analysis_port           -     @4182
+      mon                  ep_monitor                  -     @4002
+        ap                 uvm_analysis_port           -     @4051
+    phy                    phy_agent                   -     @3720
+      ap                   uvm_analysis_port           -     @3769
+      drv                  phy_driver                  -     @5368
+        rsp_port           uvm_analysis_port           -     @5517
+        seq_item_port      uvm_seq_item_pull_port      -     @5468
+      mon                  phy_monitor                 -     @4375
+        ap                 uvm_analysis_port           -     @4424
+        rsp_ap             uvm_analysis_port           -     @4473
+      sqr                  phy_sqr                     -     @4504
+        response_fifo      uvm_tlm_analysis_fifo #(T)  -     @5143
+          analysis_export  uvm_analysis_imp            -     @5389
+          get_ap           uvm_analysis_port           -     @5339
+          get_peek_export  uvm_get_peek_imp            -     @5241
+          put_ap           uvm_analysis_port           -     @5290
+          put_export       uvm_put_imp                 -     @5192
+        rsp_export         uvm_analysis_export         -     @4563
+        seq_item_export    uvm_seq_item_pull_imp       -     @5111
+        arbitration_queue  array                       0     -    
+        lock_queue         array                       0     -    
+        num_last_reqs      integral                    32    'd1  
+        num_last_rsps      integral                    32    'd1  
+    scoreboard             usb_pl_scoreboard           -     @3861
+      ep_imp               uvm_analysis_imp_sb_ep      -     @3959
+      phy_imp              uvm_analysis_imp_sb_phy     -     @3910
+  out_col                  usb_out_collector           -     @3625
+    analysis_imp           uvm_analysis_imp            -     @3675
+------------------------------------------------------------------
+
+UVM_INFO ../env/usb_pl_scoreboard.sv(132) @ 0: uvm_test_top.env.scoreboard [usb_pl_scoreboard] device-side checker  enabled at 60.0 MHz: turnaround windows [clk] LS 80..260  FS 10..32  HS 1..24
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'run'
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(27) @ 0: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor started
+UVM_INFO ../agents/phy_agent/phy_driver.sv(64) @ 0: uvm_test_top.env.phy.drv [phy_driver] PHY driver started
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'pre_reset'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_reset' (id=2398) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'reset'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.reset' (id=2457) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'post_reset'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_reset' (id=2516) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'pre_configure'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_configure' (id=2575) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'configure'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.configure' (id=2634) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'post_configure'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_configure' (id=2693) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'pre_main'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_main' (id=2752) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'main'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.main' (id=2811) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'post_main'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_main' (id=2870) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'pre_shutdown'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_shutdown' (id=2929) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'shutdown'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.shutdown' (id=2988) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'post_shutdown'
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 74997: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0x69 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 91663: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x81 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 108329: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=1 BYTE=0x58 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 124995: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 141661: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 158327: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 174993: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 191659: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_ERROR @ 208325: uvm_test_top.env.scoreboard [SB_RESP_KIND] [clk 13] DUT answered NAK but the legal answers are {DATA(DATA0 zlp) } (send_zlp -> zero length DATA)  [ep1 HS INT]
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(68) @ 208325: uvm_test_top.env.phy.mon [PHY_MON] DUT response (1 bytes): 5a
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 208325: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 224991: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 241657: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 258323: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 274989: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 291655: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 308321: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(539) @ 308321: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (1 bytes): 5a
+UVM_ERROR ../agents/phy_agent/usb_interrupt_sequence_lib.sv(430) @ 308321: uvm_test_top.env.phy.sqr@@seq [INTR_IN_ZLP] expected DATA0 ZLP (3 bytes), got RSP_NAK with 1 bytes
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 324987: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 341653: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0x69 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 358319: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x81 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 374985: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=1 BYTE=0x58 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 391651: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 408317: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 424983: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 441649: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 458315: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_ERROR @ 474981: uvm_test_top.env.scoreboard [SB_RESP_KIND] [clk 29] DUT answered NAK but the legal answers are {DATA(DATA0 zlp) } (send_zlp -> zero length DATA)  [ep1 HS INT]
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(68) @ 474981: uvm_test_top.env.phy.mon [PHY_MON] DUT response (1 bytes): 5a
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 474981: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 491647: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 508313: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 524979: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 541645: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 558311: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 574977: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(539) @ 574977: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (1 bytes): 5a
+UVM_ERROR ../agents/phy_agent/usb_seq_common.sv(265) @ 574977: uvm_test_top.env.phy.sqr@@seq [INTR_IN_ZLP data after the ZLP] expected DATA PID 4b, got kind=RSP_NAK
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1245) @ 674977: reporter [TEST_DONE] All end-of-test objections have been dropped. Calling stop tasks
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 674977: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1211) @ 674977: reporter [PH/TRC/EXE/ALLDROP] Phase 'common.run' (id=2007) PHASE EXIT ALL_DROPPED
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 674977: reporter [PH_READY_TO_END] Phase 'common.run' (id=2007) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 674977: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_shutdown' (id=3047) PHASE READY TO END
+UVM_INFO ../agents/ep_agent/ep_model.sv(1195) @ 674977: uvm_test_top.env.ep.ep_m [EP_MODEL] USB2 EP model [CTRL/BULK/INT/ISO] | OUT ok=0 dup=0 drop=0 | SETUP=0 | IN acked=0 resend=0 | unexpected=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(154) @ 674977: uvm_test_top.env.phy.drv [phy_driver] PHY driver execution completed
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(79) @ 674977: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor execution completed
+UVM_INFO ../env/usb_pl_scoreboard.sv(221) @ 674977: uvm_test_top.env.scoreboard [usb_pl_scoreboard] rule statistics
+  rule id                  checks   failures
+  ------------------------------------------
+  SB_HS_ONLY                    2          0
+  SB_OUT_FRAME                 37          0
+  SB_RESP_EARLY                 2          0
+  SB_RESP_KIND                  2          2
+  SB_RESP_LATE                  2          0
+  SB_RST_TX                     4          0
+  SB_SETUP_FRAME               37          0
+  SB_STIM_BYTE                  2          0
+  SB_STIM_EOP                  31          0
+  SB_STIM_GAP                   1          0
+  SB_STIM_IDLE                 31          0
+  SB_STIM_SOP                   2          0
+  SB_STIM_TAIL                  2          0
+  SB_TX_COLLISION              37          0
+  SB_TX_HS_FRAME                2          0
+  SB_TX_SHAPE                   2          0
+  SB_X_EP                      35          0
+  SB_X_TX                      35          0
+  ------------------------------------------
+  total                       266          2
+  host packets: IN=2 
+  DUT packets : NAK=2 
+  addressed transactions by speed  LS=0 FS=0 HS=2
+  addressed transactions by type   CTRL=0 BULK=0 INT=2 ISO=0
+
+UVM_INFO ../env/usb_pl_scoreboard.sv(225) @ 674977: uvm_test_top.env.scoreboard [usb_pl_scoreboard] SCOREBOARD FAILED: 2 errors, 0 warnings
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   74
+UVM_WARNING :    0
+UVM_ERROR :    4
+UVM_FATAL :    0
+** Report counts by id
+[EP_MODEL]     1
+[INTR_IN_ZLP]     1
+[INTR_IN_ZLP data after the ZLP]     1
+[PH/TRC/EXE/ALLDROP]     1
+[PHASESEQ]    13
+[PHY_MON]     2
+[PH_READY_TO_END]    13
+[RNTST]     1
+[SB_RESP_KIND]     2
+[TEST_DONE]     2
+[USB_RSP]     2
+[UVMTOP]     1
+[phy_driver]    33
+[phy_monitor]     2
+[usb_pl_scoreboard]     3
+Simulation complete via $finish(1) at time 674977 PS + 44
+/tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+TOOL:	xrun(64)	20.09-s009: Exiting on Feb 10, 2023 at 07:09:19 IST  (total: 00:00:00)
