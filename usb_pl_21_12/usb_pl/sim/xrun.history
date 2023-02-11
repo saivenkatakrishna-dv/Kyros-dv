@@ -1,0 +1,4 @@
+s1(11Feb2023:21:24:08):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +SPEED=hs +UVM_VERBOSITY=UVM_MEDIUM 
+s2(11Feb2023:21:25:05):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +SPEED=fs +UVM_VERBOSITY=UVM_MEDIUM 
+s3(11Feb2023:21:30:12):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +SPEED=hs +UVM_VERBOSITY=UVM_MEDIUM 
+s4(11Feb2023:21:41:54):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +SPEED=fs +UVM_VERBOSITY=UVM_MEDIUM 
