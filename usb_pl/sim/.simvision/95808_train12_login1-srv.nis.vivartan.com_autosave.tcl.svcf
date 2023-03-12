@@ -1,0 +1,187 @@
+
+#
+# Preferences
+#
+preferences set plugin-enable-svdatabrowser-new 1
+preferences set plugin-enable-groupscope 0
+preferences set sb-display-values 1
+preferences set plugin-enable-interleaveandcompare 0
+preferences set plugin-enable-waveformfrequencyplot 0
+
+#
+# Databases
+#
+database require protocol_layer -search {
+	./protocol_layer.shm/protocol_layer.trn
+	/home/train12/Desktop/usb_pl_temp/usb_pl/sim/protocol_layer.shm/protocol_layer.trn
+}
+
+#
+# Markers
+#
+set time 305ns
+if {[catch {marker new -name  ACK -time $time}] != ""} {
+    marker set -using ACK -time $time
+}
+set time 405ns
+if {[catch {marker new -name  DATA1 -time $time}] != ""} {
+    marker set -using DATA1 -time $time
+}
+set time 95ns
+if {[catch {marker new -name  {data0_pkt starts} -time $time}] != ""} {
+    marker set -using {data0_pkt starts} -time $time
+}
+set time 44.57ns
+if {[catch {marker new -name  {setup_pkt start} -time $time}] != ""} {
+    marker set -using {setup_pkt start} -time $time
+}
+set time 325ns
+if {[catch {marker new -name  {IN pkt} -time $time}] != ""} {
+    marker set -using {IN pkt} -time $time
+}
+set time 734.89ns
+if {[catch {marker new -name  Data0 -time $time}] != ""} {
+    marker set -using Data0 -time $time
+}
+set time 626ns
+if {[catch {marker new -name  ACK2 -time $time}] != ""} {
+    marker set -using ACK2 -time $time
+}
+
+#
+# Mnemonic Maps
+#
+mmap new  -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+#
+# Waveform windows
+#
+if {[catch {window new WaveWindow -name "Waveform 1" -geometry 1920x971+0+31}] != ""} {
+    window geometry "Waveform 1" 1920x971+0+31
+}
+window target "Waveform 1" on
+waveform using {Waveform 1}
+waveform sidebar select designbrowser
+waveform set \
+    -primarycursor TimeA \
+    -signalnames name \
+    -signalwidth 175 \
+    -units ns \
+    -valuewidth 75
+waveform baseline set -time 395.42ns
+
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.clk
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rst_n
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.endpoint_data_available
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.endpoint_space_available
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_active
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_sop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_eop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_byte_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_byte[7:0]}
+	} ]
+waveform format $id -radix %x
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_sop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_eop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.tx_byte[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.pid_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.tx_top_instance.pid_in[3:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.tx_top_instance.transmiting_controller_instance.present_state[4:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_in_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_in_last
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.payload_in[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.setup_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.setup_last
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.setup_data[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_out_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_out_last
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.rx_payload_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.payload_out[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.send_zlp
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.rx_pkt_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_request
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_ready
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.send_setup_ack
+	} ]
+
+waveform xview limits 215.496ns 647.996ns
+
+#
+# Waveform Window Links
+#
+
+#
+# Console windows
+#
+console set -windowname Console
+window geometry Console 600x250+0+0
+
+#
+# Layout selection
+#

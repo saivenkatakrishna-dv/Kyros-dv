@@ -1,0 +1,161 @@
+s1(30Nov2026:17:29:28):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s2(01Dec2026:14:33:20):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s3(01Dec2026:15:48:01):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s4(01Dec2026:19:00:50):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s5(01Dec2026:19:01:14):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s6(01Dec2026:20:58:04):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s7(01Dec2026:20:58:24):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s8(01Dec2026:21:05:33):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s9(01Dec2026:21:06:38):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s10(01Dec2026:21:08:34):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s11(02Dec2026:11:17:59):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s12(02Dec2026:12:20:14):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s13(02Dec2026:12:21:03):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps 
+s14(02Dec2026:12:41:03):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_in_test 
+s15(02Dec2026:12:43:06):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_in_test 
+s16(02Dec2026:12:44:04):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_in_test 
+s17(02Dec2026:12:48:07):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_in_test 
+s18(02Dec2026:12:53:31):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_in_test +UVM_VERBOSITY=UVM_NONE 
+s19(02Dec2026:12:53:48):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_in_test +UVM_VERBOSITY=UVM_DEBUG 
+s20(02Dec2026:16:30:44):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_setup_test +UVM_VERBOSITY=UVM_DEBUG 
+s21(02Dec2026:17:12:34):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_setup_test +UVM_VERBOSITY=UVM_DEBUG 
+s22(02Dec2026:17:17:52):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_setup_test +UVM_VERBOSITY=UVM_DEBUG 
+s23(02Dec2026:17:57:11):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_setup_test +UVM_VERBOSITY=UVM_DEBUG 
+s24(02Dec2026:18:04:29):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_setup_test +UVM_VERBOSITY=UVM_DEBUG 
+s25(02Dec2026:18:49:47):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_ping_test +UVM_VERBOSITY=UVM_DEBUG 
+s26(02Dec2026:19:01:47):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_ping_test +UVM_VERBOSITY=UVM_DEBUG 
+s27(03Dec2026:10:39:35):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_sof_test +UVM_VERBOSITY=UVM_DEBUG 
+s28(03Dec2026:10:40:52):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_host_ack_test +UVM_VERBOSITY=UVM_DEBUG 
+s29(03Dec2026:01:20:36):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_out_test +UVM_VERBOSITY=UVM_DEBUG 
+s30(03Dec2026:04:21:42):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s31(03Dec2026:04:26:16):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s32(03Dec2026:04:28:02):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s33(03Dec2026:04:37:44):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s34(03Dec2026:04:38:05):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s35(03Dec2026:04:38:50):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s36(03Dec2026:05:05:19):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s37(03Dec2026:05:20:36):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s38(03Dec2026:08:35:53):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s39(04Dec2026:01:20:05):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s40(04Dec2026:03:29:10):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s41(04Dec2026:03:29:21):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s42(04Dec2026:03:29:31):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s43(04Dec2026:03:35:57):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s44(04Dec2026:03:42:31):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s45(04Dec2026:04:24:23):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s46(04Dec2026:04:31:30):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s47(04Dec2026:06:09:12):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s48(04Dec2026:06:20:30):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s49(04Dec2026:07:56:54):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s50(04Dec2026:07:58:29):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=usb_in_test 
+s51(04Dec2026:07:59:38):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s52(04Dec2026:08:39:27):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s53(04Dec2026:08:46:28):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s54(04Dec2026:08:47:31):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s55(08Mar2023:13:04:58):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s56(08Mar2023:14:52:11):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s57(08Mar2023:15:17:18):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s58(08Mar2023:15:26:18):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s59(08Mar2023:15:28:10):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s60(08Mar2023:15:35:15):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s61(08Mar2023:15:55:38):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s62(08Mar2023:15:56:17):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s63(08Mar2023:18:17:58):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s64(08Mar2023:18:45:02):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s65(08Mar2023:18:46:00):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s66(08Mar2023:18:49:14):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s67(08Mar2023:18:59:59):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s68(08Mar2023:19:08:17):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s69(08Mar2023:19:15:54):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s70(08Mar2023:19:21:28):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s71(08Mar2023:19:23:23):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s72(09Mar2023:10:54:44):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s73(09Mar2023:11:11:07):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s74(09Mar2023:12:01:42):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s75(09Mar2023:12:01:57):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s76(09Mar2023:12:06:47):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s77(09Mar2023:14:09:39):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s78(09Mar2023:14:09:52):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s79(09Mar2023:14:38:20):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s80(09Mar2023:14:54:47):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s81(09Mar2023:15:29:04):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s82(09Mar2023:15:30:09):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s83(09Mar2023:15:30:17):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s84(09Mar2023:17:43:33):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s85(09Mar2023:18:31:31):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s86(10Mar2023:11:15:05):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s87(10Mar2023:12:00:52):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s88(10Mar2023:12:03:00):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s89(10Mar2023:12:05:27):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s90(10Mar2023:12:19:13):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s91(10Mar2023:12:50:38):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s92(10Mar2023:12:58:53):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s93(10Mar2023:13:00:46):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s94(10Mar2023:13:46:33):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s95(10Mar2023:13:49:32):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s96(10Mar2023:13:49:46):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s97(10Mar2023:13:50:55):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s98(10Mar2023:15:53:52):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s99(10Mar2023:15:55:36):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s100(10Mar2023:17:45:27):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_short_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s101(10Mar2023:17:49:39):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_short_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s102(10Mar2023:18:09:22):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_zlp_test +UVM_VERBOSITY=UVM_DEBUG 
+s103(11Mar2023:12:16:32):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s104(11Mar2023:14:03:53):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s105(11Mar2023:14:11:03):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_no_data_test +UVM_VERBOSITY=UVM_DEBUG 
+s106(11Mar2023:14:13:11):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s107(11Mar2023:14:15:21):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s108(11Mar2023:14:17:31):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s109(11Mar2023:14:20:17):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s110(11Mar2023:14:23:54):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_short_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s111(11Mar2023:14:40:08):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_zlp_test +UVM_VERBOSITY=UVM_DEBUG 
+s112(11Mar2023:14:49:36):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_zlp_test +UVM_VERBOSITY=UVM_DEBUG 
+s113(11Mar2023:14:59:19):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_zlp_test +UVM_VERBOSITY=UVM_DEBUG 
+s114(11Mar2023:15:01:13):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s115(11Mar2023:15:01:52):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_basic_test +UVM_VERBOSITY=UVM_DEBUG 
+s116(11Mar2023:15:02:43):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s117(11Mar2023:15:03:30):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_multi_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s118(11Mar2023:15:05:07):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_short_pkt_test +UVM_VERBOSITY=UVM_DEBUG 
+s119(11Mar2023:15:54:17):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_exact_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s120(11Mar2023:15:57:17):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_multi_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s121(11Mar2023:16:03:42):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_exact_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s122(11Mar2023:16:22:29):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_exact_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s123(11Mar2023:16:35:22):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_exact_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s124(11Mar2023:16:51:13):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_exact_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s125(11Mar2023:17:00:50):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_exact_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s126(11Mar2023:17:21:14):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_exact_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s127(11Mar2023:17:21:38):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_exact_mps_test +UVM_VERBOSITY=UVM_DEBUG +CHECK_OUT_DELIVERY=1 
+s128(11Mar2023:17:23:23):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_multi_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s129(11Mar2023:17:24:10):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_multi_mps_test +UVM_VERBOSITY=UVM_DEBUG 
+s130(11Mar2023:17:25:47):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_multi_mps_test +UVM_VERBOSITY=UVM_DEBUG +CHECK_OUT_DELIVERY=1 
+s131(11Mar2023:17:26:59):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_zero_length_test +UVM_VERBOSITY=UVM_DEBUG 
+s132(11Mar2023:18:57:29):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_toggle_test +UVM_VERBOSITY=UVM_DEBUG 
+s133(11Mar2023:19:12:59):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_toggle_test +UVM_VERBOSITY=UVM_DEBUG 
+s134(12Mar2023:10:41:12):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_toggle_test +UVM_VERBOSITY=UVM_DEBUG 
+s135(12Mar2023:10:44:02):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_toggle_test +UVM_VERBOSITY=UVM_DEBUG 
+s136(12Mar2023:10:44:12):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_toggle_test +UVM_VERBOSITY=UVM_DEBUG 
+s137(12Mar2023:11:04:24):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_toggle_test +UVM_VERBOSITY=UVM_DEBUG 
+s138(12Mar2023:11:36:24):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_toggle_test +UVM_VERBOSITY=UVM_DEBUG 
+s139(12Mar2023:11:39:33):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_toggle_test +UVM_VERBOSITY=UVM_DEBUG 
+s140(12Mar2023:12:03:12):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_nak_retry_test +UVM_VERBOSITY=UVM_DEBUG 
+s141(12Mar2023:12:07:12):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_toggle_test +UVM_VERBOSITY=UVM_DEBUG +CHECK_OUT_DELIVERY=1 
+s142(12Mar2023:12:08:28):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_nak_retry_test +UVM_VERBOSITY=UVM_DEBUG 
+s143(12Mar2023:12:17:41):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_in_no_ack_test +UVM_VERBOSITY=UVM_DEBUG 
+s144(12Mar2023:12:20:43):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_duplicate_out_test +UVM_VERBOSITY=UVM_DEBUG 
+s145(12Mar2023:12:26:34):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_toggle_test +UVM_VERBOSITY=UVM_DEBUG +CHECK_OUT_DELIVERY=1 
+s146(12Mar2023:12:26:46):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_toggle_test +UVM_VERBOSITY=UVM_DEBUG 
+s147(12Mar2023:12:29:35):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_nak_retry_test +UVM_VERBOSITY=UVM_DEBUG 
+s148(12Mar2023:13:14:43):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_duplicate_out_test +UVM_VERBOSITY=UVM_DEBUG 
+s149(12Mar2023:16:00:50):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_out_toggle_test +UVM_VERBOSITY=UVM_DEBUG +CHECK_OUT_DELIVERY=1 
+s150(12Mar2023:16:16:45):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_setup_crc_error_test +UVM_VERBOSITY=UVM_DEBUG 
+s151(12Mar2023:16:22:28):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_setup_crc_error_test +UVM_VERBOSITY=UVM_DEBUG 
+s152(12Mar2023:16:40:23):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_setup_crc_error_test +UVM_VERBOSITY=UVM_DEBUG 
+s153(12Mar2023:16:42:09):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_duplicate_out_test +UVM_VERBOSITY=UVM_DEBUG 
+s154(12Mar2023:16:42:26):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_setup_crc_error_test +UVM_VERBOSITY=UVM_DEBUG 
+s155(12Mar2023:16:45:54):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_data_crc_error_test +UVM_VERBOSITY=UVM_DEBUG 
+s156(12Mar2023:16:56:47):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_data_crc_error_test +UVM_VERBOSITY=UVM_DEBUG 
+s157(12Mar2023:16:59:24):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_invalid_setup_length_test +UVM_VERBOSITY=UVM_DEBUG 
+s158(12Mar2023:17:26:54):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_stall_data_stage_test +UVM_VERBOSITY=UVM_DEBUG 
+s159(12Mar2023:17:39:26):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_stall_status_stage_test +UVM_VERBOSITY=UVM_DEBUG 
+s160(12Mar2023:17:46:54):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_new_setup_test +UVM_VERBOSITY=UVM_DEBUG 
+s161(12Mar2023:18:03:42):  xrun -access +rwc -sv -uvm -f ../filelist/usb_pl.f -timescale 1ns/1ps +UVM_TESTNAME=ctrl_back_to_back_test +UVM_VERBOSITY=UVM_DEBUG 

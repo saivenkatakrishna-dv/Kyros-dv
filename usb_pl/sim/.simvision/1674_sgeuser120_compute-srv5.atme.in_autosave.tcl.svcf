@@ -1,0 +1,457 @@
+
+#
+# Preferences
+#
+preferences set toolbar-Standard-WatchWindow {
+  usual
+  shown 0
+}
+preferences set plugin-enable-svdatabrowser-new 1
+preferences set toolbar-Windows-WatchWindow {
+  usual
+  shown 0
+}
+preferences set toolbar-Standard-WaveWindow {
+  usual
+  position -pos 1
+}
+preferences set plugin-enable-groupscope 0
+preferences set sb-display-values 1
+preferences set plugin-enable-interleaveandcompare 0
+preferences set plugin-enable-waveformfrequencyplot 0
+preferences set toolbar-SimControl-WatchWindow {
+  usual
+  shown 0
+}
+preferences set whats-new-dont-show-at-startup 1
+preferences set toolbar-TimeSearch-WatchWindow {
+  usual
+  shown 0
+}
+
+#
+# Databases
+#
+database require protocol_layer -search {
+	./protocol_layer.shm/protocol_layer.trn
+	/home/sgeuser120/Desktop/uvm_protocol/usb_pl/sim/protocol_layer.shm/protocol_layer.trn
+}
+
+#
+# Markers
+#
+set time 334.88ns
+if {[catch {marker new -name  {Marker 2} -time $time}] != ""} {
+    marker set -using {Marker 2} -time $time
+}
+set time 85ns
+if {[catch {marker new -name  {Marker 1} -time $time}] != ""} {
+    marker set -using {Marker 1} -time $time
+}
+set time 425ns
+if {[catch {marker new -name  {Marker 3} -time $time}] != ""} {
+    marker set -using {Marker 3} -time $time
+}
+
+#
+# Mnemonic Maps
+#
+mmap new  -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+#
+# Waveform windows
+#
+if {[catch {window new WaveWindow -name "Waveform 1" -geometry 1920x977+-1+27}] != ""} {
+    window geometry "Waveform 1" 1920x977+-1+27
+}
+window target "Waveform 1" on
+waveform using {Waveform 1}
+waveform sidebar select designbrowser
+waveform set \
+    -primarycursor TimeA \
+    -signalnames name \
+    -signalwidth 175 \
+    -units ns \
+    -valuewidth 101
+waveform baseline set -time 204.72ns
+
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.clk
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rst_n
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.speed[1:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_active
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_sop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_eop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_byte_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_byte[7:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.transaction_type[1:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_stuff_error
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_sync_error
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_line_error
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_align_error
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.setup_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.setup_last
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.setup_data[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.ep_if_i.setup_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.ep_if_i.setup_last
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.pkt_pid[3:0]}
+	} ]
+waveform format $id -radix %b
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.payload_ready
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.payload_request
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.pid_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.payload_byte_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.tx_top_instance.payload_byte[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_out_last
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.payload_in[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_in_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_ready
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_request
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.pid_in[3:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.pid_out[3:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.pid_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.prev_pid[3:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.endpoint_data_available
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.tx_byte[7:0]}
+	} ]
+waveform format $id -bgcolor #999999
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.transmiting_controller_instance.data_request
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.transmiting_controller_instance.data_ready
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.tx_pid_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.tx_top_instance.transmiting_controller_instance.present_state[3:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.pid_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.is_in_pid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.is_out_pid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.is_ping_pid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.is_in_transaction
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.transmiting_controller_instance.send_data1_pid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.state[4:0]}
+	} ]
+waveform format $id -radix %d
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.payload_in[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_in_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_ready
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_out_last
+	} ]
+set id [waveform add -cdivider divider]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.endpoint_address[3:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.device_address[6:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.ep_q_ok
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.ep_type[1:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_request
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_ready
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_out_last
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_out_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.send_zlp
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.payload_out[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_out_last
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_out_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.setup_data[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.setup_last
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.setup_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_request
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.payload_ready
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.rx_byte_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.state[4:0]}
+	} ]
+waveform format $id -radix %d
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.state_next[4:0]}
+	} ]
+waveform format $id -radix %d
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.sop
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.in_byte[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.in_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.verdict_done
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.err_flags_comb[8:0]}
+	} ]
+waveform format $id -radix %b
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.rx_pkt_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_sop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_eop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.clk
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_top_instance.data_available
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_pid_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.state[4:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.decoded_state[4:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.u_fsm_err.state[4:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.endpoint_address[3:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.device_address[6:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.error_detected
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.error_flags[9:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.error_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.in_transaction_ack_valid
+	} ]
+set id [waveform add -cdivider divider]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_pkt_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.endpoint_data_available
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.tx_byte[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_sop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_eop
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_pid_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.tx_byte_ready
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.rst_n
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.rx_payload[7:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.setup_data[7:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.bt_pid_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.rx_addr[6:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.rx_ep_num[3:0]}
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.rx_err_flags[9:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.rx_payload_last
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.rx_payload_valid
+	} ]
+set id [waveform add -signals  {
+	{protocol_layer::usb_pl_top.dut.rx_top_instance.rx_pid[3:0]}
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.rx_pkt_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.rx_sof_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.setup_last
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.setup_valid
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.tx_ack
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.tx_err
+	} ]
+set id [waveform add -signals  {
+	protocol_layer::usb_pl_top.dut.rx_top_instance.tx_pid_valid
+	} ]
+
+waveform xview limits 0 490.893ns
+
+#
+# Waveform Window Links
+#
+
+#
+# Console windows
+#
+console set -windowname Console
+window geometry Console 600x250+0+0
+
+#
+# Layout selection
+#
