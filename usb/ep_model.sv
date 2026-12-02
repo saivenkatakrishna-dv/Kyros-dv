@@ -378,7 +378,23 @@ class ep_model extends uvm_component;
       if (!vif.rst_n) continue;
       if (rx_st != RX_IDLE)  rx_stream_step();   // payload starts the cycle after rx_pkt_valid
       if (vif.rx_pkt_valid)  on_pid(vif.rx_pid);
-      if (vif.setup_valid)   on_setup_byte();
+//added for only debug purpose
+      if (vif.setup_valid) begin
+  `uvm_info("SETUP_DEBUG",
+    $sformatf(
+      "TIME=%0t DATA=%02h VALID=%0b LAST=%0b COUNT=%0d",
+      $time,
+      vif.setup_data,
+      vif.setup_valid,
+      vif.setup_last,
+      (set_pkt == null) ? 0 : set_pkt.data.size()
+    ),
+    UVM_NONE
+  )
+//till here
+  on_setup_byte();
+end
+     // if (vif.setup_valid)   on_setup_byte();
     end
   endtask
 
@@ -480,6 +496,50 @@ class ep_model extends uvm_component;
   endfunction
 
   // ---- SETUP data: 8 bytes on setup_data/valid/last --------------------------
+
+    protected function void on_setup_byte();
+
+      if (set_pkt == null) begin
+        set_pkt = ep_pkt::type_id::create("setup_pkt");
+        set_pkt.ep = cur_ep;
+        set_pkt.is_setup = 1;
+        set_pkt.pid = PID_DATA0;
+        set_pkt.t = $time;
+      end
+
+      // Collect one valid SETUP payload byte
+      set_pkt.data.push_back(vif.setup_data);
+
+      // Complete packet only when setup_last is asserted
+      if (vif.setup_last) begin
+
+        if (set_pkt.data.size() != 8) begin
+          `uvm_error("EP_MODEL",
+            $sformatf("SETUP packet length %0d, expected 8 bytes",
+                      set_pkt.data.size()))
+        end
+        else begin
+          `uvm_info("EP_MODEL",
+            "Received complete 8-byte SETUP packet",
+            UVM_MEDIUM)
+
+          on_setup_done(set_pkt);
+        end
+
+        set_pkt = null;
+      end
+      else if (set_pkt.data.size() > 8) begin
+
+        `uvm_error("EP_MODEL",
+          $sformatf("SETUP packet exceeded 8 bytes: received %0d",
+                    set_pkt.data.size()))
+
+        set_pkt = null;
+      end
+
+    endfunction
+  
+ /*
   protected function void on_setup_byte();
     if (set_pkt == null) begin
       set_pkt = ep_pkt::type_id::create("setup_pkt");
@@ -494,7 +554,7 @@ class ep_model extends uvm_component;
       set_pkt = null;
     end
   endfunction
-
+*/
   protected function void on_setup_done(ep_pkt p);
     ep_ctx o = out_ep[p.ep]; ep_ctx i = in_ep[p.ep];
     if (!cur_addr_ok) begin
