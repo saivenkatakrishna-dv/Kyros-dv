@@ -1,4 +1,6 @@
 
+
+
 class phy_sequence extends uvm_sequence #(phy_tx);
 
   `uvm_object_utils(phy_sequence)
@@ -87,8 +89,13 @@ endclass
 //------------------------------------------------------------
 
 class usb_packet_sequence extends uvm_sequence #(phy_tx);
+    `uvm_object_utils(usb_packet_sequence)
+    `uvm_declare_p_sequencer(phy_sqr)
 
-  `uvm_object_utils(usb_packet_sequence)
+
+//class usb_packet_sequence extends uvm_sequence #(phy_tx);
+
+//  `uvm_object_utils(usb_packet_sequence)
 
   // Complete USB 2.0 PID values
   localparam bit [7:0] PID_OUT    = 8'hE1;
@@ -290,6 +297,64 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
     send_idle(inter_packet_idle);
   endtask
 
+//newly added
+ int unsigned response_timeout_cycles = 1000;
+
+  protected task wait_device_response(output phy_rsp rsp,
+                                      output bit got_response);
+    bit timeout_expired;
+    rsp = null;
+    got_response = 0;
+    timeout_expired = 0;
+
+    fork : WAIT_RESPONSE
+      begin
+        p_sequencer.response_fifo.get(rsp);
+        got_response = 1;
+      end
+      begin
+        repeat (response_timeout_cycles)
+          @(posedge p_sequencer.vif.clk);
+        timeout_expired = 1;
+      end
+    join_any
+    disable WAIT_RESPONSE;
+
+    if (!got_response || timeout_expired)
+      `uvm_error("USB_RSP",
+        $sformatf("Timed out waiting for DUT response (%0d cycles)",
+                  response_timeout_cycles))
+    else
+      `uvm_info("USB_RSP",rsp.convert2string(),UVM_MEDIUM)
+  endtask
+
+  protected function bit is_handshake_pid(bit [7:0] pid);
+    return (pid inside {PID_ACK,PID_NAK,PID_STALL,PID_NYET});
+  endfunction
+
+  protected function bit is_data_pid(bit [7:0] pid);
+    return (pid inside {PID_DATA0,PID_DATA1,PID_DATA2,PID_MDATA});
+  endfunction
+
+  protected function bit check_response_crc16(phy_rsp rsp);
+    byte unsigned payload[];
+    bit [15:0] expected_crc, received_crc;
+    int n;
+
+    if (rsp==null || rsp.bytes.size()<3) return 0;
+    n=rsp.bytes.size()-3; // Exclude PID and final two CRC bytes
+    payload=new[n];
+    for (int i=0;i<n;i++) payload[i]=rsp.bytes[i+1];
+
+    expected_crc=calc_crc16(payload);
+    received_crc={rsp.bytes[rsp.bytes.size()-1],
+                  rsp.bytes[rsp.bytes.size()-2]};
+    return (expected_crc==received_crc);
+  endfunction
+
+
+
+
 endclass
 
 
@@ -322,18 +387,31 @@ class usb_out_sequence extends usb_packet_sequence;
   }
 
   virtual task body();
-    `uvm_info(get_type_name(),
-              $sformatf("OUT: addr=%0d ep=%0d PID=0x%02h bytes=%0d",
-                        dev_addr, ep_num, data_pid, payload.size()),
-              UVM_MEDIUM)
+    phy_rsp rsp;
+    bit got_response;
 
-    send_token_packet(PID_OUT, dev_addr, ep_num);
-    send_data_packet(data_pid, payload);
+    send_token_packet(PID_OUT,dev_addr,ep_num);
+    send_data_packet(data_pid,payload);
 
-    `uvm_info(get_type_name(),
-              "OUT token and DATA packet sent; device handshake not checked here",
-              UVM_MEDIUM)
+    wait_device_response(rsp,got_response);
+    if (!got_response) return;
+
+    if (rsp.bytes.size()!=1) begin
+      `uvm_error("USB_OUT","Expected one-byte handshake from DUT")
+      return;
+    end
+
+    case (rsp.get_pid())
+      PID_ACK:  `uvm_info("USB_OUT","DUT returned ACK",UVM_LOW)
+      PID_NAK:  `uvm_info("USB_OUT","DUT returned NAK",UVM_LOW)
+      PID_STALL:`uvm_info("USB_OUT","DUT returned STALL",UVM_LOW)
+      PID_NYET: `uvm_info("USB_OUT","DUT returned NYET",UVM_LOW)
+      default:  `uvm_error("USB_OUT",
+                  $sformatf("Unexpected response PID %02h",rsp.get_pid()))
+    endcase
   endtask
+
+//IMPORTANT: This body is for non-isochronous OUT endpoints. For isochronous OUT, do not wait for an ACK/NAK/STALL handshake.
 
 endclass
 
@@ -353,21 +431,43 @@ class usb_in_sequence extends usb_packet_sequence;
     super.new(name);
   endfunction
 
-  virtual task body();
-    `uvm_info(get_type_name(),
-              $sformatf("IN request: addr=%0d ep=%0d",
-                        dev_addr, ep_num),
-              UVM_MEDIUM)
+    virtual task body();
+        phy_rsp rsp;
+        bit got_response;
+        bit [7:0] response_pid;
 
-    // The device response is observed by the PHY monitor.
-    // This sequence only sends the host's IN token.
-    send_token_packet(PID_IN, dev_addr, ep_num);
+        send_token_packet(PID_IN,dev_addr,ep_num);
+        wait_device_response(rsp,got_response);
+        if (!got_response) return;
 
-    `uvm_info(get_type_name(),
-              "IN token sent; wait for DATA/NAK/STALL in response monitor",
-              UVM_MEDIUM)
-  endtask
+        response_pid=rsp.get_pid();
 
+        if (is_data_pid(response_pid)) begin
+          if (!check_response_crc16(rsp)) begin
+            `uvm_error("USB_IN","Bad DUT DATA CRC16; host ACK not sent")
+            return;
+          end
+
+          `uvm_info("USB_IN",
+            $sformatf("Valid DUT DATA packet PID=%02h, total bytes=%0d",
+                      response_pid,rsp.bytes.size()),UVM_LOW)
+
+          // Host ACK follows only a complete, CRC-valid DATA packet.
+          send_handshake_packet(PID_ACK);
+        end
+        else if (is_handshake_pid(response_pid)) begin
+          if (rsp.bytes.size()!=1)
+            `uvm_error("USB_IN","Malformed handshake response")
+          else
+            `uvm_info("USB_IN",
+              $sformatf("DUT returned handshake %02h",response_pid),UVM_LOW)
+        end
+        else begin
+          `uvm_error("USB_IN",
+            $sformatf("Unexpected IN response PID %02h",response_pid))
+        end
+      endtask
+  
 endclass
 
 
@@ -418,32 +518,31 @@ class usb_setup_sequence extends usb_packet_sequence;
 
   virtual task body();
     byte unsigned payload[];
+    phy_rsp rsp;
+    bit got_response;
 
-    if (ep_num != 4'd0) begin
-      `uvm_error("SETUP_SEQ",
-                 "USB SETUP token must target endpoint zero")
+    if (ep_num!=0) begin
+      `uvm_error("SETUP_SEQ","SETUP must target endpoint zero")
       return;
     end
 
-    payload = new[8];
-    foreach (setup_payload[i])
-      payload[i] = setup_payload[i];
+    payload=new[8];
+    foreach(setup_payload[i]) payload[i]=setup_payload[i];
 
-    `uvm_info(get_type_name(),
-              $sformatf("SETUP: addr=%0d ep=%0d, 8-byte request",
-                        dev_addr, ep_num),
-              UVM_MEDIUM)
+    send_token_packet(PID_SETUP,dev_addr,ep_num);
+    send_data_packet(PID_DATA0,payload);
 
-    send_token_packet(PID_SETUP, dev_addr, ep_num);
+    wait_device_response(rsp,got_response);
+    if (!got_response) return;
 
-    // USB SETUP data packet always uses DATA0.
-    send_data_packet(PID_DATA0, payload);
-
-    `uvm_info(get_type_name(),
-              "SETUP token and DATA0 request sent; device ACK not checked here",
-              UVM_MEDIUM)
+    if (rsp.bytes.size()!=1 || rsp.get_pid()!=PID_ACK)
+      `uvm_error("SETUP_SEQ",
+        $sformatf("Expected ACK after SETUP; received PID %02h",
+                  rsp.get_pid()))
+    else
+      `uvm_info("SETUP_SEQ","DUT ACKed SETUP",UVM_LOW)
   endtask
-
+  
 endclass
 
 
@@ -463,21 +562,21 @@ class usb_ping_sequence extends usb_packet_sequence;
   endfunction
 
   virtual task body();
-    `uvm_info(get_type_name(),
-              $sformatf("PING: addr=%0d ep=%0d",
-                        dev_addr, ep_num),
-              UVM_MEDIUM)
+    phy_rsp rsp;
+    bit got_response;
 
-    // PING is a High-Speed protocol feature for applicable OUT endpoints.
-    // Speed/endpoint-type eligibility must be checked by the test/config
-    // because this sequence does not own the PHY virtual interface.
-    send_token_packet(PID_PING, dev_addr, ep_num);
+    send_token_packet(PID_PING,dev_addr,ep_num);
+    wait_device_response(rsp,got_response);
+    if (!got_response) return;
 
-    `uvm_info(get_type_name(),
-              "PING token sent; wait for ACK/NAK/STALL response monitor",
-              UVM_MEDIUM)
+    if (rsp.bytes.size()!=1 || !is_handshake_pid(rsp.get_pid()))
+      `uvm_error("USB_PING",
+        $sformatf("Unexpected PING response PID %02h",rsp.get_pid()))
+    else
+      `uvm_info("USB_PING",
+        $sformatf("DUT PING response PID %02h",rsp.get_pid()),UVM_LOW)
   endtask
-
+  
 endclass
 
 
