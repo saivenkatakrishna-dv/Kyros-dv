@@ -68,6 +68,13 @@ class ep_model extends uvm_component;
   protected bit          rx_accept, rx_setup_data, rx_toggle_ok;
   protected ep_pkt       set_pkt;
 
+  // SETUP sampling protection. A byte may be accepted only once per clock
+  // timestamp, and only while a SETUP DATA packet is active.
+  protected time         last_setup_sample_time;
+  protected bit          setup_sample_time_valid;
+  protected bit          setup_complete;
+  protected bit          setup_discard;
+
   function new(string name = "ep_model", uvm_component parent);
     super.new(name, parent);
   endfunction
@@ -307,6 +314,10 @@ class ep_model extends uvm_component;
     else if (vif.speed inside {2'b01,2'b10}) begin out_ep[0].mps = 64; in_ep[0].mps = 64; end
     cur_valid = 0; cur_setup = 0; cur_pid = 0; cur_ep = 0; cur_addr_ok = 1; nospace_roll = 0;
     in_wait_ack = 0; in_resent = 0; rx_st = RX_IDLE; rx_pkt = null; set_pkt = null;
+    last_setup_sample_time = 0;
+    setup_sample_time_valid = 0;
+    setup_complete = 0;
+    setup_discard = 0;
     vif.payload_in_valid <= 0; vif.payload_in_last <= 0; vif.payload_in <= '0;
     ->state_chg;
   endfunction
@@ -376,25 +387,29 @@ class ep_model extends uvm_component;
     forever begin
       @(posedge vif.clk);
       if (!vif.rst_n) continue;
-      if (rx_st != RX_IDLE)  rx_stream_step();   // payload starts the cycle after rx_pkt_valid
-      if (vif.rx_pkt_valid)  on_pid(vif.rx_pid);
-//added for only debug purpose
-      if (vif.setup_valid) begin
-  `uvm_info("SETUP_DEBUG",
-    $sformatf(
-      "TIME=%0t DATA=%02h VALID=%0b LAST=%0b COUNT=%0d",
-      $time,
-      vif.setup_data,
-      vif.setup_valid,
-      vif.setup_last,
-      (set_pkt == null) ? 0 : set_pkt.data.size()
-    ),
-    UVM_NONE
-  )
-//till here
-  on_setup_byte();
-end
-     // if (vif.setup_valid)   on_setup_byte();
+
+      if (rx_st != RX_IDLE)
+        rx_stream_step();
+
+      if (vif.rx_pkt_valid)
+        on_pid(vif.rx_pid);
+
+      // setup_valid is a byte-valid handshake from the protocol layer.
+      // Guard against duplicate calls at the same simulation timestamp and
+      // ignore setup_* activity outside an active SETUP transaction.
+      if (vif.setup_valid && cur_valid && cur_setup &&
+          (cur_pid == PID_SETUP) && !setup_complete) begin
+        if (!setup_sample_time_valid || ($time != last_setup_sample_time)) begin
+          last_setup_sample_time = $time;
+          setup_sample_time_valid = 1;
+          `uvm_info("SETUP_DEBUG",
+            $sformatf("TIME=%0t DATA=%02h VALID=%0b LAST=%0b COUNT=%0d",
+                      $time, vif.setup_data, vif.setup_valid, vif.setup_last,
+                      (set_pkt == null) ? 0 : set_pkt.data.size()),
+            UVM_MEDIUM)
+          on_setup_byte();
+        end
+      end
     end
   endtask
 
@@ -411,6 +426,13 @@ end
       cur_pid = pid; cur_ep = vif.endpoint_address; cur_valid = 1;
       cur_setup   = (pid == PID_SETUP);
       cur_addr_ok = !check_addr || (vif.device_address == func_addr);
+      if (pid == PID_SETUP) begin
+        // A new SETUP token starts a fresh 8-byte DATA0 collection.
+        set_pkt = null;
+        setup_complete = 0;
+        setup_discard = 0;
+        setup_sample_time_valid = 0;
+      end
       nospace_roll = (nospace_pct != 0) && ($urandom_range(99, 0) < nospace_pct);
       if (!cur_addr_ok)
         `uvm_info("EP_MODEL", $sformatf("token for address %0d (function %0d) ignored",
@@ -497,64 +519,53 @@ end
 
   // ---- SETUP data: 8 bytes on setup_data/valid/last --------------------------
 
-    protected function void on_setup_byte();
-
-      if (set_pkt == null) begin
-        set_pkt = ep_pkt::type_id::create("setup_pkt");
-        set_pkt.ep = cur_ep;
-        set_pkt.is_setup = 1;
-        set_pkt.pid = PID_DATA0;
-        set_pkt.t = $time;
-      end
-
-      // Collect one valid SETUP payload byte
-      set_pkt.data.push_back(vif.setup_data);
-
-      // Complete packet only when setup_last is asserted
-      if (vif.setup_last) begin
-
-        if (set_pkt.data.size() != 8) begin
-          `uvm_error("EP_MODEL",
-            $sformatf("SETUP packet length %0d, expected 8 bytes",
-                      set_pkt.data.size()))
-        end
-        else begin
-          `uvm_info("EP_MODEL",
-            "Received complete 8-byte SETUP packet",
-            UVM_MEDIUM)
-
-          on_setup_done(set_pkt);
-        end
-
-        set_pkt = null;
-      end
-      else if (set_pkt.data.size() > 8) begin
-
-        `uvm_error("EP_MODEL",
-          $sformatf("SETUP packet exceeded 8 bytes: received %0d",
-                    set_pkt.data.size()))
-
-        set_pkt = null;
-      end
-
-    endfunction
-  
- /*
   protected function void on_setup_byte();
+    int unsigned count;
+
+    if (setup_discard || setup_complete)
+      return;
+
     if (set_pkt == null) begin
       set_pkt = ep_pkt::type_id::create("setup_pkt");
-      set_pkt.ep = cur_ep; set_pkt.is_setup = 1; set_pkt.pid = PID_DATA0; set_pkt.t = $time;
+      set_pkt.ep = cur_ep;
+      set_pkt.is_setup = 1;
+      set_pkt.pid = PID_DATA0;
+      set_pkt.t = $time;
     end
+
+    // One setup_valid event represents exactly one SETUP payload byte.
     set_pkt.data.push_back(vif.setup_data);
-    if (vif.setup_last || set_pkt.data.size() == 8) begin
-      if (set_pkt.data.size() != 8 || !vif.setup_last)
-        `uvm_error("EP_MODEL", $sformatf("SETUP packet length %0d, setup_last=%0b (must be 8 bytes)",
-                                         set_pkt.data.size(), vif.setup_last))
-      on_setup_done(set_pkt);
+    count = set_pkt.data.size();
+
+    if (count > 8) begin
+      `uvm_error("EP_MODEL",
+        $sformatf("SETUP payload overflow: received byte %0d (maximum 8)", count))
       set_pkt = null;
+      setup_discard = 1;
+      return;
+    end
+
+    if (vif.setup_last) begin
+      if (count != 8) begin
+        `uvm_error("EP_MODEL",
+          $sformatf("SETUP packet length %0d, expected exactly 8 bytes", count))
+        set_pkt = null;
+      end
+      else begin
+        `uvm_info("EP_MODEL", "Received complete 8-byte SETUP packet", UVM_MEDIUM)
+        on_setup_done(set_pkt);
+        set_pkt = null;
+      end
+      setup_complete = 1;
+    end
+    else if (count == 8) begin
+      // Do not complete on byte count alone: wait for setup_last. If another
+      // valid byte arrives first, the next call reports an overflow.
+      `uvm_info("EP_MODEL", "Collected 8 SETUP bytes; waiting for setup_last", UVM_HIGH)
     end
   endfunction
-*/
+  
+
   protected function void on_setup_done(ep_pkt p);
     ep_ctx o = out_ep[p.ep]; ep_ctx i = in_ep[p.ep];
     if (!cur_addr_ok) begin
@@ -686,4 +697,5 @@ end
 endclass
 
 `endif
+
 
