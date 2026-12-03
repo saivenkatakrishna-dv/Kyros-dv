@@ -81,7 +81,6 @@ class phy_driver extends uvm_driver #(phy_tx);
       seq_item_port.item_done();
 
     end
-    repeat(10) @(posedge vif.clk);
   endtask
 
 
@@ -117,7 +116,7 @@ class phy_driver extends uvm_driver #(phy_tx);
     vif.drv_cb.rx_active      <= t.rx_active;
     vif.drv_cb.rx_sop         <= t.rx_sop;
     
-   // flag<=t.rx_eop;
+    //flag<=t.rx_eop;
     vif.drv_cb.rx_eop         <= t.rx_eop;
 
     vif.drv_cb.rx_byte        <= t.rx_byte;
