@@ -59,6 +59,13 @@ module      protocol_layer_top      #(
     output  logic           tx_byte_sop                 ,
     output  logic           tx_byte_eop                 ,
 
+
+//----------------FROM THE PHY TOP TO THE TX_TOP-------------------------
+
+
+    input   logic           tx_byte_ready               ,
+
+
 //----------------FROM THE PHY TOP TO THE RX_TOP-------------------------
 
     input   logic           rx_active                   ,               
@@ -80,6 +87,8 @@ module      protocol_layer_top      #(
     output  logic   [7:0]   payload_out                 ,             
     output  logic           payload_out_last            ,        
     output  logic           payload_out_valid           , 
+    output  logic   [3:0]   pid_out                     ,
+    output  logic           pid_valid                   ,
 
 //--------------FROM THE RX_TOP TO THE DEVICE FRAME WORK----------------
 
@@ -95,6 +104,13 @@ module      protocol_layer_top      #(
 
                             )                           ;
 
+
+
+//---------------------LOCAL PARAMETER DECLARATION-----------------------                            
+
+
+localparam  logic   [3:0]       S_OUT       =   4'h1    ;
+localparam  logic   [3:0]       S_IN        =   4'h9    ;
 
 
 //---------------------INTERNAL WIRE DECLARATION------------------------
@@ -113,6 +129,11 @@ logic               error_valid                         ;
 logic               error_detected                      ;
 logic               rx_payload_valid                    ;
 logic               rx_pkt_valid                        ;  
+logic               send_setup_ack                      ;
+logic   [3:0]       prev_pid                            ;
+logic               reg_send_zlp                        ;
+logic               rx_send_zlp                         ;
+logic               send_setup_zlp_w                    ;
 
 
 //--------------------------------GLUE LOGIC-----------------------------
@@ -121,7 +142,38 @@ logic               rx_pkt_valid                        ;
 assign      bt_timeout          =   bt_timeout_status       &&  bt_timing_valid         ;
 assign      error_detected      =   ( error_flags > 10'd0 ) &&  error_valid             ;
 assign      payload_out_valid   =   rx_payload_valid        &&  rx_pkt_valid            ;
+assign      send_setup_ack      =   setup_valid             &&  setup_last              ;
+assign      reg_send_zlp        =   ( prev_pid == S_OUT )   &&  tx_pid_valid    && ( pid_in == S_IN ) && ( error_flags == 10'd0 )   ;
+assign      send_setup_zlp_w    =   send_zlp                ||  rx_send_zlp             ;
+assign      pid_out             =   pid_in                                              ;
+assign      pid_valid           =   bt_pid_valid                                        ;
 
+
+
+
+always_ff@(posedge clk or negedge rst_n)
+begin
+
+    if(!rst_n)
+        prev_pid    <=  4'd0        ;
+
+    else if(tx_pid_valid)
+        prev_pid    <=  pid_in      ;
+
+end
+
+
+
+always_ff@(posedge clk or negedge rst_n)
+begin
+
+    if(!rst_n)
+        rx_send_zlp     <=      1'd0            ;
+
+    else
+        rx_send_zlp     <=      reg_send_zlp    ;
+
+end
 
 
 
@@ -144,8 +196,9 @@ tx_top_protocol         tx_top_instance                                 (
         .space_available            (endpoint_space_available)          ,
         .data_available             (endpoint_data_available)           ,
         .endpoint_nyet              (endpoint_nyet)                     ,
-        .send_zlp                   (send_zlp)                          ,
-        .send_setup_ack             (setup_last)                        ,
+        .send_zlp                   (send_setup_zlp_w)                  ,
+        .send_setup_ack             (send_setup_ack)                    ,
+        .tx_ready                   (tx_byte_ready)                     ,
         .error_detected             (error_detected)                    ,
         .bt_timeout                 (bt_timeout)                        ,
         .in_ack_valid               (in_transaction_ack_valid)          ,
