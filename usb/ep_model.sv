@@ -566,21 +566,53 @@ class ep_model extends uvm_component;
   endfunction
   
 
-  protected function void on_setup_done(ep_pkt p);
-    ep_ctx o = out_ep[p.ep]; ep_ctx i = in_ep[p.ep];
-    if (!cur_addr_ok) begin
-      `uvm_warning("EP_MODEL", "DUT delivered SETUP data for a token addressed to another function")
-      return;
-    end
-    o.halted = 0; i.halted = 0;                    // SETUP clears a control-pipe stall (8.5.3)
-    o.toggle = 1; i.toggle = 1;                    // both sequence bits = 1 after SETUP (8.6.1)
-    o.q.delete(); o.used = 0;
-    if (flush_in_on_setup) i.q.delete();
-    n_setup++;
-    ap_setup.write(p);
-    ->state_chg;
-  endfunction
+    protected function void on_setup_done(ep_pkt p);
+      ep_ctx o = out_ep[p.ep];
+      ep_ctx i = in_ep[p.ep];
 
+      if (!cur_addr_ok) begin
+        `uvm_warning("EP_MODEL",
+          "DUT delivered SETUP data for a token addressed to another function")
+        return;
+      end
+
+      // A valid SETUP clears the control endpoint halt condition.
+      o.halted = 0;
+      i.halted = 0;
+
+      // After SETUP, both control endpoint data toggles start at DATA1.
+      o.toggle = 1;
+      i.toggle = 1;
+
+      // Clear previous endpoint data.
+      o.q.delete();
+      o.used = 0;
+
+      if (flush_in_on_setup)
+        i.q.delete();
+
+      n_setup++;
+
+      // Notify the environment/application about the received SETUP.
+      ap_setup.write(p);
+
+      // For a no-data control request (wLength = 0),
+      // the status stage is an IN DATA1 zero-length packet.
+      if ((p.ep == 0) &&
+          (p.data.size() == 8) &&
+          (p.data[6] == 8'h00) &&
+          (p.data[7] == 8'h00)) begin
+
+        queue_in_zlp(0);
+
+        `uvm_info("EP_MODEL",
+          "No-data SETUP request detected: queued EP0 IN status ZLP",
+          UVM_MEDIUM)
+      end
+
+      ->state_chg;
+    endfunction
+    
   // ---- host ACK of an IN data packet ----------------------------------------
   protected function void on_in_ack();
     ep_ctx c = in_ep[cur_ep];
