@@ -44,7 +44,7 @@ class ep_model extends uvm_component;
   bit          check_addr        = 1;     // ignore tokens whose rx_addr != func_addr (8.3.2)
   bit [6:0]    func_addr         = 7'd0;  // function address set by SET_ADDRESS
   bit [1:0]    trans_per_frame   = 2'b00; // driven on transaction_per_frame
-  bit          use_tx_tt_enc     = 0;     // 0: USB bmAttributes encoding (RX interface); 1: TX document encoding
+  bit          use_tx_tt_enc     = 1;     // Current TX_TOP encoding: CTRL=00, BULK=01, INT=10, ISO=11
   bit          use_query_probe   = 0;     // optional early token probe; default uses set_target() from host BFM
 
   // ---------------- statistics ---------------------------------------------
@@ -566,7 +566,89 @@ class ep_model extends uvm_component;
   endfunction
   
 
-    protected function void on_setup_done(ep_pkt p);
+    // Prepare the response for a standard GET_DESCRIPTOR(Device) request.
+  // This model currently supplies a default 18-byte USB device descriptor.
+  // The descriptor is split into EP0-sized packets when necessary; each
+  // packet is queued separately so the existing ACK/toggle logic is reused.
+  protected function void queue_device_descriptor(ep_pkt p);
+    bit [7:0] desc[$];
+    bit [7:0] chunk[$];
+    int unsigned requested_length;
+    int unsigned response_length;
+    int unsigned offset;
+    int unsigned chunk_length;
+    int unsigned j;
+
+    if (p == null || p.data.size() != 8) begin
+      `uvm_error("EP_MODEL", "GET_DESCRIPTOR received without an 8-byte SETUP request")
+      return;
+    end
+
+    // Only standard, device-recipient GET_DESCRIPTOR(Device, index 0)
+    // is implemented by this default endpoint model.
+    if (p.data[0] != 8'h80 || p.data[1] != 8'h06 ||
+        p.data[3] != 8'h01 || p.data[2] != 8'h00) begin
+      `uvm_warning("EP_MODEL",
+        $sformatf("Unsupported GET_DESCRIPTOR request: bmRequestType=%02h bRequest=%02h wValue=%02h%02h",
+                  p.data[0], p.data[1], p.data[3], p.data[2]))
+      return;
+    end
+
+    // Default USB 2.0 device descriptor. Replace VID/PID and string indices
+    // with values matching the device configuration used by your project.
+    desc.push_back(8'h12); // bLength
+    desc.push_back(8'h01); // bDescriptorType = DEVICE
+    desc.push_back(8'h00); // bcdUSB[7:0] = 2.00
+    desc.push_back(8'h02); // bcdUSB[15:8]
+    desc.push_back(8'h00); // bDeviceClass
+    desc.push_back(8'h00); // bDeviceSubClass
+    desc.push_back(8'h00); // bDeviceProtocol
+    desc.push_back(8'h40); // bMaxPacketSize0 = 64 (FS/HS)
+    desc.push_back(8'h34); // idVendor[7:0] - example VID 0x1234
+    desc.push_back(8'h12); // idVendor[15:8]
+    desc.push_back(8'h78); // idProduct[7:0] - example PID 0x5678
+    desc.push_back(8'h56); // idProduct[15:8]
+    desc.push_back(8'h00); // bcdDevice[7:0] = 1.00
+    desc.push_back(8'h01); // bcdDevice[15:8]
+    desc.push_back(8'h01); // iManufacturer
+    desc.push_back(8'h02); // iProduct
+    desc.push_back(8'h03); // iSerialNumber
+    desc.push_back(8'h01); // bNumConfigurations
+
+    requested_length = {p.data[7], p.data[6]};
+    response_length  = (requested_length < desc.size()) ? requested_length : desc.size();
+
+    if (response_length == 0) begin
+      `uvm_info("EP_MODEL", "GET_DESCRIPTOR requested zero bytes; no IN data queued", UVM_MEDIUM)
+      return;
+    end
+
+    if (!in_ep[p.ep].init || in_ep[p.ep].mps == 0) begin
+      `uvm_error("EP_MODEL", $sformatf("EP%0d IN endpoint is not initialized", p.ep))
+      return;
+    end
+
+    // Queue packet-sized chunks. For the current 18-byte descriptor and
+    // Full-Speed EP0 MPS=64, this creates one DATA1 packet.
+    offset = 0;
+    while (offset < response_length) begin
+      chunk.delete();
+      chunk_length = response_length - offset;
+      if (chunk_length > in_ep[p.ep].mps)
+        chunk_length = in_ep[p.ep].mps;
+      for (j = 0; j < chunk_length; j++)
+        chunk.push_back(desc[offset + j]);
+      queue_in_data(p.ep, chunk);
+      offset += chunk_length;
+    end
+
+    `uvm_info("EP_MODEL",
+      $sformatf("GET_DESCRIPTOR(Device): queued %0d of %0d requested bytes on EP%0d (MPS=%0d)",
+                response_length, requested_length, p.ep, in_ep[p.ep].mps),
+      UVM_MEDIUM)
+  endfunction
+
+  protected function void on_setup_done(ep_pkt p);
       ep_ctx o = out_ep[p.ep];
       ep_ctx i = in_ep[p.ep];
 
@@ -603,11 +685,17 @@ class ep_model extends uvm_component;
           (p.data[6] == 8'h00) &&
           (p.data[7] == 8'h00)) begin
 
+        // No-data control request: status stage is IN DATA1 ZLP.
         queue_in_zlp(0);
 
         `uvm_info("EP_MODEL",
           "No-data SETUP request detected: queued EP0 IN status ZLP",
           UVM_MEDIUM)
+      end
+      else if ((p.ep == 0) && (p.data.size() == 8) &&
+               (p.data[0] == 8'h80) && (p.data[1] == 8'h06)) begin
+        // Data-stage control IN request: prepare the requested descriptor.
+        queue_device_descriptor(p);
       end
 
       ->state_chg;
@@ -729,5 +817,6 @@ class ep_model extends uvm_component;
 endclass
 
 `endif
+
 
 
