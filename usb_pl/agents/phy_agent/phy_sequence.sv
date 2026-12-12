@@ -51,7 +51,8 @@ endclass
     This revision keeps the existing byte-level PHY interface assumptions:
     - rx_byte carries one byte per valid cycle.
     - rx_sop is asserted with the PID byte.
-    - rx_eop is asserted with the final byte of a packet.
+    - rx_eop is asserted with the final byte of a packet; rx_active then stays
+      high for rx_active_tail_cycles (default 1) more clock(s) with no valid byte.
     - SYNC and bit-level NRZI/stuffing are outside this byte-level BFM.
     - The PHY driver must drive the item fields for the intended cycle and return
       to idle between packets.
@@ -118,9 +119,33 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
   // This is a PHY-BFM timing setting, not a USB bus-time calculation.
   int unsigned inter_packet_idle = 2;
 
+  // Number of extra clocks rx_active stays high after the rx_eop cycle (new RTL: 1).
+  int unsigned rx_active_tail_cycles = 1;
+
   function new(string name = "usb_packet_sequence");
     super.new(name);
   endfunction
+
+  // rx_active tail (protocol_layer_top spec): rx_active stays high for
+  // rx_active_tail_cycles clock(s) AFTER the cycle that carries rx_eop.
+  // During the tail rx_byte_valid / rx_sop / rx_eop are 0.
+  protected task send_rx_tail();
+    phy_tx req;
+    repeat (rx_active_tail_cycles) begin
+      req = phy_tx::type_id::create("tail_req");
+      start_item(req);
+      req.rx_active      = 1'b1;
+      req.rx_sop         = 1'b0;
+      req.rx_eop         = 1'b0;
+      req.rx_byte        = 8'h00;
+      req.rx_byte_valid  = 1'b0;
+      req.rx_stuff_error = 1'b0;
+      req.rx_sync_error  = 1'b0;
+      req.rx_align_error = 1'b0;
+      req.rx_line_error  = 1'b0;
+      finish_item(req);
+    end
+  endtask
 
   // Drive one byte on the PHY-side RX interface.
   protected task send_byte(
@@ -145,6 +170,7 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
     req.rx_line_error  = 1'b0;
 
     finish_item(req);
+    if (eop) send_rx_tail();
   endtask
 
   // Drive idle between packets.

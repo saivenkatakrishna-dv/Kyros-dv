@@ -300,7 +300,7 @@ class intr_endpoint_stall_sequence extends usb_intr_base_sequence;
 endclass
 
 // ---- #34 wrong address / wrong endpoint ---------------------------------------------------
-// The endpoint model drops ep_q_ok for a foreign address and for an unconfigured endpoint.
+// The DUT filters foreign addresses (device_address is driven by ep_model); unconfigured endpoints are disabled via endpoint_enable.
 class intr_wrong_address_endpoint_sequence extends usb_intr_base_sequence;
   `uvm_object_utils(intr_wrong_address_endpoint_sequence)
   function new(string name = "intr_wrong_address_endpoint_sequence"); super.new(name); endfunction

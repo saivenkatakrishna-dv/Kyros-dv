@@ -784,7 +784,7 @@ class ctrl_in_wlength_less_than_data_sequence extends usb_control_base_sequence;
 endclass
 
 // ---- tokens for another device address ---------------------------------------
-// The endpoint model drops ep_q_ok for a token whose ADDR is not the function address.
+// The DUT filters tokens whose ADDR != device_address (driven by ep_model; ep_q_ok no longer exists).
 class ctrl_wrong_address_sequence extends usb_control_base_sequence;
   `uvm_object_utils(ctrl_wrong_address_sequence)
   function new(string name = "ctrl_wrong_address_sequence");

@@ -20,6 +20,9 @@ class phy_tx extends uvm_sequence_item;
     rand bit       rx_align_error;
     rand bit       rx_line_error;
 
+    // DUT -> PHY side flag observed by phy_monitor (not driven by the BFM)
+    bit            force_bitstuff_err;
+
 
     //==========================================================
     // FACTORY REGISTRATION
@@ -37,6 +40,7 @@ class phy_tx extends uvm_sequence_item;
         `uvm_field_int(rx_sync_error,  UVM_ALL_ON)
         `uvm_field_int(rx_align_error, UVM_ALL_ON)
         `uvm_field_int(rx_line_error,  UVM_ALL_ON)
+        `uvm_field_int(force_bitstuff_err, UVM_ALL_ON)
 
     `uvm_object_utils_end
 

@@ -11,9 +11,14 @@
 //  Ports of the RTL top it uses
 //    drives  : transaction_type, endpoint_stalled, payload_in/_valid/_last,
 //              endpoint_space_available, endpoint_data_available,
-//              transaction_per_frame, endpoint_nyet, send_zlp, ep_q_ok
-//    samples : payload_request, payload_ready, endpoint_address, device_address,
-//              payload_out/_valid/_last, setup_data/_valid/_last, speed
+//              transaction_per_frame, endpoint_nyet, send_zlp,
+//              endpoint_underrun, device_address, device_addr_valid,
+//              endpoint_toggle_clr[15:0], endpoint_enable[15:0]
+//    samples : payload_request, payload_ready, endpoint_address,
+//              in_transaction_ack_valid, payload_out/_valid/_last,
+//              setup_data/_valid/_last, speed
+//    (removed from the RTL top: ep_q_ok, pid_out, pid_valid.
+//     device_address is now an INPUT of the DUT.)
 //    probes  : rx_pkt_valid, rx_pid  (DUT internal, tied in tb_top)
 //
 //  The top has no ep_accept port: the accept / drop decision of "block 10" is
@@ -47,6 +52,8 @@ class ep_model extends uvm_component;
   bit          check_addr        = 1;     // ignore tokens whose rx_addr != func_addr (8.3.2)
   bit [6:0]    func_addr         = 7'd0;  // function address set by SET_ADDRESS
   bit [1:0]    trans_per_frame   = 2'b00; // driven on transaction_per_frame
+  bit          dev_addr_valid    = 1;     // driven on device_addr_valid (address 0 = default state is valid)
+  int          force_underrun    = -1;    // -1 -> 0, 1 forces endpoint_underrun high
   bit          use_tx_tt_enc     = 1;     // Current TX_TOP encoding: CTRL=00, BULK=01, INT=10, ISO=11
   bit          use_query_probe   = 0;     // optional early token probe; default uses set_target() from host BFM
 
@@ -66,6 +73,7 @@ class ep_model extends uvm_component;
   protected bit [3:0]    tgt_ep;
   protected bit [3:0]    tgt_pid = PID_OUT;
   protected bit [6:0]    tgt_addr;
+  protected bit [15:0]   tclr_req;      // pending endpoint_toggle_clr pulse mask
   protected bit          tgt_addr_valid;
   protected int unsigned in_tok_cnt, out_tok_cnt;
   protected bit [7:0]    preload_q[$];
@@ -175,8 +183,9 @@ class ep_model extends uvm_component;
     ->state_chg;
   endfunction
 
-  // Same as set_target() plus the address carried in the host token. A token for a
-  // foreign address drops ep_q_ok (the PL itself does not compare the address).
+  // Same as set_target() plus the address carried in the host token. The model drives
+  // device_address / device_addr_valid into the DUT, which filters foreign tokens itself;
+  // the address is also kept here so the model-side bookkeeping ignores them.
   // Every IN / OUT token for nak_ep is counted for the nak_*_tokens knobs.
   function void set_target_full(int unsigned ep, usb_pid_e pid, bit [6:0] addr);
     set_target(ep, pid);
@@ -208,6 +217,12 @@ class ep_model extends uvm_component;
     return (nak_out_tokens != 0) && (tgt_ep == nak_ep) && (out_tok_cnt <= nak_out_tokens);
   endfunction
 
+  // Pulse endpoint_toggle_clr[ep] for one clock (also usable directly from a test).
+  function void pulse_toggle_clr(int unsigned ep);
+    if (ep > 15) `uvm_fatal("EP_MODEL", "pulse_toggle_clr endpoint out of range")
+    tclr_req[ep] = 1'b1;
+  endfunction
+
   function void set_func_addr(bit [6:0] a);
     func_addr = a; ->state_chg;
   endfunction
@@ -217,7 +232,10 @@ class ep_model extends uvm_component;
     if (ep > 15) `uvm_fatal("EP_MODEL", "set_halt endpoint out of range")
     c = is_in ? in_ep[ep] : out_ep[ep];
     c.halted = halt;
-    if (!halt) c.toggle = 0;                  // ClearFeature(ENDPOINT_HALT) resets toggle (9.4.5)
+    if (!halt) begin
+      c.toggle = 0;                           // ClearFeature(ENDPOINT_HALT) resets toggle (9.4.5)
+      tclr_req[ep] = 1'b1;                    // one-clock pulse on endpoint_toggle_clr[ep]
+    end
     if (c.typ == EP_CTRL) begin
       out_ep[ep].halted = halt; in_ep[ep].halted = halt;
       if (!halt) begin out_ep[ep].toggle = 0; in_ep[ep].toggle = 0; end
@@ -419,7 +437,8 @@ class ep_model extends uvm_component;
     setup_sample_time_valid = 0;
     setup_complete = 0;
     setup_discard = 0;
-    vif.payload_in_valid <= 0; vif.payload_in_last <= 0; vif.payload_in <= '0;
+    vif.payload_in_valid <= 0; vif.payload_in_last <= '0; vif.payload_in <= '0;
+    vif.endpoint_toggle_clr <= '0; tclr_req = '0;
     ->state_chg;
   endfunction
 
@@ -431,9 +450,10 @@ class ep_model extends uvm_component;
   endtask
 
   // ==========================================================================
-  //  Combinational answers: ep_q_ok, transaction_type, status
+  //  Combinational answers: transaction_type, status, enables
   // ==========================================================================
   task comb_driver();
+    drive_comb();
     forever begin
       @(vif.q_ep or vif.q_pid or vif.rx_pkt_valid or vif.rx_pid or vif.endpoint_address
         or vif.speed or state_chg);
@@ -451,14 +471,12 @@ class ep_model extends uvm_component;
     co = out_ep[ep]; ci = in_ep[ep];
     cs = dir_in ? ci : co;
 
-    if (check_addr && tgt_addr_valid && !use_query_probe && tgt_addr != func_addr)
-      vif.ep_q_ok <= 1'b0;                          // token for another function
-    else if (eff_pid == PID_SETUP)
-      vif.ep_q_ok <= co.init && (co.typ == EP_CTRL);
-    else if (eff_pid == PID_PING)
-      vif.ep_q_ok <= is_hs() && co.init && (co.typ inside {EP_CTRL, EP_BULK});
-    else
-      vif.ep_q_ok <= dir_in ? ci.init : co.init;
+    // ep_q_ok is gone from the RTL top; the DUT filters on device_address / device_addr_valid.
+    vif.device_address       <= func_addr;
+    vif.device_addr_valid <= dev_addr_valid;
+    for (int i = 0; i < 16; i++)
+      vif.endpoint_enable[i] <= out_ep[i].init || in_ep[i].init;
+    vif.endpoint_underrun    <= (force_underrun > 0);
     vif.transaction_type <= tt_code(cs.typ);
     vif.transaction_per_frame <= trans_per_frame;
     vif.endpoint_stalled <= (eff_pid == PID_SETUP) ? 1'b0 : (cs.init && cs.halted);
@@ -483,6 +501,7 @@ class ep_model extends uvm_component;
     end
     if (force_nyet >= 0) nyet = force_nyet[0];
     vif.endpoint_nyet <= nyet;
+
   endfunction
 
   // ==========================================================================
@@ -491,6 +510,8 @@ class ep_model extends uvm_component;
   task rx_path();
     forever begin
       @(posedge vif.clk);
+      vif.endpoint_toggle_clr <= tclr_req;   // 1-clock pulse, then cleared
+      tclr_req = '0;
       if (!vif.rst_n) continue;
 
       if (rx_st != RX_IDLE)
@@ -538,7 +559,7 @@ class ep_model extends uvm_component;
     if (is_token(pid)) begin
       cur_pid = pid; cur_ep = vif.endpoint_address; cur_valid = 1;
       cur_setup   = (pid == PID_SETUP);
-      cur_addr_ok = !check_addr || (vif.device_address == func_addr);
+      cur_addr_ok = !check_addr || !tgt_addr_valid || (tgt_addr == func_addr);
       if (pid == PID_SETUP) begin
         // A new SETUP token starts a fresh 8-byte DATA0 collection.
         set_pkt = null;
@@ -549,7 +570,7 @@ class ep_model extends uvm_component;
       nospace_roll = (nospace_pct != 0) && ($urandom_range(99, 0) < nospace_pct);
       if (!cur_addr_ok)
         `uvm_info("EP_MODEL", $sformatf("token for address %0d (function %0d) ignored",
-                                        vif.device_address, func_addr), UVM_HIGH)
+                                        tgt_addr, func_addr), UVM_HIGH)
       if (pid == PID_SETUP && cur_addr_ok &&
           (cur_ep != 0 || !out_ep[cur_ep].init || out_ep[cur_ep].typ != EP_CTRL))
         `uvm_error("EP_MODEL", $sformatf("SETUP must target control endpoint zero, got ep%0d", cur_ep))

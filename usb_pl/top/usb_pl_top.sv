@@ -94,6 +94,14 @@ module usb_pl_top;
 
         .send_zlp               (ep_if_i.send_zlp),
 
+        .endpoint_underrun      (ep_if_i.endpoint_underrun),
+
+        .device_address         (ep_if_i.device_address),
+        .device_addr_valid      (ep_if_i.device_addr_valid),
+
+        .endpoint_toggle_clr    (ep_if_i.endpoint_toggle_clr),
+        .endpoint_enable        (ep_if_i.endpoint_enable),
+
         //======================================================
         // DUT -> ENDPOINT MODEL
         //======================================================
@@ -102,7 +110,8 @@ module usb_pl_top;
         .payload_ready          (ep_if_i.payload_ready),
 
         .endpoint_address       (ep_if_i.endpoint_address),
-        .device_address         (ep_if_i.device_address),
+        .in_transaction_ack_valid
+                                (ep_if_i.in_transaction_ack_valid),
 
         .payload_out            (ep_if_i.payload_out),
         .payload_out_last       (ep_if_i.payload_out_last),
@@ -111,8 +120,6 @@ module usb_pl_top;
         .setup_data             (ep_if_i.setup_data),
         .setup_valid            (ep_if_i.setup_valid),
         .setup_last             (ep_if_i.setup_last),
-
-        .ep_q_ok                (ep_if_i.ep_q_ok),
 
         //======================================================
         // PHY -> DUT (RECEIVE)
@@ -139,10 +146,7 @@ module usb_pl_top;
         .tx_byte_sop            (phy_if_i.tx_byte_sop),
         .tx_byte_eop            (phy_if_i.tx_byte_eop),
         .tx_byte_ready          (phy_if_i.tx_byte_ready),
-
-        // Decoded PID outputs from RX_TOP
-        .pid_out                (ep_if_i.pid_out),
-        .pid_valid              (ep_if_i.pid_valid)
+        .force_bitstuff_err     (phy_if_i.force_bitstuff_err)
 
     );
 
@@ -157,8 +161,7 @@ module usb_pl_top;
     // Decoded packet PID
     assign ep_if_i.rx_pid = dut.pid_in;
 
-    // Public decoded PID outputs from the current top-level RTL
-    // (pid_out/pid_valid are also available to endpoint-side monitors).
+    // pid_out / pid_valid / ep_q_ok were removed from protocol_layer_top; rx_pid and rx_pkt_valid stay hierarchical probes.
 
 
 

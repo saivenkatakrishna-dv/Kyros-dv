@@ -84,6 +84,7 @@ class usb_pl_seq_base extends usb_packet_sequence;
   int unsigned ta_max_cyc;
   int unsigned ta_cycles;
   bit          ta_seen, ta_early, ta_active;
+  bit          ta_in_pkt;   // between rx_sop and rx_eop of the host packet (rx_active tail excluded)
 
   function new(string name = "usb_pl_seq_base");
     super.new(name);
@@ -253,19 +254,19 @@ class usb_pl_seq_base extends usb_packet_sequence;
   // Start with:  fork : ta_blk  turnaround_watcher();  join_none
   // Stop with :  disable ta_blk;
   protected task turnaround_watcher();
-    ta_seen = 0; ta_early = 0; ta_active = 0; ta_cycles = 0;
+    ta_seen = 0; ta_early = 0; ta_active = 0; ta_cycles = 0; ta_in_pkt = 0;
     forever begin
       @(posedge p_sequencer.vif.clk);
       if (`USB_VIF_RX_SOP) begin
-        ta_active = 0; ta_seen = 0;
+        ta_active = 0; ta_seen = 0; ta_in_pkt = 1;
       end
       if (`USB_VIF_TX_VALID && `USB_VIF_TX_SOP) begin
         if (ta_active) begin ta_seen = 1; ta_active = 0; end
-        else if (`USB_VIF_RX_ACTIVE && !`USB_VIF_RX_EOP) ta_early = 1;   // DUT answered before the host packet ended
+        else if (ta_in_pkt && !`USB_VIF_RX_EOP) ta_early = 1;   // DUT answered before the host packet ended (the rx_active tail after rx_eop is not 'early')
       end
       else if (ta_active) ta_cycles++;
       if (`USB_VIF_RX_EOP && `USB_VIF_RX_ACTIVE) begin
-        ta_active = 1; ta_cycles = 0; ta_seen = 0;
+        ta_active = 1; ta_cycles = 0; ta_seen = 0; ta_in_pkt = 0;
       end
     end
   endtask

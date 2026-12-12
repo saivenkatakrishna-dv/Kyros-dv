@@ -48,7 +48,7 @@ class ep_monitor extends uvm_monitor;
           vif.mon_cb.payload_request ||
           vif.mon_cb.payload_out_valid ||
           vif.mon_cb.setup_valid ||
-          vif.mon_cb.pid_valid) begin
+          vif.mon_cb.in_transaction_ack_valid) begin
 
         tx = ep_tx::type_id::create("tx");
 
@@ -63,15 +63,17 @@ class ep_monitor extends uvm_monitor;
         tx.transaction_per_frame     = vif.mon_cb.transaction_per_frame;
         tx.endpoint_nyet             = vif.mon_cb.endpoint_nyet;
         tx.send_zlp                  = vif.mon_cb.send_zlp;
-        tx.ep_q_ok                   = vif.mon_cb.ep_q_ok;
+        tx.endpoint_underrun         = vif.mon_cb.endpoint_underrun;
+        tx.device_address            = vif.mon_cb.device_address;
+        tx.device_addr_valid         = vif.mon_cb.device_addr_valid;
+        tx.endpoint_toggle_clr       = vif.mon_cb.endpoint_toggle_clr;
+        tx.endpoint_enable           = vif.mon_cb.endpoint_enable;
 
         // DUT -> Model signals
         tx.payload_request           = vif.mon_cb.payload_request;
         tx.payload_ready             = vif.mon_cb.payload_ready;
         tx.endpoint_address          = vif.mon_cb.endpoint_address;
-        tx.device_address            = vif.mon_cb.device_address;
-        tx.pid_out                   = vif.mon_cb.pid_out;
-        tx.pid_valid                 = vif.mon_cb.pid_valid;
+        tx.in_transaction_ack_valid  = vif.mon_cb.in_transaction_ack_valid;
         tx.payload_out               = vif.mon_cb.payload_out;
         tx.payload_out_last          = vif.mon_cb.payload_out_last;
         tx.payload_out_valid         = vif.mon_cb.payload_out_valid;
