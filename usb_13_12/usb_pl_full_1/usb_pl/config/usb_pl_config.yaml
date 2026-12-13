@@ -1,0 +1,14 @@
+# Informational record of the generator settings
+project:
+  name: usb_pl
+
+agents:
+  - name: phy
+    type: ACTIVE
+  - name: ep
+    type: PASSIVE
+
+environment:
+  scoreboard: 1
+  coverage: 0
+  virtual_sequence: 0
