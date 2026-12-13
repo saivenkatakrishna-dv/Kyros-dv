@@ -1,0 +1,118 @@
+# usb_pl regression list -- read by scripts/run_regression.py
+# One row = one test with one configuration. Edit it with Excel or a text editor.
+# cfg        label of the configuration (a test can have several rows)
+# plan_sl    Sl num of the row in Control_Interrupt_Plan (blank = not a plan row)
+# enable     1 = part of --all, 0 = only with --include-disabled or an explicit selector
+# speeds     any of: ls fs hs  (space separated); one job per speed
+# seeds      number of seeds (seed values are --seed-base, +1, ...)
+# plusargs   extra plusargs for this row
+# defparams  extra -defparam values, e.g. usb_pl_top.CLK_MHZ=100.0
+# tags       free labels used by --tags (smoke full control interrupt timing negative ...)
+# timeout_s  seconds before the run is killed (0 = --timeout, default 1800)
+# expect     pass, or fail:<REGEX> = the run passes only if a UVM_ERROR with that message id appears
+cfg,plan_sl,group,test,enable,speeds,seeds,plusargs,defparams,tags,timeout_s,expect,description
+default,1,Control,ctrl_in_basic_test,1,ls fs hs,1,,,full control functional smoke,0,pass,Basic Control IN – GET_DESCRIPTOR
+default,2,Control,ctrl_out_basic_test,1,ls fs hs,1,,,full control functional smoke,0,pass,Basic Control OUT – vendor request
+default,3,Control,ctrl_no_data_test,1,ls fs hs,1,,,full control functional smoke,0,pass,No-data Control transfer – SET_ADDRESS
+default,4,Control,ctrl_in_multi_pkt_test,1,ls fs hs,1,,,full control retry smoke,0,pass,Control IN multi-packet / DATA toggle
+default,5,Control,ctrl_out_multi_pkt_test,1,ls fs hs,1,,,full control retry,0,pass,Control OUT multi-packet / DATA toggle
+default,6,Control,ctrl_in_short_pkt_test,1,ls fs hs,1,,,full control corner,0,pass,Control IN short packet termination
+default,7,Control,ctrl_in_zlp_test,1,ls fs hs,1,,,full control corner,0,pass,Control IN zero-length data packet
+default,8,Control,ctrl_in_exact_mps_test,1,ls fs hs,1,,,full control corner,0,pass,Control IN exact-MPS packet
+default,9,Control,ctrl_in_multi_mps_test,1,ls fs hs,1,,,full control functional,0,pass,Control IN multiple full-MPS packets
+default,10,Control,ctrl_out_zero_length_test,1,ls fs hs,1,,,full control corner,0,pass,Control OUT zero-length request
+default,11,Control,ctrl_duplicate_out_test,1,ls fs hs,1,,,full control retry,0,pass,Control OUT duplicate packet
+default,12,Control,ctrl_in_no_ack_test,1,ls fs hs,1,,,full control retry,0,pass,Control IN no-ACK retry
+default,13,Control,ctrl_in_nak_retry_test,1,ls fs hs,1,,,full control retry,0,pass,Control IN NAK retry
+default,14,Control,ctrl_out_nak_retry_test,1,ls fs hs,1,,,full control retry,0,pass,Control OUT NAK retry
+default,15,Control,ctrl_setup_crc_error_test,1,ls fs hs,1,,,full control negative smoke,0,pass,SETUP packet CRC error
+default,16,Control,ctrl_data_crc_error_test,1,ls fs hs,1,,,full control negative,0,pass,OUT DATA CRC error
+default,17,Control,ctrl_invalid_setup_length_test,1,ls fs hs,1,,,full control negative,0,pass,Malformed SETUP length
+default,18,Control,ctrl_stall_data_stage_test,1,ls fs hs,1,,,full control negative smoke,0,pass,Control IN data-stage STALL
+default,19,Control,ctrl_stall_status_stage_test,1,ls fs hs,1,,,full control negative,0,pass,Control status-stage STALL
+default,20,Control,ctrl_new_setup_test,1,ls fs hs,1,,,full control corner,0,pass,New SETUP aborts current transfer
+default,21,Control,ctrl_back_to_back_test,1,ls fs hs,1,,,full control functional,0,pass,Back-to-back control transfers
+default,22,Control,ctrl_in_status_out_ack_timing_test,1,ls fs hs,1,,,full control timing,0,pass,Status OUT ACK only after complete DATA packet
+default,37,Control,ctrl_out_exact_mps_test,1,ls fs hs,1,,,full control corner,0,pass,Control OUT exact-MPS packet
+default,38,Control,ctrl_in_wlength_less_than_data_test,1,ls fs hs,1,,,full control corner,0,pass,Control IN ended by wLength with more data available
+default,39,Control,ctrl_wrong_address_test,1,ls fs hs,1,,,full control negative,0,pass,Control tokens for another device address
+default,40,Control,ctrl_token_crc5_error_test,1,ls fs hs,1,,,full control negative,0,pass,Token CRC5 error
+default,41,Control,ctrl_pid_check_error_test,1,ls fs hs,1,,,full control negative,0,pass,PID check-field error
+default,42,Control,ctrl_setup_wrong_data_pid_test,1,ls fs hs,1,,,full control negative,0,pass,SETUP data packet with wrong PID
+default,43,Control,ctrl_phy_error_flag_test,1,ls fs hs,1,,,full control negative,0,pass,PHY error flags during control packets
+default,44,Control,ctrl_truncated_packet_abort_test,1,ls fs hs,1,,,full control negative,0,pass,Truncated packet (rx_active drops without rx_eop)
+default,45,Control,ctrl_response_turnaround_test,1,ls fs hs,1,,,full control timing,0,pass,Response turnaround window
+default,46,Control,ctrl_host_timeout_test,1,ls fs hs,1,,,full control timing,0,pass,Host response timeout
+default,47,Control,ctrl_sof_interleave_test,1,fs hs,1,,,full control corner,0,pass,SOF between control transactions
+default,48,Control,ctrl_intr_interleave_test,1,ls fs hs,1,,,full control corner,0,pass,Control transfer interleaved with interrupt polls
+default,49,Control,ctrl_reset_mid_transfer_test,1,ls fs hs,1,,,full control corner,0,pass,Reset in the middle of a control transfer
+default,50,Control,ctrl_out_hs_ping_nyet_test,1,hs,1,,,full control corner hs_only,0,pass,HS control OUT with PING and NYET
+default,51,Control,ctrl_in_crc16_check_test,1,ls fs hs,1,,,full control functional,0,pass,Control IN data CRC16 generation
+default,52,Control,ctrl_out_wrong_toggle_test,1,ls fs hs,1,,,full control negative,0,pass,Control OUT with wrong first DATA PID
+default,53,Control,ctrl_out_oversize_test,1,ls fs hs,1,,,full control negative,0,pass,Control OUT oversized data packet
+default,65,Control,ctrl_host_timeout_edge_test,1,ls fs hs,1,,,full control timing timing_edge,0,pass,Host timeout edge – control IN ACK and OUT DATA
+default,67,Control,ctrl_min_gap_test,1,ls fs hs,1,,,full control timing timing_edge,0,pass,Host gap at the spec minimum – control read and write
+default,68,Control,ctrl_max_gap_test,1,ls fs hs,1,,,full control timing timing_edge,0,pass,Host gap at the spec maximum – control read and write
+default,70,Control,ctrl_slow_endpoint_test,1,ls fs hs,2,,,full control timing timing_edge,0,pass,Slow endpoint – control IN data arrives late
+default,72,Control,ctrl_phy_backpressure_test,1,ls fs hs,3,,,full control timing timing_edge,0,pass,PHY back-pressure on control TX
+default,74,Control,ctrl_hs_nyet_ping_timing_test,1,hs,1,,,full control timing timing_edge hs_only,0,pass,HS PING / NYET inside the HS response window
+default,23,Interrupt,intr_in_basic_test,1,ls fs hs,1,,,full interrupt functional smoke,0,pass,Interrupt IN basic data transfer
+default,24,Interrupt,intr_in_nak_test,1,ls fs hs,1,,,full interrupt retry smoke,0,pass,Interrupt IN no data available / NAK
+default,25,Interrupt,intr_in_toggle_test,1,ls fs hs,1,,,full interrupt retry,0,pass,Interrupt IN DATA toggle across polls
+default,26,Interrupt,intr_in_no_ack_retry_test,1,ls fs hs,1,,,full interrupt retry,0,pass,Interrupt IN duplicate / missing ACK retry
+default,27,Interrupt,intr_in_short_packet_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt IN short packet
+default,28,Interrupt,intr_out_basic_test,1,ls fs hs,1,,,full interrupt functional smoke,0,pass,Interrupt OUT basic transfer
+default,29,Interrupt,intr_out_nak_retry_test,1,ls fs hs,1,,,full interrupt retry,0,pass,Interrupt OUT NAK / retry
+default,30,Interrupt,intr_out_duplicate_test,1,ls fs hs,1,,,full interrupt retry,0,pass,Interrupt OUT duplicate packet
+default,31,Interrupt,intr_out_crc_error_test,1,ls fs hs,1,,,full interrupt negative,0,pass,Interrupt OUT bad CRC
+default,32,Interrupt,intr_out_oversize_test,1,ls fs hs,1,,,full interrupt negative,0,pass,Interrupt OUT oversized payload
+default,33,Interrupt,intr_endpoint_stall_test,1,ls fs hs,1,,,full interrupt negative,0,pass,Interrupt endpoint STALL
+default,34,Interrupt,intr_wrong_address_endpoint_test,1,ls fs hs,1,,,full interrupt negative,0,pass,Interrupt endpoint address/endpoint filtering
+default,35,Interrupt,intr_poll_interval_test,1,ls fs hs,1,,,full interrupt timing,0,pass,Interrupt polling interval compliance
+default,36,Interrupt,intr_hs_high_bandwidth_test,1,hs,1,,,full interrupt corner hs_only,0,pass,High-Speed interrupt high-bandwidth transaction (optional)
+default,54,Interrupt,intr_in_max_packet_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt IN max-size packet
+default,55,Interrupt,intr_in_zlp_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt IN zero-length packet
+default,56,Interrupt,intr_out_zero_length_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt OUT zero-length packet
+default,57,Interrupt,intr_out_max_packet_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt OUT max-size packet
+default,58,Interrupt,intr_token_crc5_error_test,1,ls fs hs,1,,,full interrupt negative,0,pass,Interrupt token CRC5 error
+default,59,Interrupt,intr_halt_clear_toggle_reset_test,1,ls fs hs,1,,,full interrupt retry,0,pass,Halt cleared resets the interrupt toggle
+default,60,Interrupt,intr_multi_endpoint_test,1,ls fs hs,1,,,full interrupt functional,0,pass,Several interrupt endpoints at once
+default,61,Interrupt,intr_in_crc16_check_test,1,ls fs hs,1,,,full interrupt functional,0,pass,Interrupt IN CRC16 generation
+default,62,Interrupt,intr_out_truncated_packet_test,1,ls fs hs,1,,,full interrupt negative,0,pass,Interrupt OUT packet truncated by abort
+default,63,Interrupt,intr_reset_mid_transfer_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Reset while an interrupt transfer is pending
+default,64,Interrupt,intr_back_to_back_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Back-to-back interrupt transactions
+default,66,Interrupt,intr_host_timeout_edge_test,1,ls fs hs,1,,,full interrupt timing timing_edge,0,pass,Host timeout edge – interrupt IN ACK and OUT DATA
+default,69,Interrupt,intr_max_gap_test,1,ls fs hs,1,,,full interrupt timing timing_edge,0,pass,Host gap at the spec maximum – interrupt IN/OUT
+default,71,Interrupt,intr_slow_endpoint_test,1,ls fs hs,2,,,full interrupt timing timing_edge,0,pass,Slow endpoint – interrupt IN data arrives late
+default,73,Interrupt,intr_phy_backpressure_test,1,ls fs hs,3,,,full interrupt timing timing_edge,0,pass,PHY back-pressure on interrupt TX
+default,,Control,ctrl_in_toggle_test,1,ls fs hs,1,,,full control retry merged,0,pass,Merged into ctrl_in_multi_pkt_test (Sl 4); kept as a stand-alone run
+default,,Control,ctrl_out_toggle_test,1,ls fs hs,1,,,full control retry merged,0,pass,Merged into ctrl_out_multi_pkt_test (Sl 5); kept as a stand-alone run
+default,,Control,ctrl_out_multi_mps_test,1,ls fs hs,1,,,full control corner merged,0,pass,Merged into ctrl_out_multi_pkt_test (Sl 5); kept as a stand-alone run
+default,,Control,ctrl_in_zlp_after_full_test,1,ls fs hs,1,,,full control corner,0,pass,ZLP after a full-size packet (variant of ctrl_in_zlp_test)
+default,,Base,usb_pl_test,1,ls fs hs,1,,,smoke base,0,pass,Base smoke test (not in the plan)
+default,,Base,usb_setup_test,1,ls fs hs,1,,,full base,0,pass,Base SETUP test (not in the plan; scope of the plan excludes standalone PING / SOF)
+default,,Base,usb_out_test,1,ls fs hs,1,,,full base,0,pass,Base OUT test (not in the plan; scope of the plan excludes standalone PING / SOF)
+default,,Base,usb_in_test,1,ls fs hs,1,,,full base,0,pass,Base IN test (not in the plan; scope of the plan excludes standalone PING / SOF)
+default,,Base,usb_host_ack_test,1,ls fs hs,1,,,full base,0,pass,Base host-ACK test (not in the plan; scope of the plan excludes standalone PING / SOF)
+default,,Base,usb_transaction_test,1,ls fs hs,1,,,full base,0,pass,Base transaction test (not in the plan; scope of the plan excludes standalone PING / SOF)
+default,,Base,usb_ping_test,1,hs,1,,,full base,0,pass,Base PING test (high speed only) (not in the plan; scope of the plan excludes standalone PING / SOF)
+default,,Base,usb_sof_test,1,fs hs,1,,,full base,0,pass,Base SOF test (not in the plan; scope of the plan excludes standalone PING / SOF)
+gap_min,1,Control,ctrl_in_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,1,Control,ctrl_in_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+gap_min,2,Control,ctrl_out_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,2,Control,ctrl_out_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+gap_min,4,Control,ctrl_in_multi_pkt_test,1,ls fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,4,Control,ctrl_in_multi_pkt_test,1,ls fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+gap_min,23,Interrupt,intr_in_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,23,Interrupt,intr_in_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+gap_min,28,Interrupt,intr_out_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,28,Interrupt,intr_out_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+stall12,9,Control,ctrl_in_multi_mps_test,1,ls fs hs,1,+TX_STALL_MAX=12,,full backpressure,0,pass,PHY stalls up to 12 extra clocks after each TX byte
+stall12,25,Interrupt,intr_in_toggle_test,1,ls fs hs,1,+TX_STALL_MAX=12,,full backpressure,0,pass,PHY stalls up to 12 extra clocks after each TX byte
+stall12,5,Control,ctrl_out_multi_pkt_test,1,ls fs hs,1,+TX_STALL_MAX=12,,full backpressure,0,pass,PHY stalls up to 12 extra clocks after each TX byte
+short_gap_expect_fail,1,Control,ctrl_in_basic_test,1,fs,1,+HOST_GAP=2,,sanity negative checker,0,fail:SB_STIM_GAP,"Checker sanity: a 2-clock host gap is below the spec minimum, the run passes only if the scoreboard reports SB_STIM_GAP"
+nopacing,1,Control,ctrl_in_basic_test,0,ls fs hs,1,+PHY_BYTE_PACING=0,,optional compat,0,pass,Old one-byte-per-clock stimulus (compare with an earlier run). Disabled by default
+clk100,1,Control,ctrl_in_basic_test,0,fs hs,1,,usb_pl_top.CLK_MHZ=100.0,optional clock,0,pass,"100 MHz clock: DUT parameters, sequences and scoreboard follow. Disabled by default"
+delivery,2,Control,ctrl_out_basic_test,0,ls fs hs,1,+CHECK_OUT_DELIVERY=1,,optional rtl_issue,0,pass,OUT data delivery check (payload_out_valid). Disabled: known RTL issue
+delivery,28,Interrupt,intr_out_basic_test,0,ls fs hs,1,+CHECK_OUT_DELIVERY=1,,optional rtl_issue,0,pass,OUT data delivery check (payload_out_valid). Disabled: known RTL issue
+fast_frame,35,Interrupt,intr_poll_interval_test,0,ls fs hs,1,+FRAME_CLKS=2000,,optional fast,0,pass,Compressed frame length for a quick run. Disabled by default (default uses the real frame length)
