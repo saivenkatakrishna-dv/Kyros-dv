@@ -1,0 +1,27 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+-INCDIR
+../rtl
+-INCDIR
+../interfaces
+-INCDIR
+../agents/phy_agent
+-INCDIR
+../agents/ep_agent
+-INCDIR
+../env
+-INCDIR
+../sequences
+-INCDIR
+../tests
+-INCDIR
+../top
+-I_INCDIR
+/tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src
+-DEFINE
+USE_PARAMETERIZED_WRAPPER
+-I_INCDIR
+/tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv

@@ -1,0 +1,16 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-access
++rwc
+-sv
+-uvm
+-f
+../filelist/usb_pl.f
+-timescale
+1ns/1ps
++UVM_TESTNAME=ctrl_slow_endpoint_test
++SPEED=fs
++UVM_VERBOSITY=UVM_DEBUG
++CHECK_OUT_DELIVERY=1

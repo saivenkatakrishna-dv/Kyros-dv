@@ -1,0 +1,1350 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Mar 17, 2023 at 11:38:33 IST
+xrun
+	-access +rwc
+	-sv
+	-uvm
+	-f ../filelist/usb_pl.f
+		+incdir+../rtl
+		+incdir+../interfaces
+		+incdir+../agents/phy_agent
+		+incdir+../agents/ep_agent
+		+incdir+../env
+		+incdir+../sequences
+		+incdir+../tests
+		+incdir+../top
+		../rtl/buffer_fifo.sv
+		../rtl/crc_16_gen.sv
+		../rtl/data_toggle_synchronizer.sv
+		../rtl/ctrl_data_toggle_synchronizer.sv
+		../rtl/iso_data_toggle_synchronizer.sv
+		../rtl/data_pid_generator.sv
+		../rtl/iso_trans2_data_pid_generator.sv
+		../rtl/iso_trans3_data_pid_generator.sv
+		../rtl/data_pid_generator_top.sv
+		../rtl/transmiting_controller.sv
+		../rtl/rx_fsm.sv
+		../rtl/rx_top.sv
+		../rtl/bt_timer.sv
+		../rtl/bt_fsm_controller.sv
+		../rtl/bt_top.sv
+		../rtl/tx_top_protocol.sv
+		../rtl/protocol_layer_top.sv
+		../interfaces/phy_if.sv
+		../interfaces/ep_if.sv
+		../agents/phy_agent/phy_agent_pkg.sv
+		../agents/ep_agent/ep_agent_pkg.sv
+		../env/usb_pl_env_pkg.sv
+		../tests/usb_pl_test_pkg.sv
+		../top/usb_pl_top.sv
+	-timescale 1ns/1ps
+	+UVM_TESTNAME=ctrl_slow_endpoint_test
+	+SPEED=fs
+	+UVM_VERBOSITY=UVM_DEBUG
+	+CHECK_OUT_DELIVERY=1
+
+   User defined plus("+") options:
+	+SPEED=fs
+	+UVM_VERBOSITY=UVM_DEBUG
+	+CHECK_OUT_DELIVERY=1
+
+Recompiling... reason: file '../rtl/transmiting_controller.sv' is newer than expected.
+	expected: Fri Mar 17 11:36:05 2023
+	actual:   Fri Mar 17 11:38:28 2023
+Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d
+xmvlog: *W,NOTIND: unable to access -INCDIR ../sequences (No such file or directory).
+file: ../rtl/transmiting_controller.sv
+	module worklib.transmiting_controller:sv
+		errors: 0, warnings: 0
+file: ../env/usb_pl_env_pkg.sv
+      in_done_q.pop_front();
+                        |
+xmvlog: *W,FUNTSK (../env/usb_pl_sb_core.sv,1105|24): function called as a task without void'().
+    n_spd_txn[spd_idx(p.speed)]++; n_type_txn[p.snap.tt]++;
+            |
+xmvlog: *W,LVLFNC (../env/usb_pl_sb_core.sv,709|12): Unexpected result possible when index function has side effects.
+file: ../top/usb_pl_top.sv
+xmvlog: *W,SPDUSD: Include directory ../rtl given but not used.
+xmvlog: *W,SPDUSD: Include directory ../interfaces given but not used.
+xmvlog: *W,SPDUSD: Include directory ../top given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 4
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		uvm_pkg
+		cdns_uvmapi
+		cdns_assert2uvm_pkg
+		cdns_uvm_pkg
+		phy_agent_pkg
+		ep_agent_pkg
+		usb_pl_env_pkg
+		usb_pl_test_pkg
+		usb_pl_top
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.transmiting_controller:sv <0x2ac780f2>
+			streams:  27, words: 67654
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                       Instances  Unique
+		Modules:                     124      18
+		Interfaces:                    2       2
+		Verilog packages:              8       8
+		Registers:                 25216   14969
+		Scalar wires:                521       -
+		Expanded wires:               16       1
+		Vectored wires:              377       -
+		Named events:                  4      13
+		Always blocks:               213      62
+		Initial blocks:              879     355
+		Clocking blocks:               3       3
+		Clocking items:               61      61
+		Parallel blocks:              31      32
+		Cont. assignments:           309     188
+		Pseudo assignments:          366     231
+		Assertions:                    2       2
+		SV Class declarations:       404     516
+		SV Class specializations:    828     828
+		Simulation timescale:        1ps
+	Writing initial simulation snapshot: worklib.usb_pl_top:sv
+Loading snapshot worklib.usb_pl_top:sv .................... Done
+SVSEED default: 1
+xmsim: *W,RNDXCELON: A newer version of the SystemVerilog constraint solver is being used which has better support for array-solving, new solve-order mechanism, and seed stability enhancements..
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (20.09-s009)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test ctrl_slow_endpoint_test...
+UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+------------------------------------------------------------------
+Name                       Type                        Size  Value
+------------------------------------------------------------------
+uvm_test_top               ctrl_slow_endpoint_test     -     @3517
+  env                      usb_pl_env                  -     @3599
+    ep                     ep_agent                    -     @3814
+      ep_m                 ep_model                    -     @4034
+        ap_in              uvm_analysis_port           -     @4234
+        ap_out             uvm_analysis_port           -     @4136
+        ap_setup           uvm_analysis_port           -     @4185
+      mon                  ep_monitor                  -     @4005
+        ap                 uvm_analysis_port           -     @4054
+    phy                    phy_agent                   -     @3723
+      ap                   uvm_analysis_port           -     @3772
+      drv                  phy_driver                  -     @5371
+        rsp_port           uvm_analysis_port           -     @5520
+        seq_item_port      uvm_seq_item_pull_port      -     @5471
+      mon                  phy_monitor                 -     @4378
+        ap                 uvm_analysis_port           -     @4427
+        rsp_ap             uvm_analysis_port           -     @4476
+      sqr                  phy_sqr                     -     @4507
+        response_fifo      uvm_tlm_analysis_fifo #(T)  -     @5146
+          analysis_export  uvm_analysis_imp            -     @5392
+          get_ap           uvm_analysis_port           -     @5342
+          get_peek_export  uvm_get_peek_imp            -     @5244
+          put_ap           uvm_analysis_port           -     @5293
+          put_export       uvm_put_imp                 -     @5195
+        rsp_export         uvm_analysis_export         -     @4566
+        seq_item_export    uvm_seq_item_pull_imp       -     @5114
+        arbitration_queue  array                       0     -    
+        lock_queue         array                       0     -    
+        num_last_reqs      integral                    32    'd1  
+        num_last_rsps      integral                    32    'd1  
+    scoreboard             usb_pl_scoreboard           -     @3864
+      ep_imp               uvm_analysis_imp_sb_ep      -     @3962
+      phy_imp              uvm_analysis_imp_sb_phy     -     @3913
+  out_col                  usb_out_collector           -     @3629
+    analysis_imp           uvm_analysis_imp            -     @3679
+------------------------------------------------------------------
+
+UVM_INFO ../tests/usb_pl_seq_tests.sv(153) @ 0: uvm_test_top [SLOW_EP] endpoint model: first byte 20 clk after payload_request, 20 clk between bytes (byte time 40 clk)
+UVM_INFO ../env/usb_pl_scoreboard.sv(135) @ 0: uvm_test_top.env.scoreboard [usb_pl_scoreboard] device-side checker  enabled at 60.0 MHz: turnaround windows [clk] LS 80..260  FS 10..32  HS 1..24, OUT delivery check                       ON
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'run'
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(27) @ 0: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor started
+UVM_INFO ../agents/phy_agent/phy_driver.sv(64) @ 0: uvm_test_top.env.phy.drv [phy_driver] PHY driver started
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'pre_reset'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_reset' (id=2401) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'reset'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.reset' (id=2460) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'post_reset'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_reset' (id=2519) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'pre_configure'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_configure' (id=2578) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'configure'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.configure' (id=2637) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'post_configure'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_configure' (id=2696) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'pre_main'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_main' (id=2755) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'main'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.main' (id=2814) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'post_main'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_main' (id=2873) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'pre_shutdown'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_shutdown' (id=2932) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'shutdown'
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.shutdown' (id=2991) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/seq/uvm_sequencer_base.svh(1385) @ 0: uvm_test_top.env.phy.sqr [PHASESEQ] No default phase sequence for phase 'post_shutdown'
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 74997: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0x2d VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 91663: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 108329: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 124995: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 141661: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 158327: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 174993: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 191659: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 208325: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 224991: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 241657: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 258323: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 274989: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 291655: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 308321: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 324987: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 341653: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 358319: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 374985: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 391651: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 408317: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 424983: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 441649: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 458315: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 474981: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 491647: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 508313: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 524979: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 541645: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 558311: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 574977: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 591643: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 608309: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 624975: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 641641: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 658307: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 674973: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 691639: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 708305: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 724971: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 741637: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x01 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 758303: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 774969: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 791635: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 808301: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 824967: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 841633: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 858299: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 874965: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 891631: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 908297: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 924963: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 941629: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 958295: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 974961: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 991627: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1008293: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1024959: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1041625: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1058291: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1074957: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1091623: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1108289: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1124955: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1141621: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1158287: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1174953: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1191619: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1208285: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1224951: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1241617: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1258283: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1274949: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1291615: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1308281: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1324947: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1341613: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1358279: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1374945: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1391611: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1408277: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=1 BYTE=0xe8 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1424943: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1441609: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1458275: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1474941: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1491607: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1508273: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1524939: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1541605: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1558271: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1574937: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1591603: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1608269: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1624935: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1641601: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1658267: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1674933: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1691599: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1708265: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1724931: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1741597: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0xc3 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1758263: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1774929: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1791595: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1808261: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1824927: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1841593: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1858259: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1874925: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1891591: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1908257: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1924923: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1941589: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1958255: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1974921: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 1991587: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2008253: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2024919: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2041585: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2058251: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2074917: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2091583: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2108249: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2124915: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2141581: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2158247: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2174913: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2191579: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2208245: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2224911: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2241577: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2258243: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2274909: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2291575: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2308241: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2324907: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2341573: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2358239: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2374905: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2391571: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2408237: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x80 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2424903: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2441569: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2458235: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2474901: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2491567: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2508233: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2524899: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2541565: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2558231: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2574897: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2591563: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2608229: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2624895: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2641561: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2658227: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2674893: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2691559: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2708225: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2724891: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2741557: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2758223: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2774889: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2791555: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2808221: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2824887: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2841553: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2858219: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2874885: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2891551: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2908217: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2924883: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2941549: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2958215: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2974881: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 2991547: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3008213: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3024879: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3041545: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3058211: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3074877: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x06 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3091543: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3108209: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3124875: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3141541: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3158207: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3174873: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3191539: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3208205: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3224871: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3241537: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3258203: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3274869: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3291535: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3308201: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3324867: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3341533: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3358199: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3374865: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3391531: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3408197: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3424863: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3441529: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3458195: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3474861: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3491527: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3508193: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3524859: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3541525: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3558191: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3574857: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3591523: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3608189: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3624855: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3641521: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3658187: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3674853: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3691519: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3708185: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3724851: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3741517: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3758183: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3774849: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3791515: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3808181: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3824847: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3841513: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3858179: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3874845: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3891511: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3908177: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3924843: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3941509: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3958175: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3974841: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 3991507: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4008173: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4024839: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4041505: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4058171: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4074837: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4091503: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4108169: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4124835: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4141501: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4158167: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4174833: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4191499: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4208165: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4224831: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4241497: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4258163: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4274829: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4291495: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4308161: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4324827: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4341493: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4358159: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4374825: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4391491: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4408157: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x02 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4424823: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4441489: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4458155: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4474821: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4491487: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4508153: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4524819: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4541485: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4558151: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4574817: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4591483: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4608149: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4624815: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4641481: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4658147: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4674813: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4691479: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4708145: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4724811: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4741477: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4758143: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4774809: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4791475: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4808141: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4824807: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4841473: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4858139: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4874805: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4891471: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4908137: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4924803: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4941469: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4958135: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4974801: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 4991467: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5008133: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5024799: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5041465: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5058131: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5074797: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5091463: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5108129: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5124795: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5141461: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5158127: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5174793: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5191459: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5208125: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5224791: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5241457: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5258123: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5274789: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5291455: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5308121: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5324787: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5341453: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5358119: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5374785: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5391451: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5408117: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5424783: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5441449: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5458115: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5474781: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5491447: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5508113: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5524779: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5541445: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5558111: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5574777: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5591443: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5608109: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5624775: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5641441: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5658107: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5674773: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5691439: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5708105: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5724771: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5741437: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5758103: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5774769: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5791435: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5808101: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5824767: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5841433: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5858099: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5874765: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5891431: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5908097: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5924763: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5941429: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5958095: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5974761: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 5991427: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6008093: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6024759: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6041425: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6058091: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6074757: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6091423: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6108089: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6124755: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6141421: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6158087: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6174753: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6191419: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6208085: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6224751: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6241417: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6258083: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6274749: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6291415: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6308081: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6324747: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6341413: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6358079: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6374745: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6391411: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6408077: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x80 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6424743: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6441409: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6458075: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6474741: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6491407: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6508073: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6524739: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6541405: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6558071: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6574737: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6591403: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6608069: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6624735: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6641401: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6658067: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6674733: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6691399: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6708065: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6724731: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6741397: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6758063: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6774729: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6791395: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6808061: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6824727: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6841393: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6858059: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6874725: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6891391: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6908057: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6924723: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6941389: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6958055: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6974721: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 6991387: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7008053: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7024719: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7041385: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7058051: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7074717: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7091383: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7108049: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7124715: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7141381: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7158047: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7174713: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7191379: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7208045: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7224711: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7241377: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7258043: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7274709: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7291375: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7308041: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7324707: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7341373: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7358039: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7374705: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7391371: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7408037: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7424703: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7441369: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7458035: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7474701: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7491367: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7508033: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7524699: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7541365: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7558031: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7574697: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7591363: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7608029: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7624695: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7641361: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7658027: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7674693: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7691359: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7708025: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7724691: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7741357: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0xc9 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7758023: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7774689: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7791355: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7808021: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7824687: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7841353: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7858019: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7874685: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7891351: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7908017: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7924683: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7941349: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7958015: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7974681: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 7991347: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8008013: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8024679: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8041345: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8058011: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8074677: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8091343: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8108009: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8124675: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8141341: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8158007: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8174673: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8191339: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8208005: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8224671: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8241337: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8258003: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8274669: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8291335: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8308001: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8324667: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8341333: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8357999: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8374665: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8391331: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8407997: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=1 BYTE=0x94 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8424663: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8441329: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8457995: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8474661: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(543) @ 8491327: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=8491000 DATA=80 VALID=1 LAST=0 COUNT=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8491327: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(543) @ 8507993: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=8508000 DATA=06 VALID=1 LAST=0 COUNT=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8507993: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(543) @ 8524659: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=8525000 DATA=00 VALID=1 LAST=0 COUNT=2
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8524659: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(543) @ 8541325: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=8541000 DATA=02 VALID=1 LAST=0 COUNT=3
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8541325: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(543) @ 8557991: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=8558000 DATA=00 VALID=1 LAST=0 COUNT=4
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8557991: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(543) @ 8574657: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=8575000 DATA=00 VALID=1 LAST=0 COUNT=5
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8574657: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(543) @ 8591323: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=8591000 DATA=80 VALID=1 LAST=0 COUNT=6
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8591323: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/ep_agent/ep_model.sv(543) @ 8607989: uvm_test_top.env.ep.ep_m [SETUP_DEBUG] TIME=8608000 DATA=00 VALID=1 LAST=1 COUNT=7
+UVM_INFO ../agents/ep_agent/ep_model.sv(729) @ 8607989: uvm_test_top.env.ep.ep_m [EP_MODEL] Received complete 8-byte SETUP packet
+UVM_INFO ../agents/ep_agent/ep_model.sv(866) @ 8607989: uvm_test_top.env.ep.ep_m [EP_MODEL] GET_DESCRIPTOR type=02: queued 128/128 bytes on EP0 (MPS=64)
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(69) @ 8607989: uvm_test_top.env.phy.mon [PHY_MON] DUT response (1 bytes): d2
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8607989: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8624655: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8641321: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8657987: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8674653: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8691319: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8707985: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8724651: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(534) @ 8724651: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (1 bytes): d2
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8741317: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8757983: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8774649: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8791315: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8807981: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8824647: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8841313: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8857979: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8874645: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8891311: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8907977: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8924643: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8941309: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8957975: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8974641: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 8991307: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9007973: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9024639: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0x69 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9041305: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9057971: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9074637: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9091303: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9107969: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9124635: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9141301: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9157967: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9174633: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9191299: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9207965: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9224631: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9241297: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9257963: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9274629: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9291295: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9307961: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9324627: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9341293: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9357959: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9374625: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9391291: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9407957: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9424623: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9441289: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9457955: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9474621: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9491287: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9507953: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9524619: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9541285: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9557951: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9574617: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9591283: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9607949: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9624615: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9641281: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9657947: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9674613: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9691279: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x01 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9707945: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9724611: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9741277: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9757943: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9774609: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9791275: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9807941: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9824607: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9841273: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9857939: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9874605: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9891271: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9907937: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9924603: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9941269: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9957935: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9974601: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 9991267: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10007933: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10024599: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10041265: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10057931: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10074597: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10091263: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10107929: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10124595: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10141261: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10157927: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10174593: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10191259: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10207925: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10224591: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10241257: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10257923: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10274589: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10291255: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10307921: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10324587: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10341253: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10357919: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=1 BYTE=0xe8 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10374585: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10391251: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10407917: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10424583: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10441249: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10457915: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10474581: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10491247: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10507913: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10524579: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10541245: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10557911: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10574577: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10591243: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10607909: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10624575: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10641241: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10657907: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 10674573: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_ERROR @ 11941189: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 717] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 12607829: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 757] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 13274469: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 797] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 13941109: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 837] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 15274389: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 917] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 15941029: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 957] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 16607669: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 997] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 17274309: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1037] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 17940949: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1077] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 18607589: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1117] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 19940869: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1197] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 20607509: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1237] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 21274149: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1277] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 23274069: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1397] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 23940709: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1437] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 24607349: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1477] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 25273989: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1517] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 25940629: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1557] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 26607269: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1597] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_ERROR @ 27273909: uvm_test_top.env.scoreboard [SB_TX_STABLE] [clk 1637] tx_byte/sop/eop/valid changed while tx_byte_ready was low
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(69) @ 54922803: uvm_test_top.env.phy.mon [PHY_MON] DUT response (67 bytes): 4b 09 02 80 00 01 01 00 80 32 09 04 00 00 01 ff 00 00 00 07 05 81 03 08 00 0a 10 24 00 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac 10 24 01 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad 10 24 02 a2 a3 a4 a5 38 c1
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(534) @ 54939469: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (67 bytes): 4b 09 02 80 00 01 01 00 80 32 09 04 00 00 01 ff 00 00 00 07 05 81 03 08 00 0a 10 24 00 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac 10 24 01 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad 10 24 02 a2 a3 a4 a5 38 c1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 54939469: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 54956135: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 54972801: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 54989467: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55006133: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55022799: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55039465: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55056131: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55072797: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55089463: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55106129: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55122795: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55139461: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55156127: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55172793: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55189459: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55206125: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55222791: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=1 BYTE=0xd2 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55239457: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55256123: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55272789: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55289455: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55306121: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55322787: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55339453: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55356119: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55372785: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55389451: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55406117: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55422783: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55439449: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55456115: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55472781: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55489447: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55506113: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55522779: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55539445: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55556111: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0x69 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55572777: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55589443: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55606109: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55622775: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55639441: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55656107: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55672773: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55689439: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55706105: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55722771: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55739437: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55756103: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55772769: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55789435: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55806101: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55822767: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55839433: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55856099: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55872765: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55889431: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55906097: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55922763: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55939429: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55956095: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55972761: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 55989427: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56006093: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56022759: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56039425: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56056091: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56072757: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56089423: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56106089: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56122755: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56139421: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56156087: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56172753: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56189419: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56206085: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56222751: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x01 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56239417: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56256083: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56272749: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56289415: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56306081: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56322747: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56339413: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56356079: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56372745: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56389411: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56406077: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56422743: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56439409: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56456075: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56472741: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56489407: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56506073: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56522739: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56539405: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56556071: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56572737: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56589403: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56606069: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56622735: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56639401: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56656067: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56672733: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56689399: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56706065: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56722731: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56739397: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56756063: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56772729: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56789395: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56806061: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56822727: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56839393: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56856059: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56872725: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56889391: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=1 BYTE=0xe8 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56906057: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56922723: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56939389: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56956055: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56972721: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 56989387: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57006053: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57022719: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57039385: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57056051: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57072717: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57089383: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57106049: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57122715: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57139381: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57156047: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57172713: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57189379: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 57206045: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(69) @ 101454275: uvm_test_top.env.phy.mon [PHY_MON] DUT response (67 bytes): c3 a6 a7 a8 a9 aa ab ac ad ae 10 24 03 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad ae af 10 24 04 a4 a5 a6 a7 a8 a9 aa ab ac ad ae af b0 10 24 05 a5 a6 a7 a8 a9 aa ab ac ad ae af b0 b1 07 24 fe 11 22 33 44 23 7c
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(534) @ 101470941: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (67 bytes): c3 a6 a7 a8 a9 aa ab ac ad ae 10 24 03 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad ae af 10 24 04 a4 a5 a6 a7 a8 a9 aa ab ac ad ae af b0 10 24 05 a5 a6 a7 a8 a9 aa ab ac ad ae af b0 b1 07 24 fe 11 22 33 44 23 7c
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101470941: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101487607: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101504273: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101520939: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101537605: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101554271: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101570937: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101587603: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101604269: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101620935: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101637601: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101654267: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101670933: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101687599: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101704265: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101720931: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101737597: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101754263: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=1 BYTE=0xd2 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101770929: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101787595: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101804261: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101820927: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101837593: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101854259: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101870925: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101887591: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101904257: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101920923: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101937589: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101954255: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101970921: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 101987587: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102004253: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102020919: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102037585: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102054251: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102070917: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/usb_control_sequence_lib.sv(186) @ 102070917: uvm_test_top.env.phy.sqr@@seq [CTRL_IN] IN data stage complete: payload=128 packets=2 requested=128
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102087583: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0xe1 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102104249: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102120915: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102137581: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102154247: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102170913: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102187579: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102204245: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102220911: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102237577: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102254243: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102270909: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102287575: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102304241: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102320907: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102337573: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102354239: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102370905: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102387571: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102404237: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102420903: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102437569: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102454235: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102470901: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102487567: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102504233: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102520899: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102537565: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102554231: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102570897: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102587563: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102604229: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102620895: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102637561: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102654227: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102670893: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102687559: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102704225: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102720891: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102737557: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102754223: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x01 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102770889: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102787555: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102804221: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102820887: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102837553: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102854219: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102870885: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102887551: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102904217: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102920883: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102937549: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102954215: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102970881: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 102987547: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103004213: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103020879: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103037545: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103054211: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103070877: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103087543: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103104209: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103120875: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103137541: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103154207: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103170873: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103187539: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103204205: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103220871: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103237537: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103254203: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103270869: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103287535: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103304201: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103320867: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103337533: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103354199: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103370865: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103387531: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103404197: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103420863: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=1 BYTE=0xe8 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103437529: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103454195: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103470861: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103487527: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103504193: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103520859: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103537525: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103554191: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103570857: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103587523: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103604189: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103620855: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103637521: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103654187: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103670853: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103687519: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103704185: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103720851: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103737517: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103754183: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=1 EOP=0 BYTE=0x4b VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103770849: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103787515: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103804181: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103820847: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103837513: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103854179: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103870845: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103887511: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103904177: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103920843: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103937509: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103954175: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103970841: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 103987507: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104004173: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104020839: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104037505: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104054171: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104070837: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104087503: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104104169: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104120835: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104137501: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104154167: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104170833: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104187499: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104204165: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104220831: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104237497: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104254163: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104270829: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104287495: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104304161: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104320827: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104337493: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104354159: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104370825: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104387491: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104404157: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104420823: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104437489: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104454155: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104470821: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104487487: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104504153: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104520819: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104537485: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104554151: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104570817: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104587483: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104604149: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104620815: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104637481: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104654147: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104670813: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104687479: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104704145: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104720811: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104737477: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104754143: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104770809: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104787475: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104804141: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104820807: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104837473: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104854139: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104870805: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104887471: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104904137: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104920803: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104937469: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104954135: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104970801: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 104987467: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105004133: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105020799: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105037465: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105054131: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105070797: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105087463: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=1 BYTE=0x00 VALID=1
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105104129: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=1 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105120795: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105137461: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105154127: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105170793: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105187459: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105204125: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105220791: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105237457: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105254123: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105270789: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(69) @ 105287455: uvm_test_top.env.phy.mon [PHY_MON] DUT response (1 bytes): d2
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105287455: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105304121: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105320787: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105337453: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105354119: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105370785: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105387451: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(139) @ 105404117: uvm_test_top.env.phy.drv [phy_driver] PHY Drive: active=0 SOP=0 EOP=0 BYTE=0x00 VALID=0
+UVM_INFO ../agents/phy_agent/usb_packet_sequence_lib.sv(534) @ 105404117: uvm_test_top.env.phy.sqr@@seq [USB_RSP] DUT response (1 bytes): d2
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1245) @ 105504117: reporter [TEST_DONE] All end-of-test objections have been dropped. Calling stop tasks
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 105504117: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1211) @ 105504117: reporter [PH/TRC/EXE/ALLDROP] Phase 'common.run' (id=2010) PHASE EXIT ALL_DROPPED
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 105504117: reporter [PH_READY_TO_END] Phase 'common.run' (id=2010) PHASE READY TO END
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_phase.svh(1227) @ 105504117: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_shutdown' (id=3050) PHASE READY TO END
+UVM_INFO ../agents/ep_agent/ep_model.sv(1139) @ 105504117: uvm_test_top.env.ep.ep_m [EP_MODEL] USB2 EP model [CTRL/BULK/INT/ISO] | OUT ok=0 dup=0 drop=0 | SETUP=1 | IN acked=2 resend=0 | unexpected=0
+UVM_INFO ../agents/phy_agent/phy_driver.sv(154) @ 105504117: uvm_test_top.env.phy.drv [phy_driver] PHY driver execution completed
+UVM_INFO ../agents/phy_agent/phy_monitor.sv(80) @ 105504117: uvm_test_top.env.phy.mon [phy_monitor] PHY monitor execution completed
+UVM_INFO ../env/usb_pl_scoreboard.sv(226) @ 105504117: uvm_test_top.env.scoreboard [usb_pl_scoreboard] rule statistics
+  rule id                  checks   failures
+  ------------------------------------------
+  SB_ACKV                       2          0
+  SB_DATA_CRC16                 2          0
+  SB_DATA_DIR                   2          0
+  SB_DATA_LEN                   2          0
+  SB_DATA_PAYLOAD               2          0
+  SB_DATA_PID                   4          0
+  SB_DATA_ZLP                   2          0
+  SB_EP_ADDR                    2          0
+  SB_EP_REQ                     2          0
+  SB_EP_REQ_EARLY               2          0
+  SB_EP_REQ_STALL               2          0
+  SB_FBE_SPURIOUS            1045          0
+  SB_HS_ONLY                    4          0
+  SB_OUT_FRAME               6327          0
+  SB_RESP_EARLY                 4          0
+  SB_RESP_KIND                  4          0
+  SB_RESP_LATE                  4          0
+  SB_RST_TX                     4          0
+  SB_SETUP_DELIV                1          0
+  SB_SETUP_FRAME             6329          0
+  SB_STIM_BYTE                  8          0
+  SB_STIM_EOP                5519          0
+  SB_STIM_GAP                   7          0
+  SB_STIM_IDLE               5519          0
+  SB_STIM_SOP                   8          0
+  SB_STIM_TAIL                  8          0
+  SB_TX_COLLISION            6327          0
+  SB_TX_HS_FRAME                2          0
+  SB_TX_SHAPE                   4          0
+  SB_TX_SOP                   132          0
+  SB_TX_STABLE               5148        122  (102 more suppressed)
+  SB_X_EP                    6325          0
+  SB_X_TX                    6325          0
+  ------------------------------------------
+  total                     49078        122
+  host packets: ACK=2 DATA0=1 DATA1=1 IN=2 OUT=1 SETUP=1 
+  DUT packets : ACK=2 DATA0=1 DATA1=1 
+  addressed transactions by speed  LS=0 FS=4 HS=0
+  addressed transactions by type   CTRL=4 BULK=0 INT=0 ISO=0
+
+UVM_INFO ../env/usb_pl_scoreboard.sv(230) @ 105504117: uvm_test_top.env.scoreboard [usb_pl_scoreboard] SCOREBOARD FAILED: 20 errors, 0 warnings
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO : 1070
+UVM_WARNING :    0
+UVM_ERROR :   20
+UVM_FATAL :    0
+** Report counts by id
+[CTRL_IN]     1
+[EP_MODEL]     3
+[PH/TRC/EXE/ALLDROP]     1
+[PHASESEQ]    13
+[PHY_MON]     4
+[PH_READY_TO_END]    13
+[RNTST]     1
+[SB_TX_STABLE]    20
+[SETUP_DEBUG]     8
+[SLOW_EP]     1
+[TEST_DONE]     2
+[USB_RSP]     4
+[UVMTOP]     1
+[phy_driver]  1013
+[phy_monitor]     2
+[usb_pl_scoreboard]     3
+Simulation complete via $finish(1) at time 105504117 PS + 44
+/tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+TOOL:	xrun(64)	20.09-s009: Exiting on Mar 17, 2023 at 11:38:36 IST  (total: 00:00:03)
