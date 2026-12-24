@@ -65,7 +65,7 @@ class usb_intr_base_sequence extends usb_pl_seq_base;
                                 input byte unsigned d[], input string tag);
     phy_rsp rsp; usb_rsp_kind_e kind;
     host_out(ep, pid, d, 1'b1, rsp, kind);
-    if (kind != RSP_ACK)
+    if (kind != RSP_ACK && !(allow_nyet && kind == RSP_NYET && spd() == 2'b10))
       `uvm_error(tag, $sformatf("expected ACK, got %s", kind.name()))
     else
       exp_out.push_back(d);
@@ -76,7 +76,7 @@ class usb_intr_base_sequence extends usb_pl_seq_base;
                                         input byte unsigned d[], input string tag);
     phy_rsp rsp; usb_rsp_kind_e kind;
     host_out(ep, pid, d, 1'b1, rsp, kind);
-    if (kind != RSP_ACK)
+    if (kind != RSP_ACK && !(allow_nyet && kind == RSP_NYET && spd() == 2'b10))
       `uvm_error(tag, $sformatf("expected ACK for the discarded packet, got %s", kind.name()))
   endtask
 
@@ -413,23 +413,19 @@ class intr_in_max_packet_sequence extends usb_intr_base_sequence;
   endtask
 endclass
 
-// ---- IN zero-length packet ------------------------------------------------------------------------
-// How a ZLP is requested on an interrupt endpoint is an open point (send_zlp is documented
-// for control IN). The endpoint model drives send_zlp when a ZLP is at the head of the queue.
+// ---- IN with send_zlp on an interrupt endpoint ------------------------------------------------------
+// send_zlp is honoured by the DUT for control endpoints only. On an interrupt endpoint the DUT must
+// ignore it: with no data available it answers NAK. The endpoint model drives send_zlp while a
+// zero-length packet is at the head of the queue.
 class intr_in_zlp_sequence extends usb_intr_base_sequence;
   `uvm_object_utils(intr_in_zlp_sequence)
   function new(string name = "intr_in_zlp_sequence"); super.new(name); endfunction
   virtual task body();
-    byte unsigned z[], p[];
-    phy_rsp rsp; usb_rsp_kind_e kind;
+    byte unsigned z[];
     z = new[0];
-    usb_make_pattern(p, (intr_mps() < 8) ? intr_mps() : 8, 8'h5C);
     queue_in(ep_num, z);
-    host_in(ep_num, 1'b1, 1'b1, rsp, kind);
-    if (kind != RSP_DATA || rsp.bytes.size() != 3 || rsp.get_pid() != PID_DATA0)
-      `uvm_error("INTR_IN_ZLP", $sformatf("expected DATA0 ZLP (3 bytes), got %s with %0d bytes", kind.name(), (rsp == null) ? 0 : rsp.bytes.size()))
-    queue_in(ep_num, p);
-    poll_expect_data(ep_num, PID_DATA1, p, 1'b1, "INTR_IN_ZLP data after the ZLP");
+    poll_expect_nak(ep_num, "INTR_IN_ZLP send_zlp ignored on interrupt, NAK (1)");
+    poll_expect_nak(ep_num, "INTR_IN_ZLP send_zlp ignored on interrupt, NAK (2)");
   endtask
 endclass
 

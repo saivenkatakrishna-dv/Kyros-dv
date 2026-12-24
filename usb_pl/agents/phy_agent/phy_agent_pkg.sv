@@ -11,6 +11,9 @@ package phy_agent_pkg;
     `include "usb_seq_common.sv"
     `include "usb_control_sequence_lib.sv"
     `include "usb_interrupt_sequence_lib.sv"
+    `include "usb_bulk_sequence_lib.sv"
+    `include "usb_iso_sequence_lib.sv"
+    `include "usb_proto_sequence_lib.sv"
 
     `include "phy_driver.sv"
     `include "phy_monitor.sv"

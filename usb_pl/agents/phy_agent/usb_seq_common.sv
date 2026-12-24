@@ -69,6 +69,8 @@ class usb_pl_seq_base extends usb_packet_sequence;
   int unsigned ep0_mps           = 64;
   bit          mps_from_speed    = 1'b1;
   int unsigned hs_intr_mps       = 1024;   // interrupt MPS used at high speed
+  int unsigned mps_override      = 0;      // != 0: intr_mps() returns this value (bulk MPS variants)
+  bit          allow_nyet        = 0;      // HS bulk OUT: out_expect_ack() also accepts NYET (data accepted, buffer nearly full)
 
   int unsigned max_nak_retries   = 3;
   // Clocks to wait for a complete DUT response packet.  0 = automatic: the host timeout (18 bit times LS/FS,
@@ -133,6 +135,7 @@ class usb_pl_seq_base extends usb_packet_sequence;
   endfunction
 
   function int unsigned intr_mps();
+    if (mps_override != 0) return mps_override;
     return usb_intr_mps_for_speed(spd(), hs_intr_mps);
   endfunction
 

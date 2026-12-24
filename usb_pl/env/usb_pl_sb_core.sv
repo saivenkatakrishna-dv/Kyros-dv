@@ -262,6 +262,32 @@ endclass
 //------------------------------------------------------------------------------
 // the checker
 //------------------------------------------------------------------------------
+// functional coverage hooks.  The core only calls these; usb_pl_cov.sv (a subclass with the covergroups) is
+// plugged in by the UVM scoreboard.  Without it (cov == null, e.g. the stand-alone self test) nothing happens.
+//------------------------------------------------------------------------------
+typedef enum int {IG_ADDR = 0, IG_DISABLED, IG_PING_NOT_HS, IG_BAD_TOKEN, IG_DATA_NO_TOKEN, IG_DATA_LATE,
+                  IG_DATA_OTHER, IG_DATA_BAD} sb_ign_e;
+typedef enum int {T_IN_FLIP = 0, T_OUT_FLIP, T_SETUP_RST, T_CLR, T_IN_RETRY, T_OUT_DUP} sb_tev_e;
+
+class sb_cov_base;
+  virtual function void host_pkt(sb_pkt p, bit good); endfunction
+  virtual function void token(sb_pkt p, bit addr_hit, bit ep_en); endfunction
+  virtual function void host_gap(bit [1:0] speed, longint unsigned gap, bit after_dut, int unsigned mn, int unsigned mx); endfunction
+  virtual function void host_ack(bit [1:0] speed, bit [1:0] tt, longint unsigned gap, int unsigned ok, int unsigned stray,
+                                 bit is_ack, bit err_tail, bit clean_pkt); endfunction
+  virtual function void in_retry(bit [1:0] speed, bit [1:0] tt, bit [3:0] ep); endfunction
+  virtual function void txn(sb_exp e, sb_pkt t, sb_allow x, longint unsigned delay, int unsigned tmin, int unsigned tmax,
+                            int unsigned maxp, bit tog_out_exp, int unsigned mf_idx); endfunction
+  virtual function void iso_out(sb_exp e, int unsigned maxp); endfunction
+  virtual function void ignored(int why, bit [1:0] speed); endfunction
+  virtual function void sof(sb_pkt p, bit mid); endfunction
+  virtual function void reset_ev(bit rx_busy, bit tx_busy, bit pend_tok, bit ack_wait); endfunction
+  virtual function void toggle_ev(int ev, bit [1:0] tt, bit [3:0] ep); endfunction
+  virtual function void tx_pkt(bit [1:0] speed, int unsigned len, int unsigned stalls, bit underrun, bit aborted); endfunction
+  virtual function string rep(); return ""; endfunction
+endclass
+
+//------------------------------------------------------------------------------
 class usb_pl_sb_core;
 
   //---------------------------------------------------------------- knobs
@@ -334,6 +360,8 @@ class usb_pl_sb_core;
   sb_pkt       tx_cur;
   sb_epsnap    tx_snapB;
   bit          tx_underrun_seen;
+  int unsigned tx_stall_cnt;
+  sb_cov_base  cov;                              // functional coverage collector (null = off)
   bit [7:0]    tx_prev_byte; bit tx_prev_sop, tx_prev_eop;
   // protocol state
   sb_exp       pexp;
@@ -486,6 +514,7 @@ class usb_pl_sb_core;
 
   //============================================================== reset
   function void do_reset();
+    if (cov != null) cov.reset_ev(rx_in_pkt, tx_in_pkt, pend.valid, ackw.valid);
     rx_in_pkt = 0; rx_tail = 0; rx_busy = 0; rx_cur = null; rx_done = null; have_last = 0;
     tx_in_pkt = 0; tx_post = 0; tx_stall_prev = 0; tx_cur = null;
     pexp = null; pend.valid = 0; ackw.valid = 0;
@@ -536,6 +565,7 @@ class usb_pl_sb_core;
         tog_in[i] = 0; tog_out[i] = 0; tog_in_unk[i] = 0; tog_out_unk[i] = 0;
         lastx[i].valid = 0; mf_cnt[i] = 0;
         if (ackw.valid && ackw.ep == i) ackw.valid = 0;
+        if (cov != null) cov.toggle_ev(T_CLR, tt, i);
         note($sformatf("endpoint_toggle_clr[%0d]", i));
       end
     end
@@ -613,6 +643,8 @@ class usb_pl_sb_core;
     rx_cur.sop_cyc = cyc; rx_cur.speed = speed; rx_cur.nosop = nosop; rx_cur.errs = '0;
     rx_in_pkt = 1;
     // stimulus rule: gap to the previous packet (host after host, host after a DUT packet), USB 2.0 7.1.18
+    if (cov != null && have_last)
+      cov.host_gap(speed, cyc - last_end_cyc, last_src, last_src ? hr_min[spd_idx(speed)] : ipd_min[spd_idx(speed)], to_stray[spd_idx(speed)]);
     if (check_stimulus && have_last) begin
       longint unsigned gap = cyc - last_end_cyc;
       int unsigned     mn  = last_src ? hr_min[spd_idx(speed)] : ipd_min[spd_idx(speed)];
@@ -644,6 +676,7 @@ class usb_pl_sb_core;
     sp = spd_idx(p.speed);
     good = p.pid_ok && p.shape_ok && p.crc_ok && p.clean();
     cnt_host(p.cls == SB_C_BAD ? "BAD" : sb_pid_name(p.pid));
+    if (cov != null) cov.host_pkt(p, good);
     if (verbose) note({"HOST ", p.str(), good ? "" : "  (invalid)"});
 
     // ---- 1. host answer to the IN data that the DUT has sent -------------------
@@ -651,6 +684,7 @@ class usb_pl_sb_core;
       longint unsigned gap = p.sop_cyc - ackw.end_cyc;
       bit is_ack = p.pid_ok && p.cls == SB_C_HS && p.pid == SB_PID_ACK && p.shape_ok;
       sb_evt ev;
+      if (cov != null && is_ack) cov.host_ack(p.speed, p.snap.tt, gap, to_ok[sp], to_stray[sp], is_ack, p.err_tail, p.clean());
       if (is_ack && p.clean() && !p.err_tail && gap < to_stray[sp]) begin
         if (gap <= to_ok[sp]) begin
           ev = new(); ev.ep = ackw.ep; ev.cyc = p.eop_cyc;
@@ -660,12 +694,14 @@ class usb_pl_sb_core;
         // data toggle moves only after a good ACK (8.6.2)
         tog_in[ackw.ep] = ~(ackw.pid == SB_PID_DATA1);
         tog_in_unk[ackw.ep] = 0;
+        if (cov != null) cov.toggle_ev(T_IN_FLIP, p.snap.tt, ackw.ep);
         lastx[ackw.ep].valid = 0;
         ackw.valid = 0;
         set_silent("host ACK needs no answer");
         return;
       end
       if (is_ack && p.err_tail) begin tog_in_unk[ackw.ep] = 1; forgive_ackv++; ackw.valid = 0; set_silent("ambiguous ACK"); return; end
+      if (cov != null) cov.in_retry(p.speed, p.snap.tt, ackw.ep);
       ackw.valid = 0;                            // not acknowledged: toggle and data stay, retry expected
     end
 
@@ -673,12 +709,15 @@ class usb_pl_sb_core;
     data_like  = !p.pid_ok || p.cls == SB_C_DATA || p.cls == SB_C_BAD;
 
     if (token_like) begin
+      bit pend_was = pend.valid;
       pend.valid = 0;
+      if (cov != null && good && p.pid != SB_PID_SOF) cov.token(p, addr_hit(p), p.snap.en[p.ep]);
       if (!good) begin
+        if (cov != null) cov.ignored(IG_BAD_TOKEN, p.speed);
         set_silent("token with bad CRC5 / length / PHY error is ignored (8.3.5)");
         cnt_host("TOKEN_BAD");
       end
-      else if (p.pid == SB_PID_SOF)   on_sof(p);
+      else if (p.pid == SB_PID_SOF)   begin on_sof(p); if (cov != null) cov.sof(p, pend_was); end
       else if (p.pid == SB_PID_IN)    on_tok_in(p);
       else if (p.pid == SB_PID_PING)  on_tok_ping(p);
       else                            on_tok_out_setup(p);
@@ -700,6 +739,7 @@ class usb_pl_sb_core;
 
   function void on_tok_in(sb_pkt p);
     if (!addr_hit(p) || !p.snap.en[p.ep]) begin
+      if (cov != null) cov.ignored(!addr_hit(p) ? IG_ADDR : IG_DISABLED, p.speed);
       set_silent("IN token for another address / disabled endpoint is ignored", p.ep, p.speed);
       return;
     end
@@ -710,10 +750,12 @@ class usb_pl_sb_core;
 
   function void on_tok_ping(sb_pkt p);
     if (!addr_hit(p) || !p.snap.en[p.ep]) begin
+      if (cov != null) cov.ignored(!addr_hit(p) ? IG_ADDR : IG_DISABLED, p.speed);
       set_silent("PING token for another address / disabled endpoint is ignored", p.ep, p.speed);
       return;
     end
     if (spd_idx(p.speed) != SB_HS) begin
+      if (cov != null) cov.ignored(IG_PING_NOT_HS, p.speed);
       set_silent("PING exists only at high speed (8.5.1)", p.ep, p.speed);
       return;
     end
@@ -724,6 +766,7 @@ class usb_pl_sb_core;
   function void on_tok_out_setup(sb_pkt p);
     pend.valid = 1; pend.pid = p.pid; pend.ep = p.ep; pend.eop_cyc = p.eop_cyc; pend.snap = p.snap;
     pend.ignored = !(addr_hit(p) && p.snap.en[p.ep]);
+    if (cov != null && pend.ignored) cov.ignored(!addr_hit(p) ? IG_ADDR : IG_DISABLED, p.speed);
     set_silent("a token alone is not answered", p.ep, p.speed);
     if (pend.ignored) note("OUT/SETUP token for another address / disabled endpoint, following DATA must be ignored");
   endfunction
@@ -734,16 +777,19 @@ class usb_pl_sb_core;
     bit data_ok, ambig;
     sb_exp e;
     if (!pend.valid) begin
+      if (cov != null) cov.ignored(IG_DATA_NO_TOKEN, p.speed);
       set_silent("DATA packet without a preceding OUT/SETUP token is ignored", 0, p.speed);
       return;
     end
     gap = p.sop_cyc - pend.eop_cyc;
     pend.valid = 0;
     if (gap >= to_stray[sp]) begin
+      if (cov != null) cov.ignored(IG_DATA_LATE, p.speed);
       set_silent("DATA packet arrived after the inter-packet timeout, transaction is dead", pend.ep, p.speed);
       return;
     end
     if (pend.ignored) begin
+      if (cov != null) cov.ignored(IG_DATA_OTHER, p.speed);
       set_silent("DATA after a token for another device / endpoint is ignored", pend.ep, p.speed);
       return;
     end
@@ -751,6 +797,7 @@ class usb_pl_sb_core;
     data_ok = good && p.cls == SB_C_DATA;
     if (data_ok && (p.pid == SB_PID_DATA2 || p.pid == SB_PID_MDATA) && sp != SB_HS) data_ok = 0;
     if (!data_ok) begin
+      if (cov != null) cov.ignored(IG_DATA_BAD, p.speed);
       set_silent("corrupted / invalid DATA packet is ignored, no handshake (8.5.3, 8.6.4)", pend.ep, p.speed);
       return;
     end
@@ -764,6 +811,7 @@ class usb_pl_sb_core;
     // isochronous OUT: never a handshake, the data is simply consumed (8.5.? / 5.6)
     if (e.kind == PE_OUT && p.snap.tt == SB_T_ISO) begin
       pexp = e; pexp.kind = PE_SILENT; pexp.why = "isochronous OUT has no handshake (8.4.? / 5.6.3)";
+      if (cov != null) cov.iso_out(e, max_payload(sp, p.snap.tt, 0, e.ep));
       if (!e.oversize) deliver_out(e, p.snap.space ? 0 : 1);
       return;
     end
@@ -795,6 +843,7 @@ class usb_pl_sb_core;
       chk(tx_valid && tx_byte == tx_prev_byte && tx_sop == tx_prev_sop && tx_eop == tx_prev_eop,
           "SB_TX_STABLE", "tx_byte/sop/eop/valid changed while tx_byte_ready was low");
     tx_stall_prev = tx_valid && !tx_ready;
+    if (tx_in_pkt && tx_valid && !tx_ready) tx_stall_cnt++;
     tx_prev_byte = tx_byte; tx_prev_sop = tx_sop; tx_prev_eop = tx_eop;
 
     // ---- half duplex ------------------------------------------------------------
@@ -834,7 +883,7 @@ class usb_pl_sb_core;
   function void start_tx();
     int sp = spd_idx(speed);
     longint unsigned d;
-    tx_in_pkt = 1; tx_cur = new(); tx_cur.sop_cyc = cyc; tx_cur.speed = speed;
+    tx_in_pkt = 1; tx_cur = new(); tx_cur.sop_cyc = cyc; tx_cur.speed = speed; tx_stall_cnt = 0;
     tx_snapB = cur_snap(); tx_underrun_seen = underrun; tx_unexpected = 0;
     if (pexp == null || pexp.kind == PE_SILENT || pexp.done) begin
       tx_unexpected = 1;
@@ -859,6 +908,7 @@ class usb_pl_sb_core;
     last_end_cyc = cyc; last_src = 1; have_last = 1;
     tx_cur.decode();
     cnt_dut(tx_cur.cls == SB_C_BAD ? "BAD" : sb_pid_name(tx_cur.pid));
+    if (cov != null) cov.tx_pkt(tx_cur.speed, tx_cur.b.size(), tx_stall_cnt, tx_underrun_seen, aborted);
     if (verbose) note({"DUT  ", tx_cur.str()});
     if (!tx_unexpected && e != null) begin
       if (aborted) e.done = 1;
@@ -900,7 +950,7 @@ class usb_pl_sb_core;
         else if (s.stalled) begin
           x.stall = 1; x.why = "(endpoint halted -> STALL, 8.5.3.4)";
         end
-        else if (s.zlp) begin
+        else if (s.zlp && ttv == SB_T_CTRL) begin      // send_zlp is a control-endpoint input: ignored on interrupt/bulk
           x.data = 1; x.zlp_only = 1; x.dpids = in_tog_mask(e.ep); x.why = "(send_zlp -> zero length DATA)";
         end
         else if (s.avail) begin
@@ -1002,6 +1052,9 @@ class usb_pl_sb_core;
 
     if (!t.pid_ok) begin chk(0, "SB_TX_PID", $sformatf("PID check field wrong in DUT packet %s", t.str())); return; end
     chk(t.shape_ok, "SB_TX_SHAPE", $sformatf("DUT packet has an illegal length for its PID: %s", t.str()));
+    if (cov != null && t.shape_ok)
+      cov.txn(e, t, x, t.sop_cyc - e.ref_cyc, ta_min[sp], ta_max[sp], max_payload(sp, e.a.tt, e.kind == PE_IN, e.ep),
+              tog_out[e.ep], mf_cnt[e.ep]);
 
     case (t.cls)
       SB_C_HS: begin
@@ -1042,6 +1095,7 @@ class usb_pl_sb_core;
     if (!legal) return;
     case (e.kind)
       PE_SETUP: if (t.pid == SB_PID_ACK) begin
+        if (cov != null) cov.toggle_ev(T_SETUP_RST, e.a.tt, e.ep);
         tog_out[e.ep] = 1; tog_in[e.ep] = 1; tog_out_unk[e.ep] = 0; tog_in_unk[e.ep] = 0;
         lastx[e.ep].valid = 0; ctrl_out_last[e.ep] = 1;
         if (e.a.tt == SB_T_CTRL && enable_setup_delivery) deliver_setup(e);
@@ -1050,6 +1104,7 @@ class usb_pl_sb_core;
       PE_OUT: if (t.pid == SB_PID_ACK || t.pid == SB_PID_NYET) begin
         ms = match_state(e);
         if (e.dpid == SB_PID_DATA0 || e.dpid == SB_PID_DATA1) begin
+          if (cov != null && ((e.dpid == SB_PID_DATA1) == tog_out[e.ep])) cov.toggle_ev(T_OUT_FLIP, e.a.tt, e.ep);
           tog_out[e.ep] = (e.dpid == SB_PID_DATA0);     // next expected PID is the opposite of the one just ACKed
           tog_out_unk[e.ep] = 0;
         end

@@ -106,6 +106,7 @@ class ep_model extends uvm_component;
   protected bit          rx_byte_taken; // a payload byte was collected in this clock
   protected bit          rx_valid_q;
   protected bit [3:0]    rx_pid_q;
+  bit                    ignore_next_ack;     // set by the host BFM: the next ACK is deliberately late, keep the IN packet
   bit                    corrupt_next_data;   // set by the host BFM: the next DATA packet is corrupted on purpose
   protected ep_pkt       set_pkt;
 
@@ -198,6 +199,7 @@ class ep_model extends uvm_component;
   function void set_target_full(int unsigned ep, usb_pid_e pid, bit [6:0] addr);
     set_target(ep, pid);
     tgt_addr = addr; tgt_addr_valid = 1;
+    ignore_next_ack   = 0;
     corrupt_next_data = 0;                      // a new token: the previous corrupted packet is over
     if (ep == nak_ep && addr == func_addr) begin
       if (pid == PID_IN)  in_tok_cnt++;
@@ -627,7 +629,13 @@ class ep_model extends uvm_component;
     end
     else if (pid == PID_ACK) begin
       if (cur_valid && cur_pid == PID_IN && was_wait && cur_addr_ok &&
-        in_ep[cur_ep].typ != EP_ISO) on_in_ack();
+        in_ep[cur_ep].typ != EP_ISO) begin
+        if (ignore_next_ack) begin
+          ignore_next_ack = 0;
+          `uvm_info("EP_MODEL", "late host ACK ignored by the model: the IN packet stays queued", UVM_MEDIUM)
+        end
+        else on_in_ack();
+      end
       else begin
         if (cur_valid && cur_pid == PID_IN && in_ep[cur_ep].typ == EP_ISO)
           `uvm_warning("EP_MODEL", "ACK observed for isochronous IN; ISO has no handshake")

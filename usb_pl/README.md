@@ -16,12 +16,12 @@ usb_pl/
     ep_agent/   (PASSIVE)
         ep_tx / _sequence / _sqr / _driver / _monitor
         ep_agent_config / _agent / _agent_pkg
-  env/        usb_pl_env_config.sv, usb_pl_env.sv, usb_pl_env_pkg.sv, usb_pl_scoreboard.sv (UVM wrapper),
+  env/        usb_pl_env_config.sv, usb_pl_env.sv, usb_pl_env_pkg.sv, usb_pl_cov.sv (functional coverage), usb_pl_scoreboard.sv (UVM wrapper),
               usb_pl_sb_core.sv (device-side reference checker, pure SV)
   docs/       USB2_Control_Interrupt_Test_Plan_4.xlsx (test plan + regression sheets), usb_pl_verification_guide.docx (the one guide)
   tools/sb_selftest/   stand-alone proof of the checker (reference device + injected bugs, Verilator)
   sequences/    usb_pl_vseq.sv  (if enabled)
-  tests/        usb_pl_base_test.sv, usb_pl_test.sv, usb_pl_test_pkg.sv
+  tests/        usb_pl_base_test.sv, usb_pl_seq_tests.sv, usb_pl_bulk_tests.sv, usb_pl_iso_tests.sv, usb_pl_proto_tests.sv, usb_pl_test_pkg.sv
   top/          usb_pl_top.sv
   filelist/     usb_pl.f
   scripts/      run_regression.py, run_xrun.sh, run_questa.sh, run_vcs.sh
@@ -79,3 +79,44 @@ See section 7 of docs/usb_pl_verification_guide.docx.
 
 Useful plusargs: `+SB_CLK_MHZ=f`, `+SB_VERBOSE=1`, `+SB_TA_FS_MAX=n` (and LS/HS, MIN/MAX),
 `+SB_STRICT_SETUP=0`, `+SB_AUTO_ZLP=0`, `+SB_ADDR_VALID_MODE=1`, `+SB_MPS_IN_<ep>=n`, `+SB_OFF=1`.
+
+## Functional coverage
+
+`env/usb_pl_cov.sv` holds 20 covergroups derived from the USB 2.0 chapter 5 / 7 / 8 / 9 rules:
+
+| Area | Groups |
+|---|---|
+| Packets and timing | `cg_host_pkt`, `cg_host_gap`, `cg_host_ack`, `cg_resp_time`, `cg_sof`, `cg_tx_phy` |
+| Tokens and endpoints | `cg_token` (address match, endpoint 0..15, direction, enabled), `cg_txn_seq` (IN / OUT / SETUP / PING / SOF order) |
+| Transfer types | `cg_xfer_type` (control / isochronous / bulk / interrupt x transaction x speed x answer), `cg_ctrl_seq` |
+| IN / OUT / PING | `cg_in_cond`, `cg_in_data`, `cg_hs_iso`, `cg_out_cond`, `cg_out_data`, `cg_ping` |
+| Toggle, errors, reset | `cg_toggle`, `cg_pid_seq` (DATA0/DATA1 sequence per endpoint), `cg_ignored`, `cg_reset` |
+
+The scoreboard core calls the collector (`sb_cov_base` hooks in `usb_pl_sb_core.sv`), so it samples exactly what the checker decodes. Combinations
+USB 2.0 forbids (LS bulk / isochronous, NYET below HS, handshakes on isochronous, ...) are `ignore_bins`. Per-run percentages are printed
+after the rule table; for the merged result run the regression with `--cov` and open `<outdir>/cov_report` or
+`imc -gui -load <outdir>/cov_merged`. `+COV_OFF=1` disables the collector.
+
+## Test groups (141 plan tests)
+
+| Group | Tests | Sequence library | Test file |
+|---|---|---|---|
+| Control | 44 | `usb_control_sequence_lib.sv` | `usb_pl_seq_tests.sv` |
+| Interrupt | 29 | `usb_interrupt_sequence_lib.sv` | `usb_pl_seq_tests.sv`, `usb_pl_proto_tests.sv` (`intr_out_wrong_toggle_test`) |
+| Bulk | 38 | `usb_bulk_sequence_lib.sv` (+ the interrupt sequences on EP1) | `usb_pl_bulk_tests.sv` |
+| Isochronous | 18 | `usb_iso_sequence_lib.sv` | `usb_pl_iso_tests.sv` |
+| Protocol | 12 | `usb_proto_sequence_lib.sv` (SOF, addresses, PIDs, packet shape, mixed types, random) | `usb_pl_proto_tests.sv` |
+
+Endpoint map: EP0 control, EP1 bulk (interrupt at LS), EP2 isochronous (not at LS), EP3 interrupt. Bulk and isochronous run at FS and HS;
+the HS PING / NYET and high-bandwidth tests are HS only. `docs/USB2_Control_Interrupt_Test_Plan_4.xlsx` has the plan, the requirement trace
+(`Requirement_Trace`: 36 USB 2.0 requirements -> tests -> covergroups) and the covergroup list (`Functional_Coverage`).
+
+```bash
+python3 ../scripts/run_regression.py --group Bulk,Isochronous,Protocol --jobs 8
+python3 ../scripts/run_regression.py --tags random --jobs 8        # proto_random_mix_test, +PL_TXN=<n> transactions
+python3 ../scripts/run_regression.py --all --jobs 8 --cov
+```
+
+Known limits: a bulk IN transfer that ends with a zero-length packet cannot be driven (the DUT sends zero-length IN packets for control
+endpoints only, so there is no such test); `bulk_halt_clear_toggle_reset_test` is expected to show the same OUT-toggle failure as
+`intr_halt_clear_toggle_reset_test`. Nothing here has been compiled or run in Xcelium; the sources are syntax-checked only.

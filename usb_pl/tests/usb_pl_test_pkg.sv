@@ -9,5 +9,8 @@ package usb_pl_test_pkg;
 
     `include "usb_pl_base_test.sv"
     `include "usb_pl_seq_tests.sv"
+    `include "usb_pl_bulk_tests.sv"
+    `include "usb_pl_iso_tests.sv"
+    `include "usb_pl_proto_tests.sv"
 
 endpackage

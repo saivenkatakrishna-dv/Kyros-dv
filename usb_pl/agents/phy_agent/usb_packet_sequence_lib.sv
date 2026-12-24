@@ -114,6 +114,12 @@ virtual class usb_tgt_listener;
   // to be told that the packet must not be accepted.
   virtual function void host_corrupt_data();
   endfunction
+  // The ACK that follows is sent after the DUT's host-timeout on purpose. The DUT pulses its PID-decoded
+  // output for it anyway, so the endpoint model must not retire the IN packet because of it: the packet
+  // has to stay available, otherwise a DUT that correctly ignores the ACK would answer NAK just because the
+  // endpoint had no data left.
+  virtual function void host_late_ack();
+  endfunction
 endclass
 
 class usb_packet_sequence extends uvm_sequence #(phy_tx);
@@ -647,7 +653,12 @@ class usb_packet_sequence extends uvm_sequence #(phy_tx);
     bit [4:0] crc5;
 
     crc5 = calc_crc5({ep_num, dev_addr});
-    if (tgt != null) tgt.host_token(dev_addr, ep_num, pid[3:0]);
+    if (tgt != null) begin
+      tgt.host_token(dev_addr, ep_num, pid[3:0]);
+      // A bad token is ignored by the DUT, so a DATA packet that follows it belongs to no transaction:
+      // the endpoint model must drop it instead of counting it as a (zero-length) OUT packet.
+      if (crc5_xor != 0 || pid_xor != 0 || abort_after != 0) tgt.host_corrupt_data();
+    end
 
     pkt    = new[3];
     pkt[0] = pid ^ pid_xor;

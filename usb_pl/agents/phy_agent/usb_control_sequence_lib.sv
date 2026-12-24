@@ -1004,6 +1004,7 @@ class ctrl_host_timeout_sequence extends usb_control_base_sequence;
     host_in(4'd0, 1'b0, 1'b1, r1, k1);
     if (k1 != RSP_DATA) begin `uvm_error("CTRL_TMO", "no DATA packet for the first IN"); return; end
     send_idle(late_cycles);
+    if (tgt != null) tgt.host_late_ack();          // the model keeps the IN packet queued
     send_handshake_packet(PID_ACK);                // too late: must be ignored
     host_in(4'd0, 1'b0, 1'b1, r2, k2);
     if (k2 != RSP_DATA) begin `uvm_error("CTRL_TMO", "no DATA packet for the repeated IN"); return; end

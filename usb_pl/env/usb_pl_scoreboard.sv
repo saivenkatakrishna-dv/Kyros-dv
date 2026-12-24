@@ -57,6 +57,7 @@ class usb_pl_scoreboard extends uvm_scoreboard;
   virtual phy_if phy_vif;
   virtual ep_if  ep_vif;
   usb_pl_sb_core_uvm core;
+  usb_pl_cov         cov;
 
   bit          sb_off;
   bit          draining;
@@ -88,6 +89,10 @@ class usb_pl_scoreboard extends uvm_scoreboard;
 
     core = new();
     core.owner = this;
+    if (!$value$plusargs("COV_OFF=%d", v) || v == 0) begin   // functional coverage (usb_pl_cov.sv), +COV_OFF=1 disables it
+      cov = new();
+      core.cov = cov;
+    end
 
     if ($value$plusargs("SB_OFF=%d", v))            sb_off = (v != 0);
     if ($value$plusargs("SB_VERBOSE=%d", v))        core.verbose = (v != 0);
@@ -219,6 +224,7 @@ class usb_pl_scoreboard extends uvm_scoreboard;
     super.report_phase(phase);
     if (sb_off) return;
     `uvm_info(get_type_name(), {"rule statistics", core.summary()}, UVM_LOW)
+    if (cov != null) `uvm_info(get_type_name(), {"functional coverage", cov.rep()}, UVM_LOW)
     if (core.n_err == 0)
       `uvm_info(get_type_name(), $sformatf("SCOREBOARD PASSED (%0d warnings)", core.n_warn), UVM_LOW)
     else

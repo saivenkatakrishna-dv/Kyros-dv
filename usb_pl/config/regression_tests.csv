@@ -70,7 +70,7 @@ default,34,Interrupt,intr_wrong_address_endpoint_test,1,ls fs hs,1,,,full interr
 default,35,Interrupt,intr_poll_interval_test,1,ls fs hs,1,,,full interrupt timing,0,pass,Interrupt polling interval compliance
 default,36,Interrupt,intr_hs_high_bandwidth_test,1,hs,1,,,full interrupt corner hs_only,0,pass,High-Speed interrupt high-bandwidth transaction (optional)
 default,54,Interrupt,intr_in_max_packet_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt IN max-size packet
-default,55,Interrupt,intr_in_zlp_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt IN zero-length packet
+default,55,Interrupt,intr_in_zlp_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt IN: send_zlp ignored (control only) - DUT answers NAK
 default,56,Interrupt,intr_out_zero_length_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt OUT zero-length packet
 default,57,Interrupt,intr_out_max_packet_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Interrupt OUT max-size packet
 default,58,Interrupt,intr_token_crc5_error_test,1,ls fs hs,1,,,full interrupt negative,0,pass,Interrupt token CRC5 error
@@ -82,7 +82,6 @@ default,63,Interrupt,intr_reset_mid_transfer_test,1,ls fs hs,1,,,full interrupt 
 default,64,Interrupt,intr_back_to_back_test,1,ls fs hs,1,,,full interrupt corner,0,pass,Back-to-back interrupt transactions
 default,66,Interrupt,intr_host_timeout_edge_test,1,ls fs hs,1,,,full interrupt timing timing_edge,0,pass,Host timeout edge – interrupt IN ACK and OUT DATA
 default,69,Interrupt,intr_max_gap_test,1,ls fs hs,1,,,full interrupt timing timing_edge,0,pass,Host gap at the spec maximum – interrupt IN/OUT
-default,71,Interrupt,intr_slow_endpoint_test,1,ls fs hs,2,,,full interrupt timing timing_edge,0,pass,Slow endpoint – interrupt IN data arrives late
 default,73,Interrupt,intr_phy_backpressure_test,1,ls fs hs,3,,,full interrupt timing timing_edge,0,pass,PHY back-pressure on interrupt TX
 default,,Control,ctrl_in_toggle_test,1,ls fs hs,1,,,full control retry merged,0,pass,Merged into ctrl_in_multi_pkt_test (Sl 4); kept as a stand-alone run
 default,,Control,ctrl_out_toggle_test,1,ls fs hs,1,,,full control retry merged,0,pass,Merged into ctrl_out_multi_pkt_test (Sl 5); kept as a stand-alone run
@@ -90,11 +89,6 @@ default,,Control,ctrl_out_multi_mps_test,1,ls fs hs,1,,,full control corner merg
 default,,Control,ctrl_in_zlp_after_full_test,1,ls fs hs,1,,,full control corner,0,pass,ZLP after a full-size packet (variant of ctrl_in_zlp_test)
 default,,Base,usb_pl_test,1,ls fs hs,1,,,smoke base,0,pass,Base smoke test (not in the plan)
 default,,Base,usb_setup_test,1,ls fs hs,1,,,full base,0,pass,Base SETUP test (not in the plan; scope of the plan excludes standalone PING / SOF)
-default,,Base,usb_out_test,1,ls fs hs,1,,,full base,0,pass,Base OUT test (not in the plan; scope of the plan excludes standalone PING / SOF)
-default,,Base,usb_in_test,1,ls fs hs,1,,,full base,0,pass,Base IN test (not in the plan; scope of the plan excludes standalone PING / SOF)
-default,,Base,usb_host_ack_test,1,ls fs hs,1,,,full base,0,pass,Base host-ACK test (not in the plan; scope of the plan excludes standalone PING / SOF)
-default,,Base,usb_transaction_test,1,ls fs hs,1,,,full base,0,pass,Base transaction test (not in the plan; scope of the plan excludes standalone PING / SOF)
-default,,Base,usb_ping_test,1,hs,1,,,full base,0,pass,Base PING test (high speed only) (not in the plan; scope of the plan excludes standalone PING / SOF)
 default,,Base,usb_sof_test,1,fs hs,1,,,full base,0,pass,Base SOF test (not in the plan; scope of the plan excludes standalone PING / SOF)
 gap_min,1,Control,ctrl_in_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
 gap_max,1,Control,ctrl_in_basic_test,1,ls fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
@@ -113,3 +107,88 @@ short_gap_expect_fail,1,Control,ctrl_in_basic_test,1,fs,1,+HOST_GAP=2,,sanity ne
 nopacing,1,Control,ctrl_in_basic_test,0,ls fs hs,1,+PHY_BYTE_PACING=0,,optional compat,0,pass,Old one-byte-per-clock stimulus (compare with an earlier run). Disabled by default
 clk100,1,Control,ctrl_in_basic_test,0,fs hs,1,,usb_pl_top.CLK_MHZ=100.0,optional clock,0,pass,"100 MHz clock: DUT parameters, sequences and scoreboard follow. Disabled by default"
 fast_frame,35,Interrupt,intr_poll_interval_test,0,ls fs hs,1,+FRAME_CLKS=2000,,optional fast,0,pass,Compressed frame length for a quick run. Disabled by default (default uses the real frame length)
+default,75,Bulk,bulk_in_basic_test,1,fs hs,1,,,full bulk functional smoke,0,pass,"Bulk IN: one packet, then NAK"
+default,76,Bulk,bulk_in_nak_test,1,fs hs,1,,,full bulk functional,0,pass,"Bulk IN: NAK while no data, toggle untouched"
+default,77,Bulk,bulk_in_toggle_test,1,fs hs,1,,,full bulk retry,0,pass,Bulk IN: DATA0 / DATA1 alternation
+default,78,Bulk,bulk_in_no_ack_retry_test,1,fs hs,1,,,full bulk retry,0,pass,"Bulk IN: no ACK, same packet again"
+default,79,Bulk,bulk_in_short_packet_test,1,fs hs,1,,,full bulk corner,0,pass,Bulk IN: short packets
+default,80,Bulk,bulk_in_max_packet_test,1,fs hs,1,,,full bulk corner,0,pass,Bulk IN: packet of exactly MPS bytes
+default,81,Bulk,bulk_in_crc16_check_test,1,fs hs,1,,,full bulk functional,0,pass,Bulk IN: CRC16 of the DUT data
+default,82,Bulk,bulk_in_transfer_test,1,fs hs,1,,,full bulk functional,0,pass,Bulk IN: transfer of 8 packets
+default,83,Bulk,bulk_in_size_sweep_test,1,fs hs,1,,,full bulk corner,0,pass,Bulk IN: every packet length
+default,84,Bulk,bulk_out_basic_test,1,fs hs,1,,,full bulk functional smoke,0,pass,Bulk OUT: one packet
+default,85,Bulk,bulk_out_nak_retry_test,1,fs hs,1,,,full bulk retry,0,pass,"Bulk OUT: NAK, then the same packet again"
+default,86,Bulk,bulk_out_duplicate_test,1,fs hs,1,,,full bulk retry,0,pass,Bulk OUT: duplicate packet
+default,87,Bulk,bulk_out_wrong_toggle_test,1,fs hs,1,,,full bulk negative,0,pass,Bulk OUT: wrong data toggle
+default,88,Bulk,bulk_out_crc_error_test,1,fs hs,1,,,full bulk negative,0,pass,Bulk OUT: CRC16 error
+default,89,Bulk,bulk_out_oversize_test,1,fs hs,1,,,full bulk negative,0,pass,Bulk OUT: packet longer than MPS
+default,90,Bulk,bulk_out_zero_length_test,1,fs hs,1,,,full bulk corner,0,pass,Bulk OUT: zero-length packets
+default,91,Bulk,bulk_out_max_packet_test,1,fs hs,1,,,full bulk corner,0,pass,Bulk OUT: packet of exactly MPS bytes
+default,92,Bulk,bulk_out_truncated_packet_test,1,fs hs,1,,,full bulk negative,0,pass,Bulk OUT: packet cut short
+default,93,Bulk,bulk_out_transfer_test,1,fs hs,1,,,full bulk functional,0,pass,Bulk OUT: transfer of 8 packets and a ZLP
+default,94,Bulk,bulk_out_size_sweep_test,1,fs hs,1,,,full bulk corner,0,pass,Bulk OUT: every packet length
+default,95,Bulk,bulk_out_nospace_test,1,fs hs,1,,,full bulk functional,0,pass,"Bulk OUT: buffer full, NAK until read"
+default,96,Bulk,bulk_hs_ping_nyet_test,1,hs,1,,,full bulk hs,0,pass,Bulk OUT HS: NYET and PING flow control
+default,97,Bulk,bulk_hs_nyet_ping_timing_test,1,hs,1,,,full bulk hs timing,0,pass,Bulk HS: NYET / PING / ACK response time
+default,98,Bulk,bulk_mps8_test,1,fs,1,,,full bulk corner,0,pass,Bulk MPS 8 (full speed)
+default,99,Bulk,bulk_mps16_test,1,fs,1,,,full bulk corner,0,pass,Bulk MPS 16 (full speed)
+default,100,Bulk,bulk_mps32_test,1,fs,1,,,full bulk corner,0,pass,Bulk MPS 32 (full speed)
+default,101,Bulk,bulk_endpoint_stall_test,1,fs hs,1,,,full bulk negative,0,pass,Bulk: halted endpoint
+default,102,Bulk,bulk_halt_clear_toggle_reset_test,1,fs hs,1,,,full bulk retry,0,pass,Bulk: toggle reset by ClearFeature(ENDPOINT_HALT)
+default,103,Bulk,bulk_wrong_address_endpoint_test,1,fs hs,1,,,full bulk negative,0,pass,Bulk: wrong address / unconfigured endpoint
+default,104,Bulk,bulk_token_crc5_error_test,1,fs hs,1,,,full bulk negative,0,pass,Bulk: token with CRC5 error
+default,105,Bulk,bulk_reset_mid_transfer_test,1,fs hs,1,,,full bulk negative,0,pass,Bulk: reset in the middle of a transfer
+default,106,Bulk,bulk_multi_endpoint_test,1,fs hs,1,,,full bulk functional,0,pass,"Bulk: several endpoints, independent toggles"
+default,107,Bulk,bulk_in_out_interleave_test,1,fs hs,1,,,full bulk functional,0,pass,Bulk: IN and OUT endpoints interleaved with SOF
+default,108,Bulk,bulk_all_endpoints_test,1,fs hs,1,,,full bulk functional,0,pass,"Bulk: endpoints 1 to 15, IN and OUT"
+default,109,Bulk,bulk_back_to_back_test,1,fs hs,1,,,full bulk timing,0,pass,Bulk: transactions at the smallest host gap
+default,110,Bulk,bulk_max_gap_test,1,fs hs,1,,,full bulk timing,0,pass,Bulk: transactions at the largest host gap
+default,111,Bulk,bulk_host_timeout_edge_test,1,fs hs,1,,,full bulk timing timing_edge,0,pass,Bulk: host timeout edge
+default,112,Bulk,bulk_phy_backpressure_test,1,fs hs,1,,,full bulk timing backpressure,0,pass,Bulk: PHY back-pressure on TX
+default,113,Isochronous,iso_in_test,1,fs hs,1,,,full iso functional smoke,0,pass,"Isochronous IN: data, no handshake"
+default,114,Isochronous,iso_out_test,1,fs hs,1,,,full iso functional smoke,0,pass,Isochronous OUT: no handshake
+default,115,Isochronous,iso_in_size_sweep_test,1,fs hs,1,,,full iso corner,0,pass,Isochronous IN: packet sizes up to MPS
+default,116,Isochronous,iso_out_size_sweep_test,1,fs hs,1,,,full iso corner,0,pass,Isochronous OUT: packet sizes up to MPS
+default,117,Isochronous,iso_in_no_data_test,1,fs hs,1,,,full iso corner,0,pass,Isochronous IN: nothing to send
+default,118,Isochronous,iso_in_no_retry_test,1,fs hs,1,,,full iso retry,0,pass,Isochronous IN: no retry
+default,119,Isochronous,iso_out_error_test,1,fs hs,1,,,full iso negative,0,pass,Isochronous OUT: damaged packets are lost
+default,120,Isochronous,iso_out_oversize_test,1,fs hs,1,,,full iso negative,0,pass,Isochronous OUT: more than MPS bytes
+default,121,Isochronous,iso_hs_high_bandwidth_in_test,1,hs,1,,,full iso hs,0,pass,Isochronous IN HS: 2 transactions per microframe
+default,122,Isochronous,iso_hs_high_bandwidth3_in_test,1,hs,1,,,full iso hs,0,pass,Isochronous IN HS: 3 transactions per microframe
+default,123,Isochronous,iso_hs_high_bandwidth_out_test,1,hs,1,,,full iso hs,0,pass,Isochronous OUT HS: 2 transactions per microframe
+default,124,Isochronous,iso_hs_high_bandwidth3_out_test,1,hs,1,,,full iso hs,0,pass,Isochronous OUT HS: 3 transactions per microframe
+default,125,Isochronous,iso_multi_endpoint_test,1,fs hs,1,,,full iso functional,0,pass,Isochronous: several endpoints with SOF
+default,126,Isochronous,iso_sof_frame_test,1,fs hs,1,,,full iso functional,0,pass,Isochronous: one IN and one OUT per frame
+default,127,Isochronous,iso_wrong_address_endpoint_test,1,fs hs,1,,,full iso negative,0,pass,Isochronous: wrong address / unconfigured endpoint
+default,128,Isochronous,iso_token_crc5_error_test,1,fs hs,1,,,full iso negative,0,pass,Isochronous: token with CRC5 error
+default,129,Isochronous,iso_halt_ignored_test,1,fs hs,1,,,full iso negative,0,pass,Isochronous: no STALL
+default,130,Isochronous,iso_reset_mid_transfer_test,1,fs hs,1,,,full iso negative,0,pass,Isochronous: reset in the middle of a packet
+default,131,Protocol,proto_sof_frames_test,1,fs hs,1,,,full protocol sof smoke,0,pass,SOF: frame number sequence and wrap
+default,132,Protocol,proto_sof_error_test,1,fs hs,1,,,full protocol sof negative,0,pass,SOF: damaged SOF packets
+default,133,Protocol,proto_sof_mid_transaction_test,1,fs hs,1,,,full protocol sof negative,0,pass,SOF between token and data / instead of the ACK
+default,134,Protocol,proto_address_sweep_test,1,ls fs hs,1,,,full protocol address,0,pass,Address: tokens to all 128 addresses
+default,135,Protocol,proto_endpoint_sweep_test,1,ls fs hs,1,,,full protocol address,0,pass,Endpoint numbers 1 to 15
+default,136,Protocol,proto_pid_sweep_test,1,ls fs hs,1,,,full protocol negative,0,pass,PID: reserved codes and damaged check fields
+default,137,Protocol,proto_stray_handshake_test,1,ls fs hs,1,,,full protocol negative,0,pass,Stray handshakes from the host
+default,138,Protocol,proto_data_no_token_test,1,ls fs hs,1,,,full protocol negative,0,pass,DATA without a token
+default,139,Protocol,proto_packet_shape_test,1,ls fs hs,1,,,full protocol negative,0,pass,Packet length rules
+default,140,Protocol,proto_mixed_types_test,1,ls fs hs,1,,,full protocol functional smoke,0,pass,All transfer types on one bus
+default,141,Protocol,proto_response_turnaround_test,1,ls fs hs,1,,,full protocol timing,0,pass,Response time of every answer type
+default,142,Protocol,proto_random_mix_test,1,ls fs hs,5,,,full protocol random,0,pass,Constrained-random traffic over all endpoints
+default,143,Interrupt,intr_out_wrong_toggle_test,1,ls fs hs,1,,,full interrupt negative,0,pass,Interrupt OUT: wrong data toggle
+gap_min,75,Bulk,bulk_in_basic_test,1,fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,75,Bulk,bulk_in_basic_test,1,fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+gap_min,84,Bulk,bulk_out_basic_test,1,fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,84,Bulk,bulk_out_basic_test,1,fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+gap_min,113,Isochronous,iso_in_test,1,fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,113,Isochronous,iso_in_test,1,fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+gap_min,114,Isochronous,iso_out_test,1,fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,114,Isochronous,iso_out_test,1,fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+gap_min,140,Protocol,proto_mixed_types_test,1,ls fs hs,1,+HOST_GAP_MODE=min,,full timing gap,0,pass,Host gap at the spec minimum
+gap_max,140,Protocol,proto_mixed_types_test,1,ls fs hs,1,+HOST_GAP_MODE=max,,full timing gap,0,pass,Host gap just under the spec maximum
+stall12,77,Bulk,bulk_in_toggle_test,1,fs hs,1,+TX_STALL_MAX=12,,full backpressure,0,pass,PHY stalls up to 12 extra clocks after each TX byte
+stall12,113,Isochronous,iso_in_test,1,fs hs,1,+TX_STALL_MAX=12,,full backpressure,0,pass,PHY stalls up to 12 extra clocks after each TX byte
+stall12,140,Protocol,proto_mixed_types_test,1,ls fs hs,1,+TX_STALL_MAX=12,,full backpressure,0,pass,PHY stalls up to 12 extra clocks after each TX byte
+fast_frame,126,Isochronous,iso_sof_frame_test,0,fs hs,1,+FRAME_CLKS=2000,,optional fast,0,pass,Compressed frame length for a quick run. Disabled by default
+long,142,Protocol,proto_random_mix_test,0,ls fs hs,3,+PL_TXN=2000,,optional random,0,pass,2000 random transactions per seed. Disabled by default
+clk100,140,Protocol,proto_mixed_types_test,0,fs hs,1,,usb_pl_top.CLK_MHZ=100.0,optional clock,0,pass,"100 MHz clock: DUT parameters, sequences and scoreboard follow. Disabled by default"

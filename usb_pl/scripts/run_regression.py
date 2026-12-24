@@ -512,7 +512,7 @@ def merge_coverage(args):
         print("coverage: merge script written to %s (not run)" % tcl)
         return
     os.makedirs(report, exist_ok=True)
-    cmd = [args.imc, "-batch", "-exec", tcl]
+    cmd = [args.imc, "-exec", tcl]      # -batch and -exec exclude each other in imc
     print("coverage: " + " ".join(cmd))
     try:
         rc = subprocess.call(cmd, stdout=open(os.path.join(args.outdir, "cov_merge.log"), "w"),

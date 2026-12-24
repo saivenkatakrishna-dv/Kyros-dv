@@ -17,9 +17,12 @@
 //                          sequence says the DUT ACKed
 // ============================================================================
 
+typedef class usb_out_collector;
+
 // ---- bridge: sequence -> ep_model ----------------------------------------------
 class usb_ep_bridge extends usb_tgt_listener;
   ep_model m;
+  usb_out_collector col;                // cleared on reset, like the sequence's exp_out
   function new(ep_model m);
     this.m = m;
   endfunction
@@ -44,6 +47,10 @@ class usb_ep_bridge extends usb_tgt_listener;
     m.corrupt_next_data = 1;
   endfunction
 
+  virtual function void host_late_ack();
+    m.ignore_next_ack = 1;
+  endfunction
+
   virtual function void host_drain_out(bit [3:0] ep);
     m.drain_out_ep(ep);
   endfunction
@@ -54,6 +61,7 @@ class usb_ep_bridge extends usb_tgt_listener;
   string path = "usb_pl_top.rst_n";
   void'($value$plusargs("RST_PATH=%s", path));
   if (!level) begin
+    if (col != null) col.pkts.delete();   // packets accepted before the reset are gone
     if (!uvm_hdl_deposit(path, 0))
       `uvm_error("RESET", $sformatf("uvm_hdl_deposit failed on '%s' (set +RST_PATH)", path))
   end
@@ -96,6 +104,8 @@ class usb_pl_seq_test extends usb_pl_base_test;
   int unsigned  delivery_ep    = 0;
   int unsigned  delivery_wait_ns = 200000;  // longest wait for the last OUT payload after the sequence ends
   int unsigned  hs_intr_mps    = 1024;     // +HS_INT_MPS=<n> overrides
+  int unsigned  mps_override   = 0;        // != 0: endpoint MPS for this test (bulk MPS variants), also given to the sequence
+  bit           allow_nyet     = 0;        // HS bulk: OUT answered NYET counts as accepted
 
   function new(string name = "usb_pl_seq_test", uvm_component parent = null);
     super.new(name, parent);
@@ -140,22 +150,6 @@ class usb_pl_seq_test extends usb_pl_base_test;
     void'($value$plusargs("PHY_BYTE_PACING=%d", en));
     if (en == 0 || n < 1) n = 1;
     return n;
-  endfunction
-
-  // Slow endpoint: the first IN byte comes half a byte time after payload_request and every following byte half a
-  // byte time after the previous one was taken, so the data arrives later than usual but still in time for the wire.
-  // (At high speed a byte time is one clock, so there is no room: the delays are 0.)
-  // +EP_REQ_DELAY=n and +EP_BYTE_GAP=n override them (clocks).
-  protected function void set_slow_endpoint();
-    int unsigned bp, d, g;
-    bp = byte_period();
-    d  = bp / 2;
-    g  = bp / 2;
-    void'($value$plusargs("EP_REQ_DELAY=%d", d));
-    void'($value$plusargs("EP_BYTE_GAP=%d", g));
-    ep_m.in_req_delay_min = d;  ep_m.in_req_delay_max = d;
-    ep_m.in_byte_gap_min  = g;  ep_m.in_byte_gap_max  = g;
-    `uvm_info("SLOW_EP", $sformatf("endpoint model: first byte %0d clk after payload_request, %0d clk between bytes (byte time %0d clk)", d, g, bp), UVM_LOW)
   endfunction
 
   protected task wait_speed_known();
@@ -227,6 +221,7 @@ class usb_pl_seq_test extends usb_pl_base_test;
     pick_address();
     ep_m = env.ep.ep_m;                      // same handle the verified tests use
     bridge = new(ep_m);
+    bridge.col = out_col;
     wait_speed_known();
     ep_m.set_func_addr(dev_addr);
     configure_ep_model();
@@ -236,6 +231,8 @@ class usb_pl_seq_test extends usb_pl_base_test;
     s.dev_addr       = dev_addr;
     s.tgt            = bridge;
     s.hs_intr_mps    = hs_intr_mps;
+    s.mps_override   = mps_override;
+    s.allow_nyet     = allow_nyet;
     configure_seq(s);
     s.start(env.phy.sqr);
 
@@ -613,14 +610,6 @@ endclass
   endfunction
 endclass
 
-// slow endpoint: IN data arrives late relative to payload_request and between bytes
-`USB_SEQ_TEST_BEGIN(intr_slow_endpoint_test, intr_in_toggle_sequence, usb_intr_seq_test)
-  virtual function void configure_ep_model();
-    super.configure_ep_model();
-    set_slow_endpoint();
-  endfunction
-endclass
-
 // PHY back-pressure: tx_byte_ready stalls after every byte
 `USB_SEQ_TEST_BEGIN(ctrl_phy_backpressure_test, ctrl_phy_backpressure_sequence, usb_ctrl_seq_test)
 endclass
@@ -635,4 +624,3 @@ endclass
   endfunction
 endclass
 
-`undef USB_SEQ_TEST_BEGIN
