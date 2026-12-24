@@ -299,6 +299,10 @@ class usb_pl_seq_base extends usb_packet_sequence;
     host_in(ep, 1'b0, 1'b1, rsp, kind);
     if (kind != RSP_DATA) return;
     idle_after_dut(rsp, edge_clks(in_time));
+    // The DUT pulses its PID-decoded output for an ACK that comes after its timeout too (it only ignores it
+    // for its own toggle). Tell the endpoint model, otherwise it retires the IN packet and the repeated IN
+    // returns the next packet's bytes (SB_RETRY).
+    if (!in_time && tgt != null) tgt.host_late_ack();
     send_handshake_packet(PID_ACK);
   endtask
 
